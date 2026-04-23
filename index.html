@@ -1,0 +1,2440 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saimon - Despachador 911</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Usando Google Fonts Poppins como requerido -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos: Font Awesome (CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Top Navbar -->
+        <header class="top-navbar">
+            <div class="nav-left">
+                <div class="brand">
+                    <img src="https://via.placeholder.com/24" alt="Logo" class="logo-placeholder">
+                    <span>Saimon</span>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <button type="button" class="operator-btn">
+                    <i class="fas fa-headset"></i>
+                    <span data-i18n="operatorBtn">Atendido por Operador</span>
+                </button>
+            </div>
+
+            <div class="nav-right">
+                <button type="button" class="user-menu-trigger" id="user-menu-trigger" aria-expanded="false"
+                    aria-controls="user-panel" aria-haspopup="dialog" data-i18n-aria="userMenuTriggerAria">
+                    <span class="user-role">
+                        <span class="user-id" id="navbar-user-id">DespQACEROUNO</span>
+                        <span class="user-title" data-i18n="userTitle">Despachador 911</span>
+                    </span>
+                    <span class="user-avatar" aria-hidden="true">
+                        <i class="fas fa-user"></i>
+                    </span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <div class="main-container">
+            <!-- Left Column: Call & Incidents -->
+            <aside class="left-panel">
+                <!-- Unified Phone & History Card -->
+                <section class="panel-section unified-card">
+                    <div class="panel-header">
+                        <div class="call-timer-container">
+                            <span class="recording-dot"></span>
+                            <span class="call-status" data-i18n="callStatus">En llamada</span>
+                            <span class="call-time">- 00:04:26</span>
+                        </div>
+                        <div class="header-tools">
+                            <i class="fas fa-cog"></i>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="phone-card-inner">
+                        <div class="phone-header">
+                            <div class="phone-number-area">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div class="number-details">
+                                    <span class="device-type" data-i18n="mobile">Movil</span>
+                                    <span class="number">55 0987 6789</span>
+                                    <div class="blacklist-info">
+                                        <span class="bl-label" data-i18n="blacklistLabel">En blacklist por :</span>
+                                        <span class="bl-reason text-orange" data-i18n="blacklistReason">Broma de
+                                            niños</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="phone-actions">
+                                <!-- BOTONES OCULTOS TEMPORALMENTE --
+                                <button class="action-btn"><i
+                                        class="fas fa-phone-alt"></i><span>Remarcar</span></button>
+                                <button class="action-btn"><i
+                                        class="fas fa-exchange-alt"></i><span>Transferir</span></button>
+                                <button class="action-btn active"><i
+                                        class="fas fa-eye"></i><span>Ciclope</span></button>
+                                -- FIN BOTONES OCULTOS -->
+                            </div>
+                        </div>
+                        <div class="quick-actions">
+                            <button class="quick-btn"><i class="far fa-smile"></i></button>
+                            <button class="quick-btn"><i class="fas fa-cog"></i></button>
+                            <button class="quick-btn active"><i class="fas fa-phone-slash"></i></button>
+                            <button class="quick-btn"><i class="fas fa-volume-up"></i></button>
+                            <button class="quick-btn"><i class="fas fa-phone"></i></button>
+                            <button class="quick-btn"><i class="far fa-frown"></i></button>
+                            <button class="quick-btn"><i class="far fa-laugh"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Call History Tabs (CSS Only Functional) -->
+                    <div class="call-history-inner">
+                        <!-- Transcripción como primera pestaña y activa por defecto -->
+                        <input type="radio" name="history_tabs" id="tab_transcripcion" class="tab-radio" checked>
+                        <input type="radio" name="history_tabs" id="tab_historial" class="tab-radio">
+                        <input type="radio" name="history_tabs" id="tab_procedentes" class="tab-radio">
+                        <input type="radio" name="history_tabs" id="tab_noprocedentes" class="tab-radio">
+
+                        <div class="history-tabs">
+                            <label for="tab_transcripcion" class="history-tab"
+                                data-i18n="tabTranscripcion">Transcripción llamada</label>
+                            <label for="tab_historial" class="history-tab" data-i18n="tabHistorial">Historial de
+                                llamadas</label>
+                            <label for="tab_procedentes" class="history-tab" data-i18n="tabProcedentes">Procedentes
+                                (1)</label>
+                            <label for="tab_noprocedentes" class="history-tab" data-i18n="tabNoProcedentes">No
+                                procedentes (3)</label>
+                        </div>
+
+                        <div class="history-panels">
+                            <!-- Panel 1: Transcripción llamada -->
+                            <div class="history-panel" id="panel_transcripcion">
+                                <div class="transcript-chat">
+                                    <!-- Llamante -->
+                                    <div class="transcript-row from-caller">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-phone">55 28 91 8868</span>
+                                            <span class="transcript-time">16:13:45 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <div class="transcript-icon" aria-hidden="true">
+                                                <i class="fas fa-wave-square"></i>
+                                            </div>
+                                            <p class="transcript-text highlight">
+                                                911, necesito ayuda. Acaba de ocurrir un accidente entre dos autos.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Operador -->
+                                    <div class="transcript-row from-operator">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-role">Operador inteligente</span>
+                                            <span class="transcript-time">16:13:46 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <p class="transcript-text">
+                                                Recibido. ¿Me confirma la ubicación exacta del accidente?
+                                            </p>
+                                            <div class="transcript-icon transcript-icon--headset" aria-hidden="true">
+                                                <i class="fas fa-headset"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Llamante: ubicación -->
+                                    <div class="transcript-row from-caller">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-phone">55 28 91 8868</span>
+                                            <span class="transcript-time">16:14:01 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <div class="transcript-icon" aria-hidden="true">
+                                                <i class="fas fa-wave-square"></i>
+                                            </div>
+                                            <p class="transcript-text highlight">
+                                                Es en <strong>Juan Escutia 44, Colonia Centro</strong>, frente a la
+                                                Torre Latinoamericana.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Operador: personas lesionadas -->
+                                    <div class="transcript-row from-operator">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-role">Operador inteligente</span>
+                                            <span class="transcript-time">16:14:05 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <p class="transcript-text">
+                                                ¿Hay personas lesionadas o atrapadas en los vehículos?
+                                            </p>
+                                            <div class="transcript-icon transcript-icon--headset" aria-hidden="true">
+                                                <i class="fas fa-headset"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Llamante: reporte de lesionados -->
+                                    <div class="transcript-row from-caller">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-phone">55 28 91 8868</span>
+                                            <span class="transcript-time">16:14:11 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <div class="transcript-icon" aria-hidden="true">
+                                                <i class="fas fa-wave-square"></i>
+                                            </div>
+                                            <p class="transcript-text highlight">
+                                                Sí, hay <strong>2 personas lesionadas</strong>; una no puede salir del
+                                                auto.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Operador: seguridad inmediata -->
+                                    <div class="transcript-row from-operator">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-role">Operador inteligente</span>
+                                            <span class="transcript-time">16:14:15 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <p class="transcript-text">
+                                                Mantenga distancia, no mueva a los heridos y active las intermitentes.
+                                                ¿Observa fuego o derrame de gasolina?
+                                            </p>
+                                            <div class="transcript-icon transcript-icon--headset" aria-hidden="true">
+                                                <i class="fas fa-headset"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Llamante: riesgo controlado -->
+                                    <div class="transcript-row from-caller">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-phone">55 28 91 8868</span>
+                                            <span class="transcript-time">16:14:20 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <div class="transcript-icon" aria-hidden="true">
+                                                <i class="fas fa-wave-square"></i>
+                                            </div>
+                                            <p class="transcript-text highlight">
+                                                No hay fuego ni derrame. Ya señalicé la zona con otros conductores.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Operador: cierre -->
+                                    <div class="transcript-row from-operator">
+                                        <div class="transcript-meta">
+                                            <span class="transcript-role">Operador inteligente</span>
+                                            <span class="transcript-time">16:14:24 hrs</span>
+                                        </div>
+                                        <div class="transcript-bubble">
+                                            <p class="transcript-text">
+                                                Ambulancia y patrulla en camino, tiempo estimado 4 minutos. Permanezca
+                                                en línea para seguimiento.
+                                            </p>
+                                            <div class="transcript-icon transcript-icon--headset" aria-hidden="true">
+                                                <i class="fas fa-headset"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Panel 2: Historial -->
+                            <div class="history-panel" id="panel_historial">
+                                <div class="history-list">
+                                    <div class="history-item selected">
+                                        <div class="item-date"><span>02 Feb</span><span>13:30</span></div>
+                                        <div class="item-content">
+                                            <div class="badge-row"><span class="badge blue">Procedente</span></div>
+                                            <div class="item-title"><strong>09816725567278892</strong> - Accidente de
+                                                automovil con heridos</div>
+                                            <div class="item-address">Chilpancingo 14 . Anahuac 1a sección. EDO MEX.
+                                                01999</div>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="item-date"><span>02 Feb</span><span>13:30</span></div>
+                                        <div class="item-content">
+                                            <div class="item-address">Chilpancingo 14 . Anahuac 1a sección. EDO MEX.
+                                                01999</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 2: Procedentes -->
+                            <div class="history-panel" id="panel_procedentes">
+                                <div class="history-list">
+                                    <div class="history-item">
+                                        <div class="item-date"><span>01 Feb</span><span>10:15</span></div>
+                                        <div class="item-content">
+                                            <div class="badge-row"><span class="badge blue">Procedente</span></div>
+                                            <div class="item-title"><strong>0981122334455</strong> - Robo a casa
+                                                habitación en progreso</div>
+                                            <div class="item-address">Av. Insurgentes Sur 123. Col. Roma Norte. CDMX
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 3: No Procedentes -->
+                            <div class="history-panel" id="panel_noprocedentes">
+                                <div class="history-list">
+                                    <div class="history-item">
+                                        <div class="item-date"><span>31 Ene</span><span>09:00</span></div>
+                                        <div class="item-content">
+                                            <div class="item-title"><strong>Broma</strong> - Llamada silenciosa de niños
+                                            </div>
+                                            <div class="item-address">Origen desconocido - Bloqueado temporalmente</div>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="item-date"><span>30 Ene</span><span>16:45</span></div>
+                                        <div class="item-content">
+                                            <div class="item-title"><strong>Equivocación</strong> - Buscaba servicio de
+                                                cable</div>
+                                        </div>
+                                    </div>
+                                    <div class="history-item">
+                                        <div class="item-date"><span>28 Ene</span><span>11:20</span></div>
+                                        <div class="item-content">
+                                            <div class="item-title"><strong>Falsa alarma</strong> - Reporte de incendio
+                                                descartado</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Panel 4: Transcripción llamada -->
+                        
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Incidents List -->
+                <section class="panel-section incidents-list">
+                    <div class="panel-header">
+                        <h2 data-i18n="incidents">Incidentes</h2>
+                        <div class="header-tools" style="position:relative;">
+                            <i class="fas fa-cog" id="btn-config-incidents" title="Configurar columnas"></i>
+                            <i class="fas fa-chevron-down"></i>
+                            <div id="incident-col-dropdown" class="config-dropdown d-none"
+                                onclick="event.stopPropagation()">
+                                <div class="dropdown-title">Configurar información</div>
+                                <label><input type="checkbox" class="col-toggle" value="field-folio" checked disabled>
+                                    Folio</label>
+                                <label><input type="checkbox" class="col-toggle" value="field-type" checked> Tipo de
+                                    incidente</label>
+                                <label><input type="checkbox" class="col-toggle" value="field-address" checked>
+                                    Dirección</label>
+                                <label><input type="checkbox" class="col-toggle" value="field-phone" checked> Número
+                                    telefónico</label>
+                            </div>
+                        </div>
+                    </div>
+                    <input type="radio" name="incident-tabs" id="tab_abiertos" class="tab-radio" checked>
+                    <input type="radio" name="incident-tabs" id="tab_despachados" class="tab-radio">
+                    <input type="radio" name="incident-tabs" id="tab_cerrados" class="tab-radio">
+
+                    <div class="incidents-stats">
+                        <label for="tab_abiertos" class="stat-box">
+                            <span class="stat-label" data-i18n="open">Abiertos</span>
+                            <span class="stat-value text-green">345</span>
+                        </label>
+                        <label for="tab_despachados" class="stat-box">
+                            <span class="stat-label" data-i18n="dispatched">Despachados</span>
+                            <span class="stat-value">127</span>
+                        </label>
+                        <label for="tab_cerrados" class="stat-box">
+                            <span class="stat-label" data-i18n="closed">Cerrados</span>
+                            <span class="stat-value">210</span>
+                        </label>
+                    </div>
+
+                    <div class="incidents-content">
+                        <!-- Panel Abiertos -->
+                        <div id="panel_abiertos" class="incident-panel">
+                            <div class="search-bar">
+                                <input type="text" data-i18n-placeholder="searchPlaceholder"
+                                    placeholder="Ingresa la búsqueda">
+                                <i class="fas fa-search"></i>
+                            </div>
+
+                            <div class="related-warning">
+                                <span class="text-orange" data-i18n="relatedWarning">*Incidentes posiblemente
+                                    relacionados (2)</span>
+                                <i class="fas fa-exclamation-triangle text-orange"></i>
+                            </div>
+
+                            <ul class="incidents-items">
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766782</strong>
+                                        <span class="field-type"> | Intoxicación / sobredosis / envenenami...</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Siempre Viva 742, Roma Nte.</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1234
+                                        5678</div>
+                                    <i class="fas fa-exclamation-triangle text-orange right-icon"></i>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766783</strong>
+                                        <span class="field-type"> | Accidente automovilístico con lesionados</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Insurgentes Sur y Eje 6 Sur, Del Valle</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9876
+                                        5432</div>
+                                    <i class="fas fa-exclamation-triangle text-orange right-icon"></i>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766784</strong>
+                                        <span class="field-type"> | Grafitis</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Parque de los Venados, Sta Cruz Atoyac</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 2468
+                                        1357</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766785</strong>
+                                        <span class="field-type"> | Alteración del orden público</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Paseo de la Reforma 222, Juárez</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1357
+                                        2468</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766786</strong>
+                                        <span class="field-type"> | Conductor ebrio</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Calz. de Tlalpan y Portales</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1111
+                                        2222</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766787</strong>
+                                        <span class="field-type"> | Persona sospechosa - Merodeo en zona</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Universidad 1111, Xoco</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 3333
+                                        4444</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766788</strong>
+                                        <span class="field-type"> | Robo a comercio - En proceso</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Centro Histórico, Cuauhtémoc</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5555
+                                        6666</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766789</strong>
+                                        <span class="field-type"> | Accidente sin lesionados</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Periférico Sur y San Jerónimo</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 7777
+                                        8888</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766782</strong>
+                                        <span class="field-type"> | Ruido excesivo - Fiesta ruidosa</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Calle 4 #56, San Patricio</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 2222
+                                        3333</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766783</strong>
+                                        <span class="field-type"> | Obstrucción de vialidad - Manifestación</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Zócalo Capitalino, Centro Histórico</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 4444
+                                        5555</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766784</strong>
+                                        <span class="field-type"> | Venta de sustancias prohibidas</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Tepito, Morelos</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 6666
+                                        7777</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766785</strong>
+                                        <span class="field-type"> | Portación de arma blanca</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Metro Chabacano</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 8888
+                                        9999</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766786</strong>
+                                        <span class="field-type"> | Maltrato animal - Denuncia activa</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Bosque de Tlalpan</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1212
+                                        3434</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766787</strong>
+                                        <span class="field-type"> | Daño en propiedad ajena</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Coyoacán 100</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5656
+                                        7878</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766788</strong>
+                                        <span class="field-type"> | Intento de suicidio - Apoyo psicológico</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Viaducto y Tlalpan</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9090
+                                        1212</div>
+                                </li>
+                            </ul>
+                            <div class="pagination">
+                                <i class="fas fa-chevron-left"></i>
+                                <span class="page-num active">1</span>
+                                <span class="page-num">2</span>
+                                <span class="page-num">3</span>
+                                <span class="page-num">4</span>
+                                <span class="page-num">5</span>
+                                <i class="fas fa-chevron-right"></i>
+                            </div>
+                        </div>
+
+                        <!-- Panel Despachados -->
+                        <div id="panel_despachados" class="incident-panel">
+                            <div class="search-bar">
+                                <input type="text" placeholder="Ingresa la búsqueda">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <ul class="incidents-items">
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">UNID00123</strong>
+                                        <span class="field-type"> | Unidad 01 en trayecto - Choque múltiple</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Periférico y Constituyentes</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1122
+                                        3344</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">PATR00554</strong>
+                                        <span class="field-type"> | Patrulla 05 en sitio - Violencia familiar</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Col. del Valle, Sector B</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5566
+                                        7788</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">AMBU00992</strong>
+                                        <span class="field-type"> | Ambulancia 12 despachada - Infarto</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Residencial San Carlos</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9900
+                                        1122</div>
+                                </li>
+                            </ul>
+                            <div class="pagination">
+                                <span class="page-num active">1</span>
+                            </div>
+                        </div>
+
+                        <!-- Panel Cerrados -->
+                        <div id="panel_cerrados" class="incident-panel">
+                            <div class="search-bar">
+                                <input type="text" placeholder="Ingresa la búsqueda">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <ul class="incidents-items">
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99887</strong>
+                                        <span class="field-type"> | Falsa alarma atendida - Llamada de broma</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Zona escolar, Iztapalapa</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1010
+                                        2020</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99443</strong>
+                                        <span class="field-type"> | Incendio sofocado - Casa habitación</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Zaragoza, Pantitlán</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 3030
+                                        4040</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99112</strong>
+                                        <span class="field-type"> | Robo frustrado - Detención de sospechoso</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Galerías Coapa</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5050
+                                        6060</div>
+                                </li>
+                            </ul>
+                            <div class="pagination">
+                                <span class="page-num active">1</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- Resizer for Left Panel -->
+            <div class="resizer" id="resizer-left"></div>
+
+            <!-- Center Column: Incident Details Form -->
+            <main class="center-panel">
+                <div class="panel-widget">
+                    <div class="widget-header">
+                        <h2 data-i18n="incidentType">Tipificación de incidente</h2>
+                        <div class="header-tools">
+                            <i class="fas fa-cog"></i>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="widget-content">
+                        <div class="form-group row">
+                            <div class="input-col stretch">
+                                <label data-i18n="incidentTypeLabel" for="incident-picker-open">Tipo de incidente</label>
+                                <input type="hidden" id="incident-picker-codigo" name="codigo_incidente" value="">
+                                <div class="incident-picker-anchor" id="incident-picker-anchor">
+                                    <button type="button" id="incident-picker-open" class="incident-picker-trigger"
+                                        aria-haspopup="listbox" aria-expanded="false" aria-controls="incident-picker-popover"
+                                        data-i18n-aria="incidentPickerOpenAria">
+                                        <span id="incident-picker-display" class="incident-picker-trigger__inner">
+                                            <span class="incident-picker-trigger__value" id="incident-picker-value" hidden></span>
+                                            <span class="incident-picker-trigger__placeholder" id="incident-picker-placeholder"
+                                                data-i18n="incidentPickerPlaceholder">Seleccione del catálogo CNIE…</span>
+                                        </span>
+                                        <i class="fas fa-chevron-down incident-picker-trigger__chev" aria-hidden="true"></i>
+                                    </button>
+                                    <div id="incident-picker-popover" class="incident-picker-popover d-none" role="region"
+                                        aria-labelledby="incident-picker-title">
+                                        <div class="incident-picker-panel" id="incident-picker-dialog">
+                                            <header class="incident-picker-header">
+                                                <div class="incident-picker-header__titles">
+                                                    <button type="button" class="incident-picker-back d-none" id="incident-picker-back"
+                                                        aria-label="Volver" data-i18n-aria="incidentPickerBackAria">
+                                                        <i class="fas fa-arrow-left" aria-hidden="true"></i>
+                                                    </button>
+                                                    <h3 class="incident-picker-title" id="incident-picker-title" data-i18n="incidentPickerTitle">Seleccionar incidente</h3>
+                                                </div>
+                                                <button type="button" class="incident-picker-close" id="incident-picker-close"
+                                                    data-i18n-aria="closeIncidentPickerAria" aria-label="Cerrar">
+                                                    <i class="fas fa-times" aria-hidden="true"></i>
+                                                </button>
+                                            </header>
+                                            <div class="incident-picker-search-wrap">
+                                                <input type="search" id="incident-picker-search" class="incident-picker-search"
+                                                    data-i18n-placeholder="incidentPickerSearchPh" placeholder="Búsqueda por tipo, subtipo y ID de incidente"
+                                                    data-i18n-aria="incidentPickerSearchPh" autocomplete="off" aria-label="">
+                                                <span class="incident-picker-search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
+                                            </div>
+                                            <div class="incident-picker-body">
+                                                <div class="incident-picker-step" id="incident-picker-step-subtipos">
+                                                    <div id="incident-picker-list" class="incident-picker-list" role="listbox"
+                                                        aria-label="Subtipos de incidente"></div>
+                                                </div>
+                                                <div class="incident-picker-step d-none" id="incident-picker-step-incidentes">
+                                                    <p class="incident-picker-subtipo-path" id="incident-picker-subtipo-path" aria-live="polite"></p>
+                                                    <div id="incident-picker-incident-list" class="incident-picker-list incident-picker-list--incidents"
+                                                        role="listbox"></div>
+                                                </div>
+                                            </div>
+                                            <p class="incident-picker-footer-hint" data-i18n="incidentPickerFooterHint">Catálogo según hoja «Catalogo_Completo» del Excel inteligente.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="input-col shrink">
+                                <label id="priority-field-label" data-i18n="priority">Prioridad</label>
+                                <div class="incident-priority-dots" role="radiogroup"
+                                    aria-labelledby="priority-field-label">
+                                    <label class="incident-priority-dot incident-priority-dot--alta"
+                                        data-i18n-aria="priorityAlta">
+                                        <input type="radio" name="incident-priority" value="alta">
+                                        <span class="incident-priority-dot__circle" aria-hidden="true"></span>
+                                    </label>
+                                    <label class="incident-priority-dot incident-priority-dot--media"
+                                        data-i18n-aria="priorityMedia">
+                                        <input type="radio" name="incident-priority" value="media">
+                                        <span class="incident-priority-dot__circle" aria-hidden="true"></span>
+                                    </label>
+                                    <label class="incident-priority-dot incident-priority-dot--baja"
+                                        data-i18n-aria="priorityBaja">
+                                        <input type="radio" name="incident-priority" value="baja">
+                                        <span class="incident-priority-dot__circle" aria-hidden="true"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="assignedCorps">Corporaciones asignadas</label>
+                            <div class="corp-icons">
+                                <div class="corp-icon"><i class="fas fa-shield-alt"></i></div>
+                                <div class="corp-icon"><i class="fas fa-ambulance"></i></div>
+                                <div class="corp-icon"><i class="fas fa-fire-extinguisher"></i></div>
+                                <div class="corp-icon active"><i class="fas fa-police-box"></i></div>
+                                <div class="corp-icon"><i class="fas fa-hospital"></i></div>
+                                <div class="corp-icon"><i class="fas fa-helicopter"></i></div>
+                                <div class="corp-icon"><i class="fas fa-user-shield"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-widget">
+                    <div class="widget-header">
+                        <h2 data-i18n="callerData">Datos del llamante</h2>
+                        <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="widget-content form-grid-3">
+                        <div class="input-group">
+                            <label data-i18n="firstName">Nombre</label>
+                            <input type="text" data-i18n-placeholder="firstNamePh" placeholder="Ingresa el nombre"
+                                maxlength="50">
+                            <span class="char-count">0/50</span>
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="lastName1">Apellido paterno</label>
+                            <input type="text" data-i18n-placeholder="lastName1Ph"
+                                placeholder="Ingresa el apellido paterno" maxlength="50">
+                            <span class="char-count">0/50</span>
+                        </div>
+                        <div class="input-group">
+                            <label data-i18n="lastName2">Apellido materno</label>
+                            <input type="text" data-i18n-placeholder="lastName2Ph"
+                                placeholder="Ingresa el apellido materno" maxlength="50">
+                            <span class="char-count">0/50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-widget">
+                    <div class="widget-header">
+                        <h2 data-i18n="incidentAddress">Dirección del incidente</h2>
+                        <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="widget-content">
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label data-i18n="state">Estado*</label>
+                                <select required>
+                                    <option value="" disabled selected hidden data-i18n-opt="selectOption">Seleccione
+                                        una opción</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="municipality">Municipio*</label>
+                                <select required>
+                                    <option value="" disabled selected hidden data-i18n-opt="selectOption">Seleccione
+                                        una opción</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group full-width">
+                            <label data-i18n="neighborhood">Colonia*</label>
+                            <select required>
+                                <option value="" disabled selected hidden data-i18n-opt="selectOption">Seleccione una
+                                    opción</option>
+                            </select>
+                        </div>
+                        <div class="input-group full-width">
+                            <label data-i18n="street">Calle</label>
+                            <input type="text" data-i18n-placeholder="streetPh" placeholder="Ingresa la calle"
+                                maxlength="100">
+                            <span class="char-count">0/100</span>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label data-i18n="extNum">Número exterior</label>
+                                <input type="text" data-i18n-placeholder="extNumPh"
+                                    placeholder="Ingresa el número exterior" maxlength="10">
+                                <span class="char-count">0/10</span>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="intNum">Número interior</label>
+                                <input type="text" data-i18n-placeholder="intNumPh"
+                                    placeholder="Ingresa el número interior" maxlength="10">
+                                <span class="char-count">0/10</span>
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="input-group">
+                                <label data-i18n="betweenStreet1">Entre calle 1</label>
+                                <input type="text" data-i18n-placeholder="betweenStreet1Ph"
+                                    placeholder="Ingresa la entre calle 1" maxlength="100">
+                                <span class="char-count">0/100</span>
+                            </div>
+                            <div class="input-group">
+                                <label data-i18n="betweenStreet2">Entre calle 2</label>
+                                <input type="text" data-i18n-placeholder="betweenStreet2Ph"
+                                    placeholder="Ingresa la entre calle 2" maxlength="100">
+                                <span class="char-count">0/100</span>
+                            </div>
+                        </div>
+                        <div class="input-group full-width">
+                            <label data-i18n="reference">Referencia</label>
+                            <input type="text" data-i18n-placeholder="referencePh" placeholder="Ingresa la referencia"
+                                maxlength="200">
+                            <span class="char-count">0/200</span>
+                        </div>
+                        <div class="input-group full-width">
+                            <label data-i18n="postalCode">Código Postal*</label>
+                            <input type="text" data-i18n-placeholder="postalCodePh"
+                                placeholder="Ingresa el código postal" maxlength="5">
+                            <span class="char-count">0/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-widget fill-remaining">
+                    <div class="widget-header">
+                        <h2 data-i18n="incidentDesc">Descripción del incidente</h2>
+                        <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="widget-content textarea-container">
+                        <textarea data-i18n-placeholder="incidentDescPh"
+                            placeholder="Ingresa la descripción del incidente" maxlength="500"></textarea>
+                        <span class="char-count">0/500</span>
+                    </div>
+                </div>
+            </main>
+
+            <!-- Resizer for Right Panel -->
+            <div class="resizer" id="resizer-right"></div>
+
+            <!-- Right Column: Map & Notes -->
+            <aside class="right-panel">
+                <div class="panel-widget map-widget">
+                    <div class="widget-header">
+                        <h2 data-i18n="map">Mapa</h2>
+                        <div class="header-tools">
+                            <i class="fas fa-cog"></i>
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="map-container">
+                        <!-- Embedded Google Maps -->
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15049.234!2d-99.141302!3d19.432608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85ce0026db097507%3A0x54061076265ee841!2sCiudad%20de%20M%C3%A9xico%2C%20CDMX!5e0!3m2!1ses-419!2smx!4v1652390000000!5m2!1ses-419!2smx"
+                            class="map-iframe" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+
+                        <div class="map-tooltip">
+                            <span>55 2891 8907</span>
+                        </div>
+                        <div class="map-marker blue-circle">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="map-marker target-circle">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel-widget notes-widget">
+                    <div class="widget-header">
+                        <h2 data-i18n="incidentNotes">Notas del incidente</h2>
+                        <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
+                    </div>
+                    <div class="widget-content">
+                        <!-- BOTONES DE TABS OCULTOS TEMPORALMENTE
+                        <div class="notes-tabs">
+                            <button class="note-tab active"><i class="fas fa-file-alt"></i></button>
+                            <button class="note-tab"><i class="fas fa-map-marker-alt"></i></button>
+                            <button class="note-tab"><i class="fas fa-file-invoice"></i></button>
+                        </div>
+                        FIN BOTONES OCULTOS -->
+
+                        <div class="search-bar">
+                            <input type="text" data-i18n-placeholder="searchNote" placeholder="Buscar nota...">
+                            <i class="fas fa-search"></i>
+                        </div>
+
+                        <div class="notes-list" id="incident-notes-list">
+                            <div class="note-item">
+                                <div class="note-meta">
+                                    <span class="note-author">OPERADOR911</span>
+                                    <span class="note-time">11-03-2020 / 12:30:32 hrs</span>
+                                </div>
+                                <div class="note-text">1. Actualización de dirección (Calle 2 . Col. Centro , Guanajuato
+                                    , Guanajuato)</div>
+                            </div>
+                            <div class="note-item">
+                                <div class="note-meta">
+                                    <span class="note-author">OPERADOR911</span>
+                                    <span class="note-time">11-03-2020 / 12:30:32 hrs</span>
+                                </div>
+                                <div class="note-text">2. Actualización de incidente a "asfixia"</div>
+                            </div>
+                        </div>
+
+                        <div class="notes-composer">
+                            <div class="notes-composer-row">
+                                <input type="text" id="incident-note-input" class="notes-input" maxlength="500"
+                                    data-i18n-placeholder="newIncidentNotePh" placeholder="Escribe una nota…"
+                                    data-i18n-aria="incidentNoteInputAria" aria-label="Capturar nueva nota del incidente"
+                                    autocomplete="off">
+                                <button type="button" class="notes-send-btn" id="incident-note-submit"
+                                    data-i18n-aria="addNoteBtnAria" aria-label="Agregar nota al listado">
+                                    <i class="fas fa-plus" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Dynamic Side Panel (Opción B) -->
+            <div class="resizer d-none" id="resizer-dynamic"></div>
+            <aside class="right-panel dynamic-panel d-none" id="dynamic-panel">
+                <div class="panel-section unified-card">
+                    <div class="panel-header">
+                        <h2 id="dynamic-panel-title">Nuevo Panel</h2>
+                        <div class="header-tools">
+                            <i class="fas fa-times dynamic-close-icon" id="close-dynamic-panel"></i>
+                        </div>
+                    </div> <!-- CIERRE DEL PANEL HEADER QUE FALTABA -->
+
+                    <div class="widget-content dynamic-content-wrapper">
+                        <div id="dynamic-panel-content" class="dynamic-content-inner">
+                            Contenido de la herramienta seleccionada.
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Side Navigation Bar -->
+            <nav class="side-nav">
+                <div class="nav-icons-top">
+                    <!-- Opción 1: Panel de Unidades -->
+                    <a href="#" class="nav-icon active" data-panel-title="Unidades" title="Unidades">
+                        <i class="fas fa-car-side"></i>
+                    </a>
+                    <!-- Opción 2: Panel de Personas Involucradas -->
+                    <a href="#" class="nav-icon" data-panel-title="Personas involucradas" title="Personas involucradas">
+                        <i class="fas fa-user"></i>
+                        <span class="nav-badge">1</span>
+                    </a>
+                    <!-- Opción 3: Panel de Vehículos Involucrados -->
+                    <a href="#" class="nav-icon" data-panel-title="Vehículos involucrados"
+                        title="Vehículos involucrados">
+                        <i class="fas fa-car"></i>
+                        <span class="nav-badge">1</span>
+                    </a>
+                </div>
+                <div class="nav-icons-bottom">
+                    <a href="#" class="nav-icon alert" data-panel-title="Alertas" title="Alertas">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Panel lateral de usuario -->
+    <div id="user-panel-backdrop" class="user-panel-backdrop" aria-hidden="true"></div>
+    <aside id="user-panel" class="user-panel" role="dialog" aria-modal="true" aria-labelledby="user-panel-heading"
+        aria-hidden="true">
+        <header class="user-panel__header">
+            <div class="user-panel__identity">
+                <div class="user-panel__avatar" aria-hidden="true">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-panel__titles">
+                    <h2 id="user-panel-heading" class="user-panel__name">DespQACEROUNO</h2>
+                    <p class="user-panel__role text-desc" data-i18n="userTitle">Despachador 911</p>
+                </div>
+            </div>
+            <button type="button" class="user-panel__close" id="user-panel-close" data-i18n-aria="closeUserPanel"
+                aria-label="Cerrar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+        </header>
+        <nav class="user-panel__nav" aria-label="Cuenta de usuario">
+            <a href="#" class="user-panel__action">
+                <i class="fas fa-id-card" aria-hidden="true"></i>
+                <span data-i18n="userPanelProfile">Perfil</span>
+            </a>
+            <a href="#" class="user-panel__action">
+                <i class="fas fa-key" aria-hidden="true"></i>
+                <span data-i18n="userPanelChangePassword">Cambiar contraseña</span>
+            </a>
+            <div class="user-panel__settings">
+                <div class="user-panel__settings-item">
+                    <span class="user-panel__settings-label" data-i18n="userPanelLanguage">Idioma</span>
+                    <div class="lang-switcher user-panel__lang-switcher">
+                        <button class="lang-btn active" data-lang="es" title="Español">
+                            🇲🇽 ES
+                        </button>
+                        <button class="lang-btn" data-lang="en" title="English">
+                            🇺🇸 EN
+                        </button>
+                    </div>
+                </div>
+                <div class="user-panel__settings-item">
+                    <span class="user-panel__settings-label" data-i18n="userPanelTheme">Tema</span>
+                    <div class="theme-switch-wrapper user-panel__theme-switch-wrapper">
+                        <label class="theme-switch" title="Cambiar Tema">
+                            <input type="checkbox" data-theme-toggle id="user-panel-theme-toggle">
+                            <span class="slider round">
+                                <i class="fas fa-sun sun-icon"></i>
+                                <i class="fas fa-moon moon-icon"></i>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="user-panel__logout-btn" data-i18n="userPanelLogout">
+                <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+                Cerrar sesión
+            </button>
+        </nav>
+        <footer class="user-panel__footer">
+            <a href="#" class="user-panel__footer-link" data-i18n="userPanelTerms">Términos y condiciones</a>
+            <a href="#" class="user-panel__footer-link" data-i18n="userPanelPrivacy">Aviso de privacidad</a>
+        </footer>
+    </aside>
+
+    <!-- Templates for Dynamic Panel -->
+    <template id="tpl-escritorio">
+        <div class="units-view">
+            <div class="search-bar">
+                <input type="text" placeholder="Búsqueda por núm. de unidad, sector">
+                <i class="fas fa-search"></i>
+            </div>
+            <input type="radio" name="unit-tabs" id="tab_todas_unidades" class="tab-radio" checked>
+            <input type="radio" name="unit-tabs" id="tab_disponibles_unidades" class="tab-radio">
+            <input type="radio" name="unit-tabs" id="tab_asignadas_unidades" class="tab-radio">
+            <input type="radio" name="unit-tabs" id="tab_otras_unidades" class="tab-radio">
+
+            <div class="units-stats">
+                <label for="tab_todas_unidades" class="stat-box">
+                    <span class="stat-label">Todas</span>
+                    <span class="stat-value text-primary text-white">112</span>
+                </label>
+                <label for="tab_disponibles_unidades" class="stat-box">
+                    <span class="stat-label">Disponibles</span>
+                    <span class="stat-value text-green">75</span>
+                </label>
+                <label for="tab_asignadas_unidades" class="stat-box">
+                    <span class="stat-label">Asignadas</span>
+                    <span class="stat-value text-orange">15</span>
+                </label>
+                <label for="tab_otras_unidades" class="stat-box">
+                    <span class="stat-label">Otras</span>
+                    <span class="stat-value">32</span>
+                </label>
+            </div>
+
+            <div class="units-container">
+                <div class="units-sidebar">
+                    <div class="corp-icon-btn"><i class="fas fa-shield-alt"></i></div>
+                    <div class="corp-icon-btn"><i class="fas fa-ambulance"></i></div>
+                    <div class="corp-icon-btn"><i class="fas fa-fire-extinguisher"></i></div>
+                    <div class="corp-icon-btn"><i class="fas fa-helicopter"></i></div>
+                </div>
+
+                <div class="units-content">
+                    <!-- Panel TODAS -->
+                    <div id="panel_todas_unidades" class="unit-panel">
+                        <div class="list-section-title">Unidades asignadas al incidente</div>
+                        <ul class="units-list" id="assigned-units-list">
+                            <li class="unit-item assigned atendida cursor-pointer" onclick="this.classList.toggle('expanded')">
+                                <div class="unit-main">
+                                    <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
+                                    <div class="unit-details">
+                                        <div class="unit-title"><strong>U.001 - sector Centro</strong></div>
+                                        <div class="unit-subtitle">Grupo operativo 1 / INC-2026-104521</div>
+                                    </div>
+                                    <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                                </div>
+                                <div class="unit-expanded-details" onclick="event.stopPropagation()">
+                                    <div class="unit-expand-time">11-03-2020 12:34:00...</div>
+                                    <div class="unit-expand-actions">
+                                        <div class="expanded-select-wrapper">
+                                            <select onchange="handleUnitStatusChange(event)">
+                                                <option>En el lugar</option>
+                                                <option>En camino</option>
+                                                <option>Finalizado</option>
+                                            </select>
+                                        </div>
+                                        <div class="expanded-timer">00:04:26</div>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="unit-item assigned cursor-pointer" onclick="this.classList.toggle('expanded')">
+                                <div class="unit-main">
+                                    <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
+                                    <div class="unit-details">
+                                        <div class="unit-title"><strong>A.012 - sector Norte</strong></div>
+                                        <div class="unit-subtitle">Rescate / INC-2026-104522</div>
+                                    </div>
+                                    <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                                </div>
+                                <div class="unit-expanded-details" onclick="event.stopPropagation()">
+                                    <div class="unit-expand-time">11-03-2020 12:34:00...</div>
+                                    <div class="unit-expand-actions">
+                                        <div class="expanded-select-wrapper">
+                                            <select>
+                                                <option>En el lugar</option>
+                                                <option>En camino</option>
+                                                <option>Finalizado</option>
+                                            </select>
+                                        </div>
+                                        <div class="expanded-timer">00:04:26</div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <div class="list-section-title">Otras unidades</div>
+                        <ul class="units-list" id="other-units-list">
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon yellow"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>A.015 - sector Sur</strong></div>
+                                    <div class="unit-subtitle">Paramédicos / INC-2026-104523</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon red"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>B.005 - sector Este</strong></div>
+                                    <div class="unit-subtitle">Bomberos / En lugar</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.021 - sector Oeste</strong></div>
+                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.022 - sector Oeste</strong></div>
+                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.023 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Tránsito / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.024 - sector Norte</strong></div>
+                                    <div class="unit-subtitle">Grupo operativo 2 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item" draggable="true">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.025 - sector Sur</strong></div>
+                                    <div class="unit-subtitle">Grupo operativo 3 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.026 - sector Este</strong></div>
+                                    <div class="unit-subtitle">Fuerza especial / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.027 - sector Norte</strong></div>
+                                    <div class="unit-subtitle">Prevención / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>A.030 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Base 1 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>A.031 - sector Sur</strong></div>
+                                    <div class="unit-subtitle">Base 2 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>B.010 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Estación 1 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>B.011 - sector Norte</strong></div>
+                                    <div class="unit-subtitle">Estación 2 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.040 - sector Este</strong></div>
+                                    <div class="unit-subtitle">Vialidad / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.041 - sector Oeste</strong></div>
+                                    <div class="unit-subtitle">Vialidad / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>H.001 - Centro</strong></div>
+                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>H.002 - Norte</strong></div>
+                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.055 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Apoyo aéreo / INC-2026-104524</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panel DISPONIBLES -->
+                    <div id="panel_disponibles_unidades" class="unit-panel">
+                        <ul class="units-list">
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.021 - sector Oeste</strong></div>
+                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>A.030 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Base 1 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>B.010 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Estación 1 / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panel ASIGNADAS -->
+                    <div id="panel_asignadas_unidades" class="unit-panel">
+                        <ul class="units-list">
+                            <li class="unit-item">
+                                <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>U.001 - sector Centro</strong></div>
+                                    <div class="unit-subtitle">Grupo operativo 1 / INC-2026-104525</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon yellow"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>A.015 - sector Sur</strong></div>
+                                    <div class="unit-subtitle">Paramédicos / INC-2026-104526</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Panel OTRAS -->
+                    <div id="panel_otras_unidades" class="unit-panel">
+                        <ul class="units-list">
+                            <li class="unit-item">
+                                <div class="unit-status-icon red"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>B.005 - sector Este</strong></div>
+                                    <div class="unit-subtitle">Bomberos / En lugar</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
+                            </li>
+                            <li class="unit-item">
+                                <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
+                                <div class="unit-details">
+                                    <div class="unit-title"><strong>H.001 - Centro</strong></div>
+                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                </div>
+                                <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="pagination">
+                <i class="fas fa-chevron-left"></i>
+                <span class="page-num active">1</span>
+                <span class="page-num">2</span>
+                <span class="page-num">3</span>
+                <span class="page-num">4</span>
+                <span class="page-num">5</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+    </template>
+
+    <!-- Template para Personas Involucradas -->
+    <template id="tpl-personas-involucradas">
+        <div class="p-1rem" id="personas-list-view">
+            <div class="d-flex justify-content-between align-items-center mb-1rem">
+                <p class="text-desc mb-0" data-i18n="registeredPeople">Personas involucradas en el incidente</p>
+            </div>
+            <div class="search-bar mb-1rem">
+                <input type="text" data-i18n-placeholder="searchPersonPlaceholder" placeholder="Buscar persona...">
+                <i class="fas fa-search"></i>
+            </div>
+            <ul class="units-list">
+                <li class="person-card">
+                    <div class="person-card-img">
+                        <img src="images/Hombrecriminal.png" alt="Criminal">
+                    </div>
+                    <div class="person-card-details">
+                        <p class="person-info">Juan Fernandez Rodriguez / “El Ferras” / 175cm / 80kg / 32 años / Hombre
+                            / Presunto agresor</p>
+                        <p class="person-meta">Capturó: Oscar.Santiago (24/11/2021)</p>
+                    </div>
+                    <div class="person-card-actions">
+                        <button class="btn-action btn-danger"><i class="fas fa-trash-alt"></i></button>
+                        <button class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn-primary full-width mt-1rem" id="btn-add-persona">
+                <i class="fas fa-plus"></i> <span data-i18n="addPerson">Agregar involucrado</span>
+            </button>
+        </div>
+        <div class="p-1rem d-none" id="personas-form-view">
+            <div class="d-flex justify-content-between mb-1rem cursor-pointer" id="btn-back-personas">
+                <div class="d-flex align-items-center gap-sm">
+                    <i class="fas fa-arrow-left"></i> <span class="font-weight-600" data-i18n="back">Regresar</span>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="input-group">
+                    <label>Nombre <span class="text-red">*</span></label>
+                    <input type="text" placeholder="Nombre" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+                <div class="input-group">
+                    <label>Alias</label>
+                    <input type="text" placeholder="Alias" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Apellido Paterno</label>
+                    <input type="text" placeholder="Apellido Paterno" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+                <div class="input-group">
+                    <label>Apellido Materno</label>
+                    <input type="text" placeholder="Apellido Materno" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+            </div>
+            <div class="form-grid-3 mt-1rem">
+                <div class="input-group">
+                    <label>Estatura (cm)</label>
+                    <input type="number" placeholder="ejem. 180">
+                </div>
+                <div class="input-group">
+                    <label>Peso (kg)</label>
+                    <input type="number" placeholder="ejem. 80">
+                </div>
+                <div class="input-group">
+                    <label>Edad</label>
+                    <input type="number" placeholder="ejem. 18">
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Sexo</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="M">Masculino</option>
+                        <option value="F">Femenino</option>
+                        <option value="O">Otro</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tipo de implicado <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Victima">Víctima</option>
+                        <option value="Testigo">Testigo</option>
+                        <option value="Sospechoso">Sospechoso</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group full-width mt-1rem textarea-container">
+                <label>Observaciones</label>
+                <textarea placeholder="Observaciones" maxlength="200"></textarea>
+                <span class="char-count">0/200</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-1rem mb-1rem file-upload-group">
+                <label class="mb-0">Adjuntar evidencia (max 2MB)</label>
+                <label class="btn-upload mb-0">
+                    Seleccionar archivo <i class="fas fa-upload ml-sm"></i>
+                    <input type="file" class="d-none">
+                </label>
+            </div>
+            <button class="btn-primary full-width mt-1rem">Agregar involucrado</button>
+        </div>
+    </template>
+
+    <!-- Template para Vehículos Involucrados -->
+    <template id="tpl-vehiculos-involucrados">
+        <div class="p-1rem" id="vehiculos-list-view">
+            <div class="d-flex justify-content-between align-items-center mb-1rem">
+                <p class="text-desc mb-0" data-i18n="registeredVehicles">Vehículos involucrados en el incidente</p>
+            </div>
+            <div class="search-bar mb-1rem">
+                <input type="text" data-i18n-placeholder="searchVehiclePlaceholder" placeholder="Buscar vehículo...">
+                <i class="fas fa-search"></i>
+            </div>
+            <ul class="units-list">
+                <li class="person-card">
+                    <div class="person-card-img">
+                        <img src="images/auto.png" alt="Auto">
+                    </div>
+                    <div class="person-card-details">
+                        <p class="person-info">NNE8857 / Ciudad de México / 1909876543 / Honda / Accord / 2021 / Blanco
+                            / Particular / Secuestro / 12345 / 987654321 / 0987654321</p>
+                        <p class="person-meta">Capturó: Oscar.Santiago (24/11/2021)</p>
+                    </div>
+                    <div class="person-card-actions">
+                        <button class="btn-action btn-danger"><i class="fas fa-trash-alt"></i></button>
+                        <button class="btn-action btn-edit"><i class="fas fa-pen"></i></button>
+                    </div>
+                </li>
+            </ul>
+            <button class="btn-primary full-width mt-1rem" id="btn-add-vehiculo">
+                <i class="fas fa-plus"></i> <span data-i18n="addPerson">Agregar involucrado</span>
+            </button>
+        </div>
+        <div class="p-1rem d-none" id="vehiculos-form-view">
+            <div class="d-flex justify-content-between mb-1rem cursor-pointer" id="btn-back-vehiculos">
+                <div class="d-flex align-items-center gap-sm">
+                    <i class="fas fa-arrow-left"></i> <span class="font-weight-600" data-i18n="back">Regresar</span>
+                </div>
+            </div>
+            <div class="form-grid-2">
+                <div class="input-group">
+                    <label>Placa del vehículo <span class="text-red">*</span></label>
+                    <input type="text" placeholder="Ingresar placa" maxlength="20">
+                    <span class="char-count">0/20</span>
+                </div>
+                <div class="input-group">
+                    <label>Estado <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="CDMX">CDMX</option>
+                        <option value="EDOMEX">EDOMEX</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Número de serie</label>
+                    <input type="text" placeholder="Num. serie" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+                <div class="input-group">
+                    <label>Marca del vehículo <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Ford">Ford</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Modelo del vehículo <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Civic">Civic</option>
+                        <option value="F-150">F-150</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Año del vehículo</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="2020">2020</option>
+                        <option value="2018">2018</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Color del vehículo <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Rojo">Rojo</option>
+                        <option value="Blanco">Blanco</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tipo de transporte <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Particular">Particular</option>
+                        <option value="Publico">Público</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Tipo de involucrado</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="Robado">Robado</option>
+                        <option value="Sospechoso">Sospechoso</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>NUC</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccionar</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>NIC <span class="text-red">*</span></label>
+                    <input type="text" placeholder="NIC" maxlength="20">
+                    <span class="char-count">0/20</span>
+                </div>
+                <div class="input-group">
+                    <label>Número de serie de motor <span class="text-red">*</span></label>
+                    <input type="text" placeholder="No. serie motor" maxlength="50">
+                    <span class="char-count">0/50</span>
+                </div>
+            </div>
+            <div class="input-group full-width mt-1rem textarea-container">
+                <label>Observaciones</label>
+                <textarea placeholder="Observaciones" maxlength="200"></textarea>
+                <span class="char-count">0/200</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mt-1rem mb-1rem file-upload-group">
+                <label class="mb-0">Adjuntar evidencia (max 2MB)</label>
+                <label class="btn-upload mb-0">
+                    Seleccionar archivo <i class="fas fa-upload ml-sm"></i>
+                    <input type="file" class="d-none">
+                </label>
+            </div>
+            <button class="btn-primary full-width mt-1rem">Agregar involucrado</button>
+        </div>
+    </template>
+
+    <div id="modal-cierre-unidad" class="modal-overlay d-none">
+        <div class="modal-content-cierre">
+            <div class="modal-header-cierre">
+                <h3 class="modal-title-cierre">Cerrar Sector</h3>
+                <div class="modal-header-right-cierre">
+                    <span class="modal-folio-cierre">FOLIO: CUN250026320</span>
+                    <i class="fas fa-times cursor-pointer btn-close-modal" onclick="closeCierreModal()"></i>
+                </div>
+            </div>
+            <div class="modal-subtitle-cierre">PERSONA TIRADA EN VÍA PÚBLICA</div>
+            
+            <div class="modal-body-cierre">
+                <div class="form-group-cierre">
+                    <label>Sector <span class="text-red">*</span></label>
+                    <select id="modal-select-grupo" class="full-width" required onchange="checkCierreForm()">
+                        <option value="" disabled selected>Seleccione grupo...</option>
+                        <option value="1">EMERGENCIAS 911 BENITO JUAREZ</option>
+                        <option value="2">SECTOR DEL VALLE</option>
+                    </select>
+                </div>
+                
+                <div class="form-group-cierre">
+                    <label>Tipo de atención / Motivo de cierre <span class="text-red">*</span></label>
+                    <select id="modal-select-motivo" class="full-width" required onchange="checkCierreForm()">
+                        <option value="" disabled selected>Seleccione un motivo...</option>
+                        <option value="1">Atención finalizada con éxito</option>
+                        <option value="2">Falsa alarma</option>
+                        <option value="3">Cancelado por el solicitante</option>
+                    </select>
+                </div>
+
+                <div class="form-group-cierre textarea-group-cierre">
+                    <label>Observaciones <span class="text-red">*</span></label>
+                    <div class="textarea-wrapper-cierre">
+                        <textarea id="modal-textarea-obs" placeholder="Observaciones Generales..." oninput="checkCierreForm()"></textarea>
+                        <span class="char-counter">0 / 5000</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-footer-cierre">
+                <button id="btn-cierre-submit" class="btn-primary btn-cierre-action" disabled onclick="closeCierreModal()">CERRAR SECTOR</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Drag to Resize Panels Script -->
+    <script>
+        const resizerLeft = document.getElementById('resizer-left');
+        const resizerRight = document.getElementById('resizer-right');
+        const grid = document.querySelector('.main-container');
+        const leftPanel = document.querySelector('.left-panel');
+        const rightPanel = document.querySelector('.right-panel');
+        const sideNav = document.querySelector('.side-nav');
+
+        let leftPanPercent = 26.5;
+        let rightPanPercent = 26.5;
+        let isResizingLeft = false;
+        let isResizingRight = false;
+
+        resizerLeft.addEventListener('mousedown', (e) => {
+            isResizingLeft = true;
+            const gridWidth = grid.getBoundingClientRect().width;
+            leftPanPercent = (leftPanel.getBoundingClientRect().width / gridWidth) * 100;
+
+            resizerLeft.classList.add('active');
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+        });
+
+        resizerRight.addEventListener('mousedown', (e) => {
+            isResizingRight = true;
+            const gridWidth = grid.getBoundingClientRect().width;
+            rightPanPercent = (rightPanel.getBoundingClientRect().width / gridWidth) * 100;
+
+            resizerRight.classList.add('active');
+            document.body.style.cursor = 'col-resize';
+            document.body.style.userSelect = 'none';
+        });
+
+        let isDynamicPanelOpen = false;
+        const dynamicPanPercent = 20;
+        const dynamicPanel = document.getElementById('dynamic-panel');
+        const resizerDynamic = document.getElementById('resizer-dynamic');
+
+        function updateMainGrid() {
+            let layout = `${leftPanPercent}% 4px 1fr 4px ${rightPanPercent}%`;
+            if (isDynamicPanelOpen) {
+                layout += ` 4px ${dynamicPanPercent}%`;
+                dynamicPanel.classList.remove('d-none');
+                resizerDynamic.classList.remove('d-none');
+            } else {
+                dynamicPanel.classList.add('d-none');
+                resizerDynamic.classList.add('d-none');
+            }
+            layout += ` 3.1rem`;
+            grid.style.gridTemplateColumns = layout;
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            if (!isResizingLeft && !isResizingRight) return;
+
+            const gridWidth = grid.getBoundingClientRect().width;
+
+            if (isResizingLeft) {
+                leftPanPercent = (e.clientX / gridWidth) * 100;
+                if (leftPanPercent < 15) leftPanPercent = 15;
+                if (leftPanPercent > 45) leftPanPercent = 45;
+            }
+
+            if (isResizingRight) {
+                const navWidth = sideNav ? sideNav.getBoundingClientRect().width : 50;
+                // Si el panel dinámico está abierto, ajusta la posición esperada 
+                const dynamicWidth = isDynamicPanelOpen ? (gridWidth * (dynamicPanPercent / 100)) + 4 : 0;
+                let pxWidth = gridWidth - e.clientX - navWidth - dynamicWidth;
+
+                rightPanPercent = (pxWidth / gridWidth) * 100;
+
+                if (rightPanPercent < 15) rightPanPercent = 15;
+                if (rightPanPercent > 45) rightPanPercent = 45;
+            }
+
+            // Reapply grid taking into consideration the dynamically adjusted sizes
+            updateMainGrid();
+        });
+
+        document.addEventListener('mouseup', () => {
+            if (isResizingLeft || isResizingRight) {
+                isResizingLeft = false;
+                isResizingRight = false;
+                resizerLeft.classList.remove('active');
+                resizerRight.classList.remove('active');
+                document.body.style.cursor = 'default';
+                document.body.style.userSelect = 'auto';
+            }
+        });
+
+        // Theme Toggle Logic
+        const rootElement = document.documentElement;
+        const themeToggles = document.querySelectorAll('[data-theme-toggle]');
+
+        // Check for saved theme preference or use default dark
+        const currentTheme = localStorage.getItem('theme') || 'dark';
+        const isLightTheme = currentTheme === 'light';
+
+        if (isLightTheme) {
+            rootElement.setAttribute('data-theme', 'light');
+        }
+
+        themeToggles.forEach(toggle => {
+            toggle.checked = isLightTheme;
+            toggle.addEventListener('change', () => {
+                const shouldUseLight = toggle.checked;
+
+                if (shouldUseLight) {
+                    rootElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('theme', 'light');
+                } else {
+                    rootElement.removeAttribute('data-theme');
+                    localStorage.setItem('theme', 'dark');
+                }
+
+                themeToggles.forEach(otherToggle => {
+                    otherToggle.checked = shouldUseLight;
+                });
+            });
+        });
+
+        // Accordion / Collapsible Logic
+        const headers = document.querySelectorAll('.panel-header, .widget-header');
+
+        headers.forEach(header => {
+            header.addEventListener('click', () => {
+                // Find the nearest parent that is a widget or section
+                const parent = header.closest('.panel-widget, .panel-section');
+                if (parent) {
+                    parent.classList.toggle('panel-collapsed');
+                }
+            });
+        });
+
+        // Character Counter Logic
+        const charCountInputs = document.querySelectorAll('input[maxlength], textarea[maxlength]');
+
+        charCountInputs.forEach(input => {
+            const counter = input.parentElement.querySelector('.char-count');
+            if (counter) {
+                // Initialize
+                counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+
+                // Update on input
+                input.addEventListener('input', () => {
+                    counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+                });
+            }
+        });
+
+        // Dynamic Panel Side Nav Logic
+        const navIcons = document.querySelectorAll('.side-nav .nav-icon');
+        const closeDynamicPanelBtn = document.getElementById('close-dynamic-panel');
+        const dynamicPanelTitle = document.getElementById('dynamic-panel-title');
+        const dynamicPanelContent = document.getElementById('dynamic-panel-content');
+
+        navIcons.forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // If it's already active and panel is open, close it
+                if (icon.classList.contains('active') && isDynamicPanelOpen) {
+                    isDynamicPanelOpen = false;
+                    updateMainGrid();
+                    return;
+                }
+
+                // Remove active class from all
+                navIcons.forEach(nav => nav.classList.remove('active'));
+
+                // Set active to clicked
+                icon.classList.add('active');
+
+                // Set content based on data-attribute
+                const title = icon.getAttribute('data-panel-title') || 'Panel Módulo';
+                dynamicPanelTitle.innerText = title;
+
+                if (title === "Escritorio" || title === "Unidades") {
+                    const tpl = document.getElementById('tpl-escritorio');
+                    dynamicPanelContent.innerHTML = tpl.innerHTML;
+                    if (typeof initDragAndDrop === 'function') initDragAndDrop();
+                } else if (title === "Personas involucradas") {
+                    const tpl = document.getElementById('tpl-personas-involucradas');
+                    dynamicPanelContent.innerHTML = tpl.innerHTML;
+
+                    const btnAdd = dynamicPanelContent.querySelector('#btn-add-persona');
+                    const btnBack = dynamicPanelContent.querySelector('#btn-back-personas');
+                    const listView = dynamicPanelContent.querySelector('#personas-list-view');
+                    const formView = dynamicPanelContent.querySelector('#personas-form-view');
+
+                    if (btnAdd && btnBack) {
+                        btnAdd.addEventListener('click', () => {
+                            listView.classList.add('d-none');
+                            formView.classList.remove('d-none');
+                        });
+                        btnBack.addEventListener('click', () => {
+                            formView.classList.add('d-none');
+                            listView.classList.remove('d-none');
+                        });
+                    }
+
+                    // Attach char counter logic to new inputs inside dynamic container
+                    const newInputs = dynamicPanelContent.querySelectorAll('input[maxlength], textarea[maxlength]');
+                    newInputs.forEach(input => {
+                        const counter = input.parentElement.querySelector('.char-count');
+                        if (counter) {
+                            counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+                            input.addEventListener('input', () => {
+                                counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+                            });
+                        }
+                    });
+                } else if (title === "Vehículos involucrados") {
+                    const tpl = document.getElementById('tpl-vehiculos-involucrados');
+                    dynamicPanelContent.innerHTML = tpl.innerHTML;
+
+                    const btnAdd = dynamicPanelContent.querySelector('#btn-add-vehiculo');
+                    const btnBack = dynamicPanelContent.querySelector('#btn-back-vehiculos');
+                    const listView = dynamicPanelContent.querySelector('#vehiculos-list-view');
+                    const formView = dynamicPanelContent.querySelector('#vehiculos-form-view');
+
+                    if (btnAdd && btnBack) {
+                        btnAdd.addEventListener('click', () => {
+                            listView.classList.add('d-none');
+                            formView.classList.remove('d-none');
+                        });
+                        btnBack.addEventListener('click', () => {
+                            formView.classList.add('d-none');
+                            listView.classList.remove('d-none');
+                        });
+                    }
+
+                    // Attach char counter logic to new inputs inside dynamic container
+                    const newInputs = dynamicPanelContent.querySelectorAll('input[maxlength], textarea[maxlength]');
+                    newInputs.forEach(input => {
+                        const counter = input.parentElement.querySelector('.char-count');
+                        if (counter) {
+                            counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+                            input.addEventListener('input', () => {
+                                counter.innerText = `${input.value.length}/${input.getAttribute('maxlength')}`;
+                            });
+                        }
+                    });
+                } else {
+                    dynamicPanelContent.innerHTML = `<p>Opciones y configuraciones avanzadas para: ${title}</p>`;
+                }
+
+                // Open panel
+                isDynamicPanelOpen = true;
+                updateMainGrid();
+            });
+        });
+
+        closeDynamicPanelBtn.addEventListener('click', () => {
+            isDynamicPanelOpen = false;
+            updateMainGrid();
+        });
+
+        // =========================================
+        // SISTEMA DE INTERNACIONALIZACIÓN (i18n)
+        // =========================================
+        const translations = {
+            es: {
+                operatorBtn: 'Atendido por Operador',
+                userMenuTriggerAria: 'Abrir menú de usuario',
+                closeUserPanel: 'Cerrar panel de usuario',
+                userPanelProfile: 'Perfil',
+                userPanelChangePassword: 'Cambiar contraseña',
+                userPanelLanguage: 'Idioma',
+                userPanelTheme: 'Tema',
+                userPanelLogout: 'Cerrar sesión',
+                userPanelTerms: 'Términos y condiciones',
+                userPanelPrivacy: 'Aviso de privacidad',
+                userTitle: 'Despachador 911',
+                callStatus: 'En llamada',
+                mobile: 'Movil',
+                blacklistLabel: 'En blacklist por :',
+                blacklistReason: 'Broma de niños',
+                tabHistorial: 'Historial de llamadas',
+                tabProcedentes: 'Procedentes (1)',
+                tabNoProcedentes: 'No procedentes (3)',
+                tabTranscripcion: 'Transcripción llamada',
+                incidents: 'Incidentes',
+                open: 'Abiertos',
+                dispatched: 'Despachados',
+                closed: 'Cerrados',
+                relatedWarning: '*Incidentes posiblemente relacionados (2)',
+                searchPlaceholder: 'Ingresa la búsqueda',
+                incidentType: 'Tipificación de incidente',
+                incidentTypeLabel: 'Tipo de incidente',
+                selectOption: 'Seleccione una opción',
+                incidentPickerPlaceholder: 'Seleccione del catálogo CNIE…',
+                incidentPickerTitle: 'Seleccionar incidente',
+                incidentPickerSearchPh: 'Búsqueda por tipo, subtipo y ID de incidente',
+                incidentPickerFooterHint: 'Catálogo según hoja «Catalogo_Completo» del Excel inteligente.',
+                incidentPickerOpenAria: 'Abrir catálogo de incidentes',
+                incidentPickerBackAria: 'Volver al listado de subtipos',
+                closeIncidentPickerAria: 'Cerrar selector de incidente',
+                priority: 'Prioridad',
+                priorityAlta: 'Alta',
+                priorityMedia: 'Media',
+                priorityBaja: 'Baja',
+                assignedCorps: 'Corporaciones asignadas',
+                callerData: 'Datos del llamante',
+                firstName: 'Nombre',
+                firstNamePh: 'Ingresa el nombre',
+                lastName1: 'Apellido paterno',
+                lastName1Ph: 'Ingresa el apellido paterno',
+                lastName2: 'Apellido materno',
+                lastName2Ph: 'Ingresa el apellido materno',
+                incidentAddress: 'Dirección del incidente',
+                state: 'Estado*',
+                municipality: 'Municipio*',
+                neighborhood: 'Colonia*',
+                street: 'Calle',
+                streetPh: 'Ingresa la calle',
+                extNum: 'Número exterior',
+                extNumPh: 'Ingresa el número exterior',
+                intNum: 'Número interior',
+                intNumPh: 'Ingresa el número interior',
+                betweenStreet1: 'Entre calle 1',
+                betweenStreet1Ph: 'Ingresa la entre calle 1',
+                betweenStreet2: 'Entre calle 2',
+                betweenStreet2Ph: 'Ingresa la entre calle 2',
+                reference: 'Referencia',
+                referencePh: 'Ingresa la referencia',
+                postalCode: 'Código Postal*',
+                postalCodePh: 'Ingresa el código postal',
+                incidentDesc: 'Descripción del incidente',
+                incidentDescPh: 'Ingresa la descripción del incidente',
+                map: 'Mapa',
+                incidentNotes: 'Notas del incidente',
+                searchNote: 'Buscar nota...',
+                newIncidentNotePh: 'Escribe una nota…',
+                incidentNoteInputAria: 'Capturar nueva nota del incidente',
+                addNoteBtnAria: 'Agregar nota al listado',
+            },
+            en: {
+                operatorBtn: 'Answered by Operator',
+                userMenuTriggerAria: 'Open user menu',
+                closeUserPanel: 'Close user panel',
+                userPanelProfile: 'Profile',
+                userPanelChangePassword: 'Change password',
+                userPanelLanguage: 'Language',
+                userPanelTheme: 'Theme',
+                userPanelLogout: 'Sign out',
+                userPanelTerms: 'Terms and conditions',
+                userPanelPrivacy: 'Privacy notice',
+                userTitle: 'Dispatcher 911',
+                callStatus: 'On call',
+                mobile: 'Mobile',
+                blacklistLabel: 'On blacklist for:',
+                blacklistReason: "Children's prank",
+                tabHistorial: 'Call history',
+                tabProcedentes: 'Relevant (1)',
+                tabNoProcedentes: 'Irrelevant (3)',
+                tabTranscripcion: 'Call transcription',
+                incidents: 'Incidents',
+                open: 'Open',
+                dispatched: 'Dispatched',
+                closed: 'Closed',
+                relatedWarning: '*Possibly related incidents (2)',
+                searchPlaceholder: 'Enter your search',
+                incidentType: 'Incident classification',
+                incidentTypeLabel: 'Incident type',
+                selectOption: 'Select an option',
+                incidentPickerPlaceholder: 'Select from CNIE catalog…',
+                incidentPickerTitle: 'Select incident',
+                incidentPickerSearchPh: 'Search by type, subtype and incident ID',
+                incidentPickerFooterHint: 'Catalog from «Catalogo_Completo» sheet of the intelligent Excel file.',
+                incidentPickerOpenAria: 'Open incident catalog',
+                incidentPickerBackAria: 'Back to subtype list',
+                closeIncidentPickerAria: 'Close incident picker',
+                priority: 'Priority',
+                priorityAlta: 'High',
+                priorityMedia: 'Medium',
+                priorityBaja: 'Low',
+                assignedCorps: 'Assigned corporations',
+                callerData: 'Caller information',
+                firstName: 'First name',
+                firstNamePh: 'Enter first name',
+                lastName1: 'Paternal surname',
+                lastName1Ph: 'Enter paternal surname',
+                lastName2: 'Maternal surname',
+                lastName2Ph: 'Enter maternal surname',
+                incidentAddress: 'Incident address',
+                state: 'State*',
+                municipality: 'Municipality*',
+                neighborhood: 'Neighborhood*',
+                street: 'Street',
+                streetPh: 'Enter street name',
+                extNum: 'Exterior number',
+                extNumPh: 'Enter exterior number',
+                intNum: 'Interior number',
+                intNumPh: 'Enter interior number',
+                betweenStreet1: 'Between street 1',
+                betweenStreet1Ph: 'Enter between street 1',
+                betweenStreet2: 'Between street 2',
+                betweenStreet2Ph: 'Enter between street 2',
+                reference: 'Reference',
+                referencePh: 'Enter reference',
+                postalCode: 'Postal code*',
+                postalCodePh: 'Enter postal code',
+                incidentDesc: 'Incident description',
+                incidentDescPh: 'Enter incident description',
+                map: 'Map',
+                incidentNotes: 'Incident notes',
+                searchNote: 'Search note...',
+                newIncidentNotePh: 'Type a note…',
+                incidentNoteInputAria: 'Enter a new incident note',
+                addNoteBtnAria: 'Add note to the list',
+            }
+        };
+
+        let currentLang = localStorage.getItem('lang') || 'es';
+
+        function applyLang(lang) {
+            const t = translations[lang];
+            if (!t) return;
+
+            // Actualizar atributo lang del HTML
+            document.getElementById('html-root').setAttribute('lang', lang);
+
+            // Traducir textos con data-i18n
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            // Traducir placeholders con data-i18n-placeholder
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (t[key] !== undefined) el.setAttribute('placeholder', t[key]);
+            });
+
+            // Traducir options con data-i18n-opt
+            document.querySelectorAll('[data-i18n-opt]').forEach(el => {
+                const key = el.getAttribute('data-i18n-opt');
+                if (t[key] !== undefined) el.textContent = t[key];
+            });
+
+            document.querySelectorAll('[data-i18n-aria]').forEach(el => {
+                const key = el.getAttribute('data-i18n-aria');
+                if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+            });
+
+            // Actualizar botones activos
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+            });
+
+            currentLang = lang;
+            localStorage.setItem('lang', lang);
+        }
+
+        // Aplicar idioma guardado al cargar (por defecto ES)
+        applyLang(currentLang);
+
+        // Escuchar clics en los botones de idioma
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyLang(btn.getAttribute('data-lang'));
+            });
+        });
+
+        // Panel lateral de usuario
+        (function initUserPanel() {
+            const trigger = document.getElementById('user-menu-trigger');
+            const panel = document.getElementById('user-panel');
+            const backdrop = document.getElementById('user-panel-backdrop');
+            const closeBtn = document.getElementById('user-panel-close');
+            const panelName = document.getElementById('user-panel-heading');
+            const navbarUserId = document.getElementById('navbar-user-id');
+
+            if (!trigger || !panel || !backdrop) return;
+
+            function syncPanelUserName() {
+                if (panelName && navbarUserId) {
+                    panelName.textContent = navbarUserId.textContent.trim();
+                }
+            }
+
+            function setOpen(open) {
+                trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                panel.classList.toggle('user-panel--open', open);
+                backdrop.classList.toggle('user-panel-backdrop--visible', open);
+                panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+                backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) {
+                    syncPanelUserName();
+                    closeBtn?.focus();
+                } else {
+                    trigger.focus();
+                }
+            }
+
+            trigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const open = !panel.classList.contains('user-panel--open');
+                setOpen(open);
+            });
+
+            closeBtn?.addEventListener('click', () => setOpen(false));
+            backdrop.addEventListener('click', () => setOpen(false));
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && panel.classList.contains('user-panel--open')) {
+                    setOpen(false);
+                }
+            });
+
+            panel.querySelectorAll('.user-panel__action, .user-panel__footer-link, .user-panel__logout-btn').forEach((link) => {
+                link.addEventListener('click', (e) => e.preventDefault());
+            });
+        })();
+
+        // Drag and Drop Logic
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'val-toast';
+            toast.innerHTML = `<i class="fas fa-check-circle"></i> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('hide');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function initDragAndDrop() {
+            setTimeout(() => {
+                const otherUnitsList = document.getElementById('other-units-list');
+                const assignedUnitsList = document.getElementById('assigned-units-list');
+                if (!otherUnitsList || !assignedUnitsList) return;
+
+                let draggedItem = null;
+
+                const draggables = otherUnitsList.querySelectorAll('.unit-item[draggable="true"]');
+                draggables.forEach(item => {
+                    item.addEventListener('dragstart', function (e) {
+                        draggedItem = this;
+                        setTimeout(() => this.classList.add('dragging'), 0);
+                    });
+                    item.addEventListener('dragend', function () {
+                        setTimeout(() => {
+                            this.classList.remove('dragging');
+                            draggedItem = null;
+                        }, 0);
+                    });
+                });
+
+                assignedUnitsList.addEventListener('dragover', function (e) {
+                    e.preventDefault();
+                    this.classList.add('drag-over');
+                });
+
+                assignedUnitsList.addEventListener('dragleave', function (e) {
+                    this.classList.remove('drag-over');
+                });
+
+                assignedUnitsList.addEventListener('drop', function (e) {
+                    e.preventDefault();
+                    this.classList.remove('drag-over');
+                    if (draggedItem) {
+                        const iconBlue = draggedItem.querySelector('.unit-status-icon');
+                        if (iconBlue) {
+                            iconBlue.className = 'unit-status-icon blue';
+                        }
+
+                        const mainDiv = document.createElement('div');
+                        mainDiv.className = 'unit-main';
+
+                        Array.from(draggedItem.children).forEach(child => mainDiv.appendChild(child.cloneNode(true)));
+
+                        draggedItem.innerHTML = '';
+                        draggedItem.appendChild(mainDiv);
+
+                        const exDetails = document.createElement('div');
+                        exDetails.className = 'unit-expanded-details';
+                        exDetails.onclick = (ev) => ev.stopPropagation();
+                        exDetails.innerHTML = `
+                            <div class="unit-expand-time">Hoy ${new Date().toLocaleTimeString()}</div>
+                            <div class="unit-expand-actions">
+                                <div class="expanded-select-wrapper">
+                                    <select onchange="handleUnitStatusChange(event)">
+                                        <option>Recién asignada</option>
+                                        <option>En el lugar</option>
+                                        <option>En camino</option>
+                                        <option>Finalizado</option>
+                                    </select>
+                                </div>
+                                <div class="expanded-timer">00:00:00</div>
+                            </div>
+                        `;
+                        draggedItem.appendChild(exDetails);
+
+                        draggedItem.classList.add('assigned', 'cursor-pointer');
+                        draggedItem.removeAttribute('draggable');
+                        draggedItem.onclick = function () { this.classList.toggle('expanded'); };
+
+                        this.appendChild(draggedItem);
+                        showToast('Unidad agregada con éxito');
+                    }
+                });
+            }, 50); // Small timeout to ensure DOM is updated
+        }
+        // Incident Configuration Dropdown Logic
+        const configBtn = document.getElementById('btn-config-incidents');
+        const configDropdown = document.getElementById('incident-col-dropdown');
+
+        if (configBtn && configDropdown) {
+            configBtn.addEventListener('click', (e) => {
+                e.stopPropagation(); // Avoid triggering accordion
+                configDropdown.classList.toggle('d-none');
+            });
+
+            // Prevent closing when clicking inside the dropdown
+            configDropdown.addEventListener('click', (e) => {
+                e.stopPropagation();
+            });
+
+            // Close dropdown when clicking outside
+            document.addEventListener('click', () => {
+                if (!configDropdown.classList.contains('d-none')) {
+                    configDropdown.classList.add('d-none');
+                }
+            });
+
+            // Handle toggles
+            const colToggles = configDropdown.querySelectorAll('.col-toggle');
+            colToggles.forEach(toggle => {
+                toggle.addEventListener('change', (e) => {
+                    const fieldClass = e.target.value;
+                    // Find all elements with this field class inside incident items
+                    const elements = document.querySelectorAll(`.incidents-items .${fieldClass}`);
+                    elements.forEach(el => {
+                        if (e.target.checked) {
+                            el.classList.remove('d-none');
+                        } else {
+                            el.classList.add('d-none');
+                        }
+                    });
+                });
+            });
+        }
+
+        function formatIncidentNoteTimestamp(date) {
+            const dd = String(date.getDate()).padStart(2, '0');
+            const mm = String(date.getMonth() + 1).padStart(2, '0');
+            const yyyy = date.getFullYear();
+            const hh = String(date.getHours()).padStart(2, '0');
+            const min = String(date.getMinutes()).padStart(2, '0');
+            const ss = String(date.getSeconds()).padStart(2, '0');
+            return `${dd}-${mm}-${yyyy} / ${hh}:${min}:${ss} hrs`;
+        }
+
+        function appendIncidentNote() {
+            const input = document.getElementById('incident-note-input');
+            const list = document.getElementById('incident-notes-list');
+            if (!input || !list) return;
+            const text = input.value.trim();
+            if (!text) return;
+
+            const authorEl = document.getElementById('navbar-user-id');
+            const author = authorEl ? authorEl.textContent.trim() : 'OPERADOR911';
+
+            const item = document.createElement('div');
+            item.className = 'note-item';
+
+            const meta = document.createElement('div');
+            meta.className = 'note-meta';
+            const authorSpan = document.createElement('span');
+            authorSpan.className = 'note-author';
+            authorSpan.textContent = author;
+            const timeSpan = document.createElement('span');
+            timeSpan.className = 'note-time';
+            timeSpan.textContent = formatIncidentNoteTimestamp(new Date());
+            meta.appendChild(authorSpan);
+            meta.appendChild(timeSpan);
+
+            const body = document.createElement('div');
+            body.className = 'note-text';
+            body.textContent = text;
+
+            item.appendChild(meta);
+            item.appendChild(body);
+            list.appendChild(item);
+
+            input.value = '';
+            list.scrollTop = list.scrollHeight;
+        }
+
+        (function initIncidentNoteComposer() {
+            const input = document.getElementById('incident-note-input');
+            const btn = document.getElementById('incident-note-submit');
+            if (!input) return;
+            if (btn) {
+                btn.addEventListener('click', () => appendIncidentNote());
+            }
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    appendIncidentNote();
+                }
+            });
+        })();
+
+        function handleUnitStatusChange(event) {
+            if (event.target.value === "Finalizado") {
+                const modal = document.getElementById('modal-cierre-unidad');
+                if (modal) {
+                    modal.classList.remove('d-none');
+                }
+            }
+        }
+
+        function closeCierreModal() {
+            const modal = document.getElementById('modal-cierre-unidad');
+            if (modal) {
+                modal.classList.add('d-none');
+            }
+        }
+    </script>
+    <script src="js/incident-picker.js"></script>
+    <div id="toast-container" class="toast-container"></div>
+</body>
+
+</html>

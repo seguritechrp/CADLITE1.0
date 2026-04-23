@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar sesión — Saimon CAD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="login-page">
+    <div class="login-backdrop" aria-hidden="true">
+        <img class="login-backdrop__image"
+            src="images/SaimonCAD_Login.png"
+            alt="">
+        <div class="login-backdrop__gradient"></div>
+        <div class="login-backdrop__overlay"></div>
+    </div>
+
+    <main class="login-main">
+        <section class="login-card" aria-labelledby="login-heading">
+            <header class="login-card__head">
+                <img class="login-card__logo"
+                    src="images/logo-saimon.png"
+                    alt="Saimon" width="150" height="76">
+                <div class="login-card__titles">
+                    <h1 id="login-heading" class="login-card__title">Te damos la bienvenida</h1>
+                    <p class="login-card__subtitle">Ingresa tus datos para iniciar sesión</p>
+                </div>
+            </header>
+
+            <form class="login-form" action="#" method="post" novalidate>
+                <div class="login-form__fields">
+                    <div class="login-field">
+                        <label class="login-label" for="usuario">
+                            <span>Usuario</span>
+                            <span class="login-label__req" aria-hidden="true">*</span>
+                        </label>
+                        <div class="login-control login-control--text">
+                            <input id="usuario" name="usuario" type="text" class="login-input" value="OperQACEROUNO"
+                                maxlength="32" autocomplete="username" required>
+                            <span class="login-char-count" data-char-target="usuario" aria-live="polite">00/00</span>
+                        </div>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label" for="perfil">
+                            <span>Perfil</span>
+                            <span class="login-label__req" aria-hidden="true">*</span>
+                        </label>
+                        <div class="login-control login-control--select">
+                            <select id="perfil" name="perfil" class="login-select" required>
+                                <option value="operador911" selected>Operador911</option>
+                                <option value="supervisor">Supervisor</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                            <span class="login-select__icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                    </div>
+
+                    <div class="login-field">
+                        <label class="login-label" for="grupo">
+                            <span>Grupo operativo</span>
+                            <span class="login-label__req" aria-hidden="true">*</span>
+                        </label>
+                        <div class="login-control login-control--select">
+                            <select id="grupo" name="grupo" class="login-select" required>
+                                <option value="operador911" selected>Operador911</option>
+                                <option value="grupo-norte">Grupo Norte</option>
+                                <option value="grupo-sur">Grupo Sur</option>
+                            </select>
+                            <span class="login-select__icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="login-divider" role="presentation">
+                    <span class="login-divider__line" aria-hidden="true"></span>
+                    <span class="login-divider__text">Selecciona una forma de validación</span>
+                    <span class="login-divider__line" aria-hidden="true"></span>
+                </div>
+
+                <div class="login-validation">
+                    <div class="login-tabs" role="tablist" aria-label="Método de validación">
+                        <button type="button" class="login-tab login-tab--active" role="tab" id="tab-password"
+                            aria-selected="true" aria-controls="panel-password" data-login-tab="password">
+                            <i class="fas fa-ellipsis-h login-tab__icon" aria-hidden="true"></i>
+                            <span>Contraseña</span>
+                        </button>
+                        <button type="button" class="login-tab" role="tab" id="tab-extension" aria-selected="false"
+                            aria-controls="panel-extension" data-login-tab="extension">
+                            <i class="fas fa-phone-volume login-tab__icon" aria-hidden="true"></i>
+                            <span>Extensión</span>
+                        </button>
+                    </div>
+
+                    <div id="panel-password" class="login-validation__panel" role="tabpanel"
+                        aria-labelledby="tab-password" data-login-panel="password">
+                        <div class="login-field login-field--compact">
+                            <label class="login-label" for="password">
+                                <span>Introduce tu contraseña</span>
+                                <span class="login-label__req" aria-hidden="true">*</span>
+                            </label>
+                            <div class="login-control login-control--text">
+                                <input id="password" name="password" type="password" class="login-input" value="********"
+                                    maxlength="64" autocomplete="current-password" required>
+                                <span class="login-char-count" data-char-target="password" aria-live="polite">00/00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panel-extension" class="login-validation__panel login-validation__panel--hidden"
+                        role="tabpanel" aria-labelledby="tab-extension" data-login-panel="extension" hidden>
+                        <div class="login-field login-field--compact">
+                            <label class="login-label" for="extension">
+                                <span>Número de extensión</span>
+                                <span class="login-label__req" aria-hidden="true">*</span>
+                            </label>
+                            <div class="login-control login-control--text">
+                                <input id="extension" name="extension" type="tel" class="login-input login-input--placeholder"
+                                    placeholder="Ej. 101" maxlength="8" inputmode="numeric" disabled>
+                                <span class="login-char-count" data-char-target="extension" aria-live="polite">00/00</span>
+                            </div>
+                            <p class="login-hint">Activa la pestaña «Extensión» para ingresar el número.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="login-btn-primary">
+                    <span>Ingresar</span>
+                </button>
+            </form>
+
+            <footer class="login-card__footer">
+                <p>Seguritec 2026 © v.1.0.26h</p>
+            </footer>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            function pad2(n) { return String(n).padStart(2, '0'); }
+            function bindCounter(inputId) {
+                var input = document.getElementById(inputId);
+                var label = document.querySelector('[data-char-target="' + inputId + '"]');
+                if (!input || !label) return;
+                function update() {
+                    var max = input.maxLength > 0 ? input.maxLength : 32;
+                    var len = (input.value || '').length;
+                    label.textContent = pad2(len) + '/' + pad2(max);
+                }
+                input.addEventListener('input', update);
+                update();
+            }
+            bindCounter('usuario');
+            bindCounter('password');
+            bindCounter('extension');
+
+            var tabs = document.querySelectorAll('[data-login-tab]');
+            var panels = document.querySelectorAll('[data-login-panel]');
+            tabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    var name = tab.getAttribute('data-login-tab');
+                    tabs.forEach(function (t) {
+                        var on = t.getAttribute('data-login-tab') === name;
+                        t.classList.toggle('login-tab--active', on);
+                        t.setAttribute('aria-selected', on ? 'true' : 'false');
+                    });
+                    panels.forEach(function (p) {
+                        var show = p.getAttribute('data-login-panel') === name;
+                        p.classList.toggle('login-validation__panel--hidden', !show);
+                        if (show) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
+                    });
+                    var extInput = document.getElementById('extension');
+                    if (extInput) extInput.disabled = name !== 'extension';
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>

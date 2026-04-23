@@ -1,0 +1,9 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Carpetas de metadatos de Finder (volúmenes / USB)
+.Spotlight-V100/
+.Trashes/
