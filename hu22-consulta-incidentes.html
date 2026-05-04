@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="es" id="html-root">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HU22 — Consulta de incidentes (Lupa) — Saimon CAD</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="hu22-page">
+    <a href="index.html" class="hu22-skip-link">Ir al despacho</a>
+
+    <header class="hu22-header">
+        <div class="hu22-header__inner">
+            <div class="hu22-header__titles">
+                <h1 class="hu22-header__title"><i class="fas fa-search" aria-hidden="true"></i> Consulta de incidentes</h1>
+                <p class="hu22-header__subtitle text-desc">HU22 — Lupa · Búsqueda y seguimiento de incidentes</p>
+            </div>
+            <a class="hu22-header__back" href="index.html"><i class="fas fa-arrow-left" aria-hidden="true"></i> Volver</a>
+        </div>
+    </header>
+
+    <main class="hu22-main" id="hu22-main">
+        <section class="hu22-filters panel-section" aria-labelledby="hu22-filters-heading">
+            <div class="panel-header hu22-filters__head">
+                <h2 id="hu22-filters-heading" class="hu22-filters__title">Filtros de consulta</h2>
+            </div>
+            <form id="hu22-form" class="hu22-filters__form" novalidate>
+                <div class="hu22-filters__grid">
+                    <div class="hu22-field">
+                        <label class="hu22-label" for="hu22-busqueda">Búsqueda alfanumérica</label>
+                        <div class="hu22-control hu22-control--with-count">
+                            <input id="hu22-busqueda" name="busqueda" type="text" class="hu22-input" maxlength="30"
+                                autocomplete="off" placeholder="Ingrese folio o palabra clave…" inputmode="text"
+                                aria-describedby="hu22-busqueda-count hu22-busqueda-hint">
+                            <span id="hu22-busqueda-count" class="hu22-char-count" aria-live="polite">0 / 30</span>
+                        </div>
+                        <p id="hu22-busqueda-hint" class="hu22-hint">Solo letras, números, espacio y guion. Máximo 30 caracteres.</p>
+                    </div>
+
+                    <div class="hu22-field">
+                        <label class="hu22-label" for="hu22-fecha-inicial">Fecha inicial</label>
+                        <input id="hu22-fecha-inicial" name="fechaInicial" type="date" class="hu22-input hu22-input--date"
+                            aria-describedby="hu22-date-errors">
+                    </div>
+
+                    <div class="hu22-field">
+                        <label class="hu22-label" for="hu22-fecha-final">Fecha final</label>
+                        <input id="hu22-fecha-final" name="fechaFinal" type="date" class="hu22-input hu22-input--date"
+                            aria-describedby="hu22-date-errors">
+                    </div>
+
+                    <div class="hu22-field hu22-field--full">
+                        <label class="hu22-label" id="hu22-tipo-label" for="hu22-tipo-search">Tipo de incidente</label>
+                        <div class="hu22-combobox" id="hu22-combobox">
+                            <input type="hidden" id="hu22-tipo-value" name="tipoIncidente" value="">
+                            <button type="button" class="hu22-combobox__trigger" id="hu22-combobox-trigger"
+                                aria-haspopup="listbox" aria-expanded="false" aria-labelledby="hu22-tipo-label"
+                                aria-controls="hu22-combobox-listbox">
+                                <span class="hu22-combobox__trigger-text" id="hu22-combobox-display">Todos los tipos</span>
+                                <i class="fas fa-chevron-down hu22-combobox__chev" aria-hidden="true"></i>
+                            </button>
+                            <div class="hu22-combobox__panel" id="hu22-combobox-panel" hidden>
+                                <div class="hu22-combobox__search-wrap">
+                                    <i class="fas fa-search hu22-combobox__search-icon" aria-hidden="true"></i>
+                                    <input type="search" id="hu22-tipo-search" class="hu22-combobox__search"
+                                        placeholder="Busque en el catálogo…" autocomplete="off"
+                                        aria-controls="hu22-combobox-listbox" aria-autocomplete="list">
+                                </div>
+                                <ul class="hu22-combobox__list" id="hu22-combobox-listbox" role="listbox"
+                                    aria-labelledby="hu22-tipo-label"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="hu22-date-errors" class="hu22-inline-errors" role="alert" aria-live="polite"></div>
+                <div id="hu22-form-error" class="hu22-banner hu22-banner--error d-none" role="alert"></div>
+
+                <div class="hu22-filters__actions">
+                    <button type="button" class="hu22-btn hu22-btn--ghost" id="hu22-limpiar">Limpiar</button>
+                    <button type="submit" class="hu22-btn hu22-btn--primary" id="hu22-buscar">
+                        <i class="fas fa-search" aria-hidden="true"></i> Buscar
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <div class="hu22-content">
+            <section class="hu22-results panel-section" aria-labelledby="hu22-results-heading">
+                <div class="panel-header hu22-results__head">
+                    <h2 id="hu22-results-heading" class="hu22-results__title">Resultados</h2>
+                    <span id="hu22-counter" class="hu22-counter" aria-live="polite">0 coincidencias</span>
+                </div>
+
+                <div id="hu22-msg-error" class="hu22-banner hu22-banner--error d-none" role="alert"></div>
+                <div id="hu22-msg-empty" class="hu22-empty d-none" role="status">
+                    <i class="fas fa-inbox hu22-empty__icon" aria-hidden="true"></i>
+                    <p class="hu22-empty__title">Sin resultados</p>
+                    <p class="hu22-empty__text text-desc">Ajuste los filtros e intente nuevamente.</p>
+                </div>
+
+                <div class="hu22-table-wrap">
+                    <table class="hu22-table" id="hu22-table">
+                        <caption class="visually-hidden">Incidentes encontrados: folio, tipo, fecha y estatus</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Folio</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Fecha / hora</th>
+                                <th scope="col">Estatus</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hu22-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <aside class="hu22-aside panel-section" aria-labelledby="hu22-detail-heading">
+                <div class="panel-header hu22-aside__head">
+                    <h2 id="hu22-detail-heading" class="hu22-aside__title">Detalle</h2>
+                </div>
+                <div id="hu22-detail-placeholder" class="hu22-detail-placeholder text-desc">
+                    Seleccione un incidente en la tabla para ver etapas y ubicación.
+                </div>
+                <div id="hu22-detail" class="hu22-detail d-none">
+                    <p class="hu22-detail__folio"><span class="text-desc">Folio</span> <strong id="hu22-d-folio"></strong></p>
+                    <p id="hu22-readonly-badge" class="hu22-badge hu22-badge--readonly d-none" role="status">Solo lectura (cerrado)</p>
+
+                    <section class="hu22-etapas" aria-labelledby="hu22-etapas-title">
+                        <h3 id="hu22-etapas-title" class="hu22-subtitle">Etapas del incidente</h3>
+                        <ol class="hu22-etapas__list" id="hu22-etapas-list"></ol>
+                    </section>
+
+                    <section class="hu22-map-block" aria-labelledby="hu22-map-title">
+                        <h3 id="hu22-map-title" class="hu22-subtitle">Ubicación</h3>
+                        <button type="button" class="hu22-map-placeholder" id="hu22-map-btn" disabled
+                            aria-describedby="hu22-map-hint">
+                            <i class="fas fa-map-marked-alt" aria-hidden="true"></i>
+                            <span>Mapa (vista previa)</span>
+                        </button>
+                        <p id="hu22-map-hint" class="hu22-hint">Pulse para ver la dirección completa del incidente seleccionado.</p>
+                    </section>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Pop-up dirección (RN16) -->
+    <div id="hu22-map-pop" class="hu22-map-pop d-none" role="dialog" aria-modal="true" aria-labelledby="hu22-map-pop-title"
+        aria-hidden="true">
+        <div class="hu22-map-pop__box">
+            <h3 id="hu22-map-pop-title" class="hu22-map-pop__title">Dirección del incidente</h3>
+            <p id="hu22-map-pop-address" class="hu22-map-pop__address"></p>
+            <button type="button" class="hu22-btn hu22-btn--primary hu22-map-pop__close" id="hu22-map-pop-close">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const MAX_BUSQUEDA = 30;
+            const MS_DAY = 86400000;
+
+            const TIPOS_INCIDENTE = [
+                'Volcadura de vehículo',
+                'Incendio urbano',
+                'Herido por arma de fuego',
+                'Emergencia médica prehospitalaria',
+                'Accidente vial múltiple',
+                'Alarma sísmica',
+                'Persona desaparecida',
+                'Disturbio en vía pública',
+                'Corte de servicios',
+                'Animal en vía pública'
+            ].sort((a, b) => b.localeCompare(a, 'es', { sensitivity: 'base' }));
+
+            const MOCK = [
+                { folio: 'INC-2026-0891', tipo: 'Accidente vial múltiple', fecha: '2026-04-27T14:22:00', estatus: 'Abierto', direccion: 'Calzada Ignacio Zaragoza km 4.5, Iztapalapa, Ciudad de México, C.P. 09220', etapas: [{ nombre: 'Recepción', detalle: '911 · 14:22 hrs' }, { nombre: 'Asignación', detalle: 'Unidades MX-12 y CM-03 en camino' }] },
+                { folio: 'INC-2026-0744', tipo: 'Emergencia médica prehospitalaria', fecha: '2026-04-26T09:05:00', estatus: 'Abierto', direccion: 'Av. Universidad 1200, Copilco, Ciudad de México', etapas: [{ nombre: 'Recepción', detalle: '911 · 09:05 hrs' }, { nombre: 'Asignación', detalle: 'Ambulancia A-07 asignada' }] },
+                { folio: 'INC-2026-0612', tipo: 'Incendio urbano', fecha: '2026-04-20T18:40:00', estatus: 'Cerrado', direccion: 'Callejón de Romita 14, Col. Centro, Cuauhtémoc, CDMX', etapas: [{ nombre: 'Recepción', detalle: '911 · 18:40 hrs' }, { nombre: 'Asignación', detalle: 'Bomberos estación 8' }] },
+                { folio: 'INC-2026-0501', tipo: 'Persona desaparecida', fecha: '2026-03-15T11:30:00', estatus: 'Cerrado', direccion: 'Boulevard Puerto Aéreo 502, Peñón de los Baños, Venustiano Carranza, CDMX', etapas: [{ nombre: 'Recepción', detalle: '911 · 11:30 hrs' }, { nombre: 'Asignación', detalle: 'Grupo de búsqueda GN-2' }] },
+                { folio: 'INC-2026-0330', tipo: 'Volcadura de vehículo', fecha: '2026-04-28T08:10:00', estatus: 'Abierto', direccion: 'Periférico Sur esq. Av. Tláhuac, Tlalpan, Ciudad de México', etapas: [{ nombre: 'Recepción', detalle: '911 · 08:10 hrs' }, { nombre: 'Asignación', detalle: 'Pendiente de unidad' }] }
+            ];
+
+            const el = (id) => document.getElementById(id);
+            const busqueda = el('hu22-busqueda');
+            const busquedaCount = el('hu22-busqueda-count');
+            const fechaIni = el('hu22-fecha-inicial');
+            const fechaFin = el('hu22-fecha-final');
+            const tipoValue = el('hu22-tipo-value');
+            const combobox = el('hu22-combobox');
+            const combTrigger = el('hu22-combobox-trigger');
+            const combPanel = el('hu22-combobox-panel');
+            const combDisplay = el('hu22-combobox-display');
+            const combSearch = el('hu22-tipo-search');
+            const combList = el('hu22-combobox-listbox');
+            const dateErrors = el('hu22-date-errors');
+            const formError = el('hu22-form-error');
+            const form = el('hu22-form');
+            const tbody = el('hu22-tbody');
+            const counter = el('hu22-counter');
+            const msgError = el('hu22-msg-error');
+            const msgEmpty = el('hu22-msg-empty');
+            const detailPh = el('hu22-detail-placeholder');
+            const detail = el('hu22-detail');
+            const dFolio = el('hu22-d-folio');
+            const etapasList = el('hu22-etapas-list');
+            const mapBtn = el('hu22-map-btn');
+            const mapPop = el('hu22-map-pop');
+            const mapPopAddr = el('hu22-map-pop-address');
+            const mapPopClose = el('hu22-map-pop-close');
+            const readonlyBadge = el('hu22-readonly-badge');
+
+            let selected = null;
+            let comboboxOpen = false;
+
+            function todayISO() {
+                const d = new Date();
+                return d.toISOString().slice(0, 10);
+            }
+
+            function addDaysISO(isoDate, days) {
+                const t = new Date(isoDate + 'T12:00:00').getTime() + days * MS_DAY;
+                return new Date(t).toISOString().slice(0, 10);
+            }
+
+            function initDateBounds() {
+                const today = todayISO();
+                const minIni = addDaysISO(today, -90);
+                fechaFin.setAttribute('max', today);
+                fechaIni.setAttribute('max', today);
+                fechaIni.setAttribute('min', minIni);
+                fechaFin.setAttribute('min', minIni);
+            }
+
+            function sanitizeBusqueda(raw) {
+                return raw.replace(/[^0-9A-Za-zÁÉÍÓÚáéíóúÑñÜü\s\-]/g, '').slice(0, MAX_BUSQUEDA);
+            }
+
+            function updateBusquedaCounter() {
+                const n = busqueda.value.length;
+                busquedaCount.textContent = n + ' / ' + MAX_BUSQUEDA;
+            }
+
+            busqueda.addEventListener('input', () => {
+                const cur = busqueda.value;
+                const clean = sanitizeBusqueda(cur);
+                if (cur !== clean) busqueda.value = clean;
+                updateBusquedaCounter();
+            });
+
+            function validateDates() {
+                dateErrors.textContent = '';
+                const iniRaw = (fechaIni.value || '').trim();
+                const finRaw = (fechaFin.value || '').trim();
+                const today = todayISO();
+                const minIni = addDaysISO(today, -90);
+
+                if (!iniRaw && !finRaw) return { ok: true, ini: '', fin: '' };
+
+                if ((iniRaw && !finRaw) || (!iniRaw && finRaw)) {
+                    dateErrors.textContent = 'Debe capturar fecha inicial y fecha final.';
+                    return { ok: false };
+                }
+
+                if (iniRaw < minIni) {
+                    dateErrors.textContent = 'La fecha inicial no puede ser anterior a 90 días respecto a hoy.';
+                    return { ok: false };
+                }
+                if (iniRaw > today) {
+                    dateErrors.textContent = 'La fecha inicial no puede ser posterior a hoy.';
+                    return { ok: false };
+                }
+                if (finRaw > today) {
+                    dateErrors.textContent = 'La fecha final no puede ser posterior a hoy.';
+                    return { ok: false };
+                }
+                if (finRaw < iniRaw) {
+                    dateErrors.textContent = 'La fecha final debe ser mayor o igual a la fecha inicial.';
+                    return { ok: false };
+                }
+                return { ok: true, ini: iniRaw, fin: finRaw };
+            }
+
+            fechaIni.addEventListener('change', () => {
+                if (fechaIni.value) fechaFin.setAttribute('min', fechaIni.value);
+                validateDates();
+            });
+            fechaFin.addEventListener('change', () => {
+                if (fechaFin.value) fechaIni.setAttribute('max', fechaFin.value);
+                validateDates();
+            });
+
+            function buildTipoList(filterText) {
+                const q = (filterText || '').trim().toLowerCase();
+                const items = TIPOS_INCIDENTE.filter((t) => !q || t.toLowerCase().includes(q));
+                combList.innerHTML = '';
+                const optAll = document.createElement('li');
+                optAll.setAttribute('role', 'option');
+                optAll.className = 'hu22-combobox__item';
+                optAll.dataset.value = '';
+                optAll.textContent = 'Todos los tipos';
+                optAll.id = 'hu22-opt-all';
+                combList.appendChild(optAll);
+                items.forEach((t, i) => {
+                    const li = document.createElement('li');
+                    li.setAttribute('role', 'option');
+                    li.className = 'hu22-combobox__item';
+                    li.dataset.value = t;
+                    li.textContent = t;
+                    li.id = 'hu22-opt-' + i;
+                    combList.appendChild(li);
+                });
+            }
+
+            function setTipoValue(value, label) {
+                tipoValue.value = value;
+                combDisplay.textContent = label || 'Todos los tipos';
+            }
+
+            function toggleCombobox(open) {
+                comboboxOpen = open;
+                combPanel.hidden = !open;
+                combTrigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (open) {
+                    combSearch.value = '';
+                    buildTipoList('');
+                    combSearch.focus();
+                }
+            }
+
+            combTrigger.addEventListener('click', () => toggleCombobox(!comboboxOpen));
+
+            combSearch.addEventListener('input', () => buildTipoList(combSearch.value));
+
+            combList.addEventListener('click', (e) => {
+                const item = e.target.closest('.hu22-combobox__item');
+                if (!item) return;
+                const v = item.dataset.value;
+                const lbl = item.textContent.trim();
+                setTipoValue(v, v ? lbl : 'Todos los tipos');
+                toggleCombobox(false);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (comboboxOpen && !combobox.contains(e.target)) toggleCombobox(false);
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && comboboxOpen) {
+                    e.preventDefault();
+                    toggleCombobox(false);
+                    combTrigger.focus();
+                }
+                if (e.key === 'Escape' && !mapPop.classList.contains('d-none')) {
+                    e.preventDefault();
+                    closeMapPop();
+                }
+            });
+
+            function parseIncidentDate(iso) {
+                return new Date(iso.replace(' ', 'T'));
+            }
+
+            function filterData() {
+                const q = sanitizeBusqueda((busqueda.value || '').trim()).toLowerCase();
+                const tipo = (tipoValue.value || '').trim();
+                const dv = validateDates();
+                if (!dv.ok) return null;
+
+                return MOCK.filter((row) => {
+                    if (tipo && row.tipo !== tipo) return false;
+                    if (dv.ini && dv.fin) {
+                        const d = parseIncidentDate(row.fecha);
+                        const t0 = new Date(dv.ini + 'T00:00:00').getTime();
+                        const t1 = new Date(dv.fin + 'T23:59:59').getTime();
+                        if (d.getTime() < t0 || d.getTime() > t1) return false;
+                    }
+                    if (!q) return true;
+                    const blob = (row.folio + ' ' + row.tipo).toLowerCase();
+                    return blob.includes(q);
+                });
+            }
+
+            function formatFechaHora(iso) {
+                const d = parseIncidentDate(iso);
+                return d.toLocaleString('es-MX', { dateStyle: 'short', timeStyle: 'short' });
+            }
+
+            function renderRows(rows) {
+                tbody.innerHTML = '';
+                rows.forEach((row) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'hu22-table__row' + (row.estatus === 'Cerrado' ? ' hu22-table__row--cerrado' : ' hu22-table__row--abierto');
+                    tr.dataset.folio = row.folio;
+                    tr.tabIndex = 0;
+                    if (row.estatus === 'Cerrado') tr.setAttribute('aria-label', row.folio + ', incidente cerrado, solo lectura');
+                    tr.innerHTML =
+                        '<th scope="row" class="hu22-table__folio">' + escapeHtml(row.folio) + '</th>' +
+                        '<td>' + escapeHtml(row.tipo) + '</td>' +
+                        '<td class="hu22-table__date">' + escapeHtml(formatFechaHora(row.fecha)) + '</td>' +
+                        '<td><span class="hu22-status ' + (row.estatus === 'Cerrado' ? 'hu22-status--cerrado' : 'hu22-status--abierto') + '">' + escapeHtml(row.estatus) + '</span></td>';
+                    tr.addEventListener('click', () => selectRow(row));
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function escapeHtml(s) {
+                const d = document.createElement('div');
+                d.textContent = s;
+                return d.innerHTML;
+            }
+
+            function selectRow(row) {
+                selected = row;
+                document.querySelectorAll('.hu22-table__row--active').forEach((r) => r.classList.remove('hu22-table__row--active'));
+                const tr = Array.from(tbody.querySelectorAll('.hu22-table__row')).find((r) => r.dataset.folio === row.folio);
+                if (tr) tr.classList.add('hu22-table__row--active');
+
+                detailPh.classList.add('d-none');
+                detail.classList.remove('d-none');
+                dFolio.textContent = row.folio;
+                readonlyBadge.classList.toggle('d-none', row.estatus !== 'Cerrado');
+
+                etapasList.innerHTML = '';
+                row.etapas.forEach((e) => {
+                    const li = document.createElement('li');
+                    li.className = 'hu22-etapas__item';
+                    li.innerHTML = '<strong>' + escapeHtml(e.nombre) + '</strong><span class="hu22-etapas__det text-desc">' + escapeHtml(e.detalle) + '</span>';
+                    etapasList.appendChild(li);
+                });
+
+                mapBtn.disabled = false;
+                mapBtn.dataset.direccion = row.direccion;
+            }
+
+            function setCounter(n) {
+                counter.textContent = n === 1 ? '1 coincidencia' : n + ' coincidencias';
+            }
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formError.classList.add('d-none');
+                formError.textContent = '';
+                msgError.classList.add('d-none');
+                msgEmpty.classList.add('d-none');
+
+                const dv = validateDates();
+                if (!dv.ok) {
+                    formError.textContent = 'Revise las fechas indicadas.';
+                    formError.classList.remove('d-none');
+                    return;
+                }
+
+                const rows = filterData();
+                if (rows === null) return;
+
+                renderRows(rows);
+                setCounter(rows.length);
+
+                if (rows.length === 0) {
+                    msgEmpty.classList.remove('d-none');
+                    detail.classList.add('d-none');
+                    detailPh.classList.remove('d-none');
+                    selected = null;
+                } else {
+                    selectRow(rows[0]);
+                }
+            });
+
+            el('hu22-limpiar').addEventListener('click', () => {
+                busqueda.value = '';
+                updateBusquedaCounter();
+                fechaIni.value = '';
+                fechaFin.value = '';
+                dateErrors.textContent = '';
+                setTipoValue('', 'Todos los tipos');
+                formError.classList.add('d-none');
+                msgError.classList.add('d-none');
+                msgEmpty.classList.add('d-none');
+                tbody.innerHTML = '';
+                setCounter(0);
+                detail.classList.add('d-none');
+                detailPh.classList.remove('d-none');
+                selected = null;
+                mapBtn.disabled = true;
+                mapBtn.removeAttribute('data-direccion');
+                initDateBounds();
+            });
+
+            mapBtn.addEventListener('click', () => {
+                const dir = mapBtn.dataset.direccion || (selected && selected.direccion);
+                if (!dir) return;
+                mapPopAddr.textContent = dir;
+                mapPop.classList.remove('d-none');
+                mapPop.setAttribute('aria-hidden', 'false');
+                mapPopClose.focus();
+            });
+
+            function closeMapPop() {
+                mapPop.classList.add('d-none');
+                mapPop.setAttribute('aria-hidden', 'true');
+            }
+
+            mapPopClose.addEventListener('click', closeMapPop);
+            mapPop.addEventListener('click', (e) => {
+                if (e.target === mapPop) closeMapPop();
+            });
+
+            buildTipoList('');
+            initDateBounds();
+            updateBusquedaCounter();
+            setCounter(0);
+        })();
+    </script>
+</body>
+
+</html>

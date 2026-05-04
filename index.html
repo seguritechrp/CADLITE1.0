@@ -28,7 +28,7 @@
             <div class="nav-center">
                 <button type="button" class="operator-btn">
                     <i class="fas fa-headset"></i>
-                    <span data-i18n="operatorBtn">Atendido por Operador</span>
+                    <span data-i18n="operatorBtn">Atendido por Despachador</span>
                 </button>
             </div>
 
@@ -37,7 +37,7 @@
                     aria-controls="user-panel" aria-haspopup="dialog" data-i18n-aria="userMenuTriggerAria">
                     <span class="user-role">
                         <span class="user-id" id="navbar-user-id">DespQACEROUNO</span>
-                        <span class="user-title" data-i18n="userTitle">Despachador 911</span>
+                        <span class="user-title" id="navbar-user-role">Despachador 911</span>
                     </span>
                     <span class="user-avatar" aria-hidden="true">
                         <i class="fas fa-user"></i>
@@ -70,11 +70,6 @@
                                 <div class="number-details">
                                     <span class="device-type" data-i18n="mobile">Movil</span>
                                     <span class="number">55 0987 6789</span>
-                                    <div class="blacklist-info">
-                                        <span class="bl-label" data-i18n="blacklistLabel">En blacklist por :</span>
-                                        <span class="bl-reason text-orange" data-i18n="blacklistReason">Broma de
-                                            niños</span>
-                                    </div>
                                 </div>
                             </div>
                             <div class="phone-actions">
@@ -351,11 +346,16 @@
                             </div>
                         </div>
                     </div>
+                    <input type="radio" name="incident-tabs" id="tab_todos" class="tab-radio">
                     <input type="radio" name="incident-tabs" id="tab_abiertos" class="tab-radio" checked>
                     <input type="radio" name="incident-tabs" id="tab_despachados" class="tab-radio">
                     <input type="radio" name="incident-tabs" id="tab_cerrados" class="tab-radio">
 
                     <div class="incidents-stats">
+                        <label for="tab_todos" class="stat-box">
+                            <span class="stat-label" data-i18n="incidentsAll">Todos</span>
+                            <span class="stat-value">682</span>
+                        </label>
                         <label for="tab_abiertos" class="stat-box">
                             <span class="stat-label" data-i18n="open">Abiertos</span>
                             <span class="stat-value text-green">345</span>
@@ -371,11 +371,277 @@
                     </div>
 
                     <div class="incidents-content">
+                        <!-- Panel Todos -->
+                        <div id="panel_todos" class="incident-panel">
+                            <div class="search-bar">
+                                <input type="text" data-i18n-placeholder="searchPlaceholder"
+                                    placeholder="Ingrese la búsqueda">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <ul class="incidents-items">
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766782</strong>
+                                        <span class="field-type"> | Intoxicación / sobredosis / envenenami...</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Siempre Viva 742, Roma Nte.</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1234
+                                        5678</div>
+                                    <i class="fas fa-exclamation-triangle text-orange right-icon"></i>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766783</strong>
+                                        <span class="field-type"> | Accidente automovilístico con lesionados</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Insurgentes Sur y Eje 6 Sur, Del Valle</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9876
+                                        5432</div>
+                                    <i class="fas fa-exclamation-triangle text-orange right-icon"></i>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766784</strong>
+                                        <span class="field-type"> | Grafitis</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Parque de los Venados, Sta Cruz Atoyac</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 2468
+                                        1357</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766785</strong>
+                                        <span class="field-type"> | Alteración del orden público</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Paseo de la Reforma 222, Juárez</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1357
+                                        2468</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766786</strong>
+                                        <span class="field-type"> | Conductor ebrio</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Calz. de Tlalpan y Portales</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1111
+                                        2222</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766787</strong>
+                                        <span class="field-type"> | Persona sospechosa - Merodeo en zona</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Universidad 1111, Xoco</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 3333
+                                        4444</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766788</strong>
+                                        <span class="field-type"> | Robo a comercio - En proceso</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Centro Histórico, Cuauhtémoc</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5555
+                                        6666</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766789</strong>
+                                        <span class="field-type"> | Accidente sin lesionados</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Periférico Sur y San Jerónimo</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 7777
+                                        8888</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766782</strong>
+                                        <span class="field-type"> | Ruido excesivo - Fiesta ruidosa</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Calle 4 #56, San Patricio</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 2222
+                                        3333</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766783</strong>
+                                        <span class="field-type"> | Obstrucción de vialidad - Manifestación</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Zócalo Capitalino, Centro Histórico</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 4444
+                                        5555</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766784</strong>
+                                        <span class="field-type"> | Venta de sustancias prohibidas</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Tepito, Morelos</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 6666
+                                        7777</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766785</strong>
+                                        <span class="field-type"> | Portación de arma blanca</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Metro Chabacano</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 8888
+                                        9999</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar green"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766786</strong>
+                                        <span class="field-type"> | Maltrato animal - Denuncia activa</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Bosque de Tlalpan</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1212
+                                        3434</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar orange"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766787</strong>
+                                        <span class="field-type"> | Daño en propiedad ajena</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Coyoacán 100</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5656
+                                        7878</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar red"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">FEDO002928766788</strong>
+                                        <span class="field-type"> | Intento de suicidio - Apoyo psicológico</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Viaducto y Tlalpan</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9090
+                                        1212</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">UNID00123</strong>
+                                        <span class="field-type"> | Unidad 01 en trayecto - Choque múltiple</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Periférico y Constituyentes</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1122
+                                        3344</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">PATR00554</strong>
+                                        <span class="field-type"> | Patrulla 05 en sitio - Violencia familiar</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Col. del Valle, Sector B</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5566
+                                        7788</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar blue"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">AMBU00992</strong>
+                                        <span class="field-type"> | Ambulancia 12 despachada - Infarto</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Residencial San Carlos</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 9900
+                                        1122</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99887</strong>
+                                        <span class="field-type"> | Falsa alarma atendida - Llamada de broma</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Zona escolar, Iztapalapa</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 1010
+                                        2020</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99443</strong>
+                                        <span class="field-type"> | Incendio sofocado - Casa habitación</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Av. Zaragoza, Pantitlán</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 3030
+                                        4040</div>
+                                </li>
+                                <li class="incident-item">
+                                    <span class="accent-bar grey"></span>
+                                    <div class="incident-info-row">
+                                        <strong class="field-folio">TICK99112</strong>
+                                        <span class="field-type"> | Robo frustrado - Detención de sospechoso</span>
+                                    </div>
+                                    <div class="incident-info-row field-address"><i class="fas fa-map-marker-alt"></i>
+                                        Galerías Coapa</div>
+                                    <div class="incident-info-row field-phone"><i class="fas fa-phone-alt"></i> 55 5050
+                                        6060</div>
+                                </li>
+                            </ul>
+                            <nav class="pagination" aria-label="Paginación de todos los incidentes">
+                                <div class="pagination__page-size">
+                                    <label for="pagination-size-todos" class="pagination__page-size-label">Por
+                                        página</label>
+                                    <select id="pagination-size-todos" class="pagination__page-size-select"
+                                        aria-label="Cantidad de incidentes por página" title="Registros por página">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                </div>
+                                <div class="pagination__controls">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                    <span class="page-num active">1</span>
+                                    <span class="page-num">2</span>
+                                    <span class="page-num">3</span>
+                                    <span class="page-num">4</span>
+                                    <span class="page-num">5</span>
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </div>
+                            </nav>
+                        </div>
+
                         <!-- Panel Abiertos -->
                         <div id="panel_abiertos" class="incident-panel">
                             <div class="search-bar">
                                 <input type="text" data-i18n-placeholder="searchPlaceholder"
-                                    placeholder="Ingresa la búsqueda">
+                                    placeholder="Ingrese la búsqueda">
                                 <i class="fas fa-search"></i>
                             </div>
 
@@ -554,21 +820,34 @@
                                         1212</div>
                                 </li>
                             </ul>
-                            <div class="pagination">
-                                <i class="fas fa-chevron-left"></i>
-                                <span class="page-num active">1</span>
-                                <span class="page-num">2</span>
-                                <span class="page-num">3</span>
-                                <span class="page-num">4</span>
-                                <span class="page-num">5</span>
-                                <i class="fas fa-chevron-right"></i>
-                            </div>
+                            <nav class="pagination" aria-label="Paginación de incidentes abiertos">
+                                <div class="pagination__page-size">
+                                    <label for="pagination-size-abiertos" class="pagination__page-size-label">Por
+                                        página</label>
+                                    <select id="pagination-size-abiertos" class="pagination__page-size-select"
+                                        aria-label="Cantidad de incidentes por página" title="Registros por página">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                </div>
+                                <div class="pagination__controls">
+                                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                                    <span class="page-num active">1</span>
+                                    <span class="page-num">2</span>
+                                    <span class="page-num">3</span>
+                                    <span class="page-num">4</span>
+                                    <span class="page-num">5</span>
+                                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                                </div>
+                            </nav>
                         </div>
 
                         <!-- Panel Despachados -->
                         <div id="panel_despachados" class="incident-panel">
                             <div class="search-bar">
-                                <input type="text" placeholder="Ingresa la búsqueda">
+                                <input type="text" placeholder="Ingrese la búsqueda">
                                 <i class="fas fa-search"></i>
                             </div>
                             <ul class="incidents-items">
@@ -606,15 +885,28 @@
                                         1122</div>
                                 </li>
                             </ul>
-                            <div class="pagination">
-                                <span class="page-num active">1</span>
-                            </div>
+                            <nav class="pagination" aria-label="Paginación de incidentes despachados">
+                                <div class="pagination__page-size">
+                                    <label for="pagination-size-despachados" class="pagination__page-size-label">Por
+                                        página</label>
+                                    <select id="pagination-size-despachados" class="pagination__page-size-select"
+                                        aria-label="Cantidad de incidentes por página" title="Registros por página">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                </div>
+                                <div class="pagination__controls">
+                                    <span class="page-num active">1</span>
+                                </div>
+                            </nav>
                         </div>
 
                         <!-- Panel Cerrados -->
                         <div id="panel_cerrados" class="incident-panel">
                             <div class="search-bar">
-                                <input type="text" placeholder="Ingresa la búsqueda">
+                                <input type="text" placeholder="Ingrese la búsqueda">
                                 <i class="fas fa-search"></i>
                             </div>
                             <ul class="incidents-items">
@@ -652,9 +944,22 @@
                                         6060</div>
                                 </li>
                             </ul>
-                            <div class="pagination">
-                                <span class="page-num active">1</span>
-                            </div>
+                            <nav class="pagination" aria-label="Paginación de incidentes cerrados">
+                                <div class="pagination__page-size">
+                                    <label for="pagination-size-cerrados" class="pagination__page-size-label">Por
+                                        página</label>
+                                    <select id="pagination-size-cerrados" class="pagination__page-size-select"
+                                        aria-label="Cantidad de incidentes por página" title="Registros por página">
+                                        <option value="5" selected>5</option>
+                                        <option value="10">10</option>
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                    </select>
+                                </div>
+                                <div class="pagination__controls">
+                                    <span class="page-num active">1</span>
+                                </div>
+                            </nav>
                         </div>
                     </div>
                 </section>
@@ -665,8 +970,12 @@
 
             <!-- Center Column: Incident Details Form -->
             <main class="center-panel">
-                <div class="panel-widget">
-                    <div class="widget-header">
+                <div class="panel-widget center-panel-draggable" data-center-panel="typification">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="incidentType">Tipificación de incidente</h2>
                         <div class="header-tools">
                             <i class="fas fa-cog"></i>
@@ -675,6 +984,11 @@
                     </div>
                     <div class="widget-content">
                         <div class="form-group row">
+                            <div class="input-col input-col--fact-datetime">
+                                <label for="incident-facts-datetime" data-i18n="incidentFactsDatetimeLabel">Fecha y hora de los hechos</label>
+                                <input type="datetime-local" id="incident-facts-datetime" name="fecha_hora_hechos"
+                                    class="incident-facts-datetime">
+                            </div>
                             <div class="input-col stretch">
                                 <label data-i18n="incidentTypeLabel" for="incident-picker-open">Tipo de incidente</label>
                                 <input type="hidden" id="incident-picker-codigo" name="codigo_incidente" value="">
@@ -707,7 +1021,7 @@
                                             </header>
                                             <div class="incident-picker-search-wrap">
                                                 <input type="search" id="incident-picker-search" class="incident-picker-search"
-                                                    data-i18n-placeholder="incidentPickerSearchPh" placeholder="Búsqueda por tipo, subtipo y ID de incidente"
+                                                    data-i18n-placeholder="incidentPickerSearchPh" placeholder="Busque por tipo, subtipo e ID de incidente"
                                                     data-i18n-aria="incidentPickerSearchPh" autocomplete="off" aria-label="">
                                                 <span class="incident-picker-search-icon" aria-hidden="true"><i class="fas fa-search"></i></span>
                                             </div>
@@ -764,35 +1078,81 @@
                     </div>
                 </div>
 
-                <div class="panel-widget">
-                    <div class="widget-header">
+                <div class="panel-widget center-panel-draggable" data-center-panel="caller">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="callerData">Datos del llamante</h2>
                         <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
                     </div>
-                    <div class="widget-content form-grid-3">
-                        <div class="input-group">
-                            <label data-i18n="firstName">Nombre</label>
-                            <input type="text" data-i18n-placeholder="firstNamePh" placeholder="Ingresa el nombre"
-                                maxlength="50">
-                            <span class="char-count">0/50</span>
-                        </div>
-                        <div class="input-group">
-                            <label data-i18n="lastName1">Apellido paterno</label>
-                            <input type="text" data-i18n-placeholder="lastName1Ph"
-                                placeholder="Ingresa el apellido paterno" maxlength="50">
-                            <span class="char-count">0/50</span>
-                        </div>
-                        <div class="input-group">
-                            <label data-i18n="lastName2">Apellido materno</label>
-                            <input type="text" data-i18n-placeholder="lastName2Ph"
-                                placeholder="Ingresa el apellido materno" maxlength="50">
-                            <span class="char-count">0/50</span>
+                    <div class="widget-content">
+                        <div class="caller-data-grid">
+                            <div class="form-grid-caller-row">
+                                <div class="input-group">
+                                    <label data-i18n="firstName">Nombre(s)</label>
+                                    <input type="text" data-i18n-placeholder="firstNamePh"
+                                        placeholder="Ingrese el nombre(s)" maxlength="50">
+                                    <span class="char-count">0/50</span>
+                                </div>
+                                <div class="input-group">
+                                    <label data-i18n="lastName1">Apellido paterno</label>
+                                    <input type="text" data-i18n-placeholder="lastName1Ph"
+                                        placeholder="Ingrese el apellido paterno" maxlength="50">
+                                    <span class="char-count">0/50</span>
+                                </div>
+                                <div class="input-group">
+                                    <label data-i18n="lastName2">Apellido materno</label>
+                                    <input type="text" data-i18n-placeholder="lastName2Ph"
+                                        placeholder="Ingrese el apellido materno" maxlength="50">
+                                    <span class="char-count">0/50</span>
+                                </div>
+                            </div>
+                            <div class="form-grid-caller-row">
+                                <div class="input-group">
+                                    <label data-i18n="callerAge" for="caller-edad">Edad</label>
+                                    <input id="caller-edad" name="edad_llamante" type="text" inputmode="numeric"
+                                        maxlength="3" data-i18n-placeholder="callerAgePh" placeholder="Ingrese la edad">
+                                    <span class="char-count">0/3</span>
+                                </div>
+                                <div class="input-group">
+                                    <label data-i18n="callerSex" for="caller-sexo">Sexo</label>
+                                    <select id="caller-sexo" name="sexo_llamante">
+                                        <option value="" disabled selected hidden data-i18n-opt="selectOption">Seleccione
+                                            una opción</option>
+                                        <option value="M" data-i18n-opt="callerSexMale">Masculino</option>
+                                        <option value="F" data-i18n-opt="callerSexFemale">Femenino</option>
+                                        <option value="O" data-i18n-opt="callerSexOther">Otro</option>
+                                    </select>
+                                </div>
+                                <div class="input-group caller-victim-field">
+                                    <span class="caller-victim-field__label" id="caller-victim-question"
+                                        data-i18n="isVictimQuestion">¿Es víctima?</span>
+                                    <div class="caller-victim-field__control">
+                                        <div class="caller-victim-toggle" role="group"
+                                            aria-labelledby="caller-victim-question">
+                                            <span class="caller-victim-toggle__text" data-i18n="isVictimNo">No</span>
+                                            <label class="caller-victim-switch">
+                                                <input type="checkbox" id="caller-es-victima" name="es_victima"
+                                                    value="1" data-i18n-aria="isVictimSwitchAria">
+                                                <span class="caller-victim-switch__ui" aria-hidden="true"></span>
+                                            </label>
+                                            <span class="caller-victim-toggle__text" data-i18n="isVictimYes">Sí</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="panel-widget">
-                    <div class="widget-header">
+                <div class="panel-widget center-panel-draggable" data-center-panel="address">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="incidentAddress">Dirección del incidente</h2>
                         <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
                     </div>
@@ -814,29 +1174,29 @@
                             </div>
                         </div>
                         <div class="input-group full-width">
-                            <label data-i18n="neighborhood">Colonia*</label>
+                            <label data-i18n="neighborhood">Colonia / Localidad*</label>
                             <select required>
                                 <option value="" disabled selected hidden data-i18n-opt="selectOption">Seleccione una
                                     opción</option>
                             </select>
                         </div>
-                        <div class="input-group full-width">
-                            <label data-i18n="street">Calle</label>
-                            <input type="text" data-i18n-placeholder="streetPh" placeholder="Ingresa la calle"
-                                maxlength="100">
-                            <span class="char-count">0/100</span>
-                        </div>
-                        <div class="form-grid-2">
+                        <div class="form-grid-street-row">
+                            <div class="input-group">
+                                <label data-i18n="street">Calle</label>
+                                <input type="text" data-i18n-placeholder="streetPh" placeholder="Ingrese la calle"
+                                    maxlength="100">
+                                <span class="char-count">0/100</span>
+                            </div>
                             <div class="input-group">
                                 <label data-i18n="extNum">Número exterior</label>
                                 <input type="text" data-i18n-placeholder="extNumPh"
-                                    placeholder="Ingresa el número exterior" maxlength="10">
+                                    placeholder="Ingrese el número exterior" maxlength="10">
                                 <span class="char-count">0/10</span>
                             </div>
                             <div class="input-group">
                                 <label data-i18n="intNum">Número interior</label>
                                 <input type="text" data-i18n-placeholder="intNumPh"
-                                    placeholder="Ingresa el número interior" maxlength="10">
+                                    placeholder="Ingrese el número interior" maxlength="10">
                                 <span class="char-count">0/10</span>
                             </div>
                         </div>
@@ -844,39 +1204,43 @@
                             <div class="input-group">
                                 <label data-i18n="betweenStreet1">Entre calle 1</label>
                                 <input type="text" data-i18n-placeholder="betweenStreet1Ph"
-                                    placeholder="Ingresa la entre calle 1" maxlength="100">
+                                    placeholder="Ingrese la entre calle 1" maxlength="100">
                                 <span class="char-count">0/100</span>
                             </div>
                             <div class="input-group">
                                 <label data-i18n="betweenStreet2">Entre calle 2</label>
                                 <input type="text" data-i18n-placeholder="betweenStreet2Ph"
-                                    placeholder="Ingresa la entre calle 2" maxlength="100">
+                                    placeholder="Ingrese la entre calle 2" maxlength="100">
                                 <span class="char-count">0/100</span>
                             </div>
                         </div>
                         <div class="input-group full-width">
                             <label data-i18n="reference">Referencia</label>
-                            <input type="text" data-i18n-placeholder="referencePh" placeholder="Ingresa la referencia"
+                            <input type="text" data-i18n-placeholder="referencePh" placeholder="Ingrese la referencia"
                                 maxlength="200">
                             <span class="char-count">0/200</span>
                         </div>
                         <div class="input-group full-width">
                             <label data-i18n="postalCode">Código Postal*</label>
                             <input type="text" data-i18n-placeholder="postalCodePh"
-                                placeholder="Ingresa el código postal" maxlength="5">
+                                placeholder="Ingrese el código postal" maxlength="5">
                             <span class="char-count">0/5</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="panel-widget fill-remaining">
-                    <div class="widget-header">
+                <div class="panel-widget fill-remaining center-panel-draggable" data-center-panel="description">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="incidentDesc">Descripción del incidente</h2>
                         <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
                     </div>
                     <div class="widget-content textarea-container">
                         <textarea data-i18n-placeholder="incidentDescPh"
-                            placeholder="Ingresa la descripción del incidente" maxlength="500"></textarea>
+                            placeholder="Ingrese la descripción del incidente" maxlength="500"></textarea>
                         <span class="char-count">0/500</span>
                     </div>
                 </div>
@@ -887,12 +1251,28 @@
 
             <!-- Right Column: Map & Notes -->
             <aside class="right-panel">
-                <div class="panel-widget map-widget">
-                    <div class="widget-header">
+                <div class="panel-widget map-widget right-panel-draggable" data-right-panel="map">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="map">Mapa</h2>
                         <div class="header-tools">
                             <i class="fas fa-cog"></i>
                             <i class="fas fa-chevron-down"></i>
+                        </div>
+                    </div>
+                    <div class="map-address-search" id="map-address-search">
+                        <label class="visually-hidden" for="map-address-search-input"><span data-i18n="mapAddressSearchLabel">Busque dirección en el mapa</span></label>
+                        <div class="map-address-search__wrap">
+                            <i class="fas fa-search map-address-search__icon" aria-hidden="true"></i>
+                            <input type="search" id="map-address-search-input" class="map-address-search__input"
+                                data-i18n-placeholder="mapAddressSearchPh" placeholder="Busque dirección…"
+                                autocomplete="off" aria-autocomplete="list" aria-expanded="false"
+                                aria-controls="map-address-suggestions" role="combobox">
+                            <ul id="map-address-suggestions" class="map-address-search__suggestions" role="listbox"
+                                hidden data-i18n-aria="mapAddressSuggestionsAria" aria-label="Sugerencias de dirección (demostración)"></ul>
                         </div>
                     </div>
                     <div class="map-container">
@@ -915,8 +1295,12 @@
                     </div>
                 </div>
 
-                <div class="panel-widget notes-widget">
-                    <div class="widget-header">
+                <div class="panel-widget notes-widget right-panel-draggable" data-right-panel="notes">
+                    <div class="widget-header widget-header--draggable">
+                        <span class="widget-header__drag-handle" draggable="true"
+                            data-i18n-aria="centerPanelDragHandleAria" aria-label="Arrastrar para reordenar panel">
+                            <i class="fas fa-grip-vertical" aria-hidden="true"></i>
+                        </span>
                         <h2 data-i18n="incidentNotes">Notas del incidente</h2>
                         <div class="header-tools"><i class="fas fa-cog"></i><i class="fas fa-chevron-down"></i></div>
                     </div>
@@ -930,7 +1314,7 @@
                         FIN BOTONES OCULTOS -->
 
                         <div class="search-bar">
-                            <input type="text" data-i18n-placeholder="searchNote" placeholder="Buscar nota...">
+                            <input type="text" data-i18n-placeholder="searchNote" placeholder="Busque nota…">
                             <i class="fas fa-search"></i>
                         </div>
 
@@ -955,7 +1339,7 @@
                         <div class="notes-composer">
                             <div class="notes-composer-row">
                                 <input type="text" id="incident-note-input" class="notes-input" maxlength="500"
-                                    data-i18n-placeholder="newIncidentNotePh" placeholder="Escribe una nota…"
+                                    data-i18n-placeholder="newIncidentNotePh" placeholder="Escriba una nota…"
                                     data-i18n-aria="incidentNoteInputAria" aria-label="Capturar nueva nota del incidente"
                                     autocomplete="off">
                                 <button type="button" class="notes-send-btn" id="incident-note-submit"
@@ -1026,7 +1410,7 @@
                 </div>
                 <div class="user-panel__titles">
                     <h2 id="user-panel-heading" class="user-panel__name">DespQACEROUNO</h2>
-                    <p class="user-panel__role text-desc" data-i18n="userTitle">Despachador 911</p>
+                    <p class="user-panel__role text-desc" id="user-panel-user-role">Despachador 911</p>
                 </div>
             </div>
             <button type="button" class="user-panel__close" id="user-panel-close" data-i18n-aria="closeUserPanel"
@@ -1035,11 +1419,11 @@
             </button>
         </header>
         <nav class="user-panel__nav" aria-label="Cuenta de usuario">
-            <a href="#" class="user-panel__action">
+            <a href="#" class="user-panel__action d-none" id="user-panel-link-profile" aria-hidden="true" tabindex="-1">
                 <i class="fas fa-id-card" aria-hidden="true"></i>
-                <span data-i18n="userPanelProfile">Perfil</span>
+                <span data-i18n="userPanelProfile">Cambiar perfil</span>
             </a>
-            <a href="#" class="user-panel__action">
+            <a href="#" class="user-panel__action d-none" id="user-panel-link-change-password" aria-hidden="true" tabindex="-1">
                 <i class="fas fa-key" aria-hidden="true"></i>
                 <span data-i18n="userPanelChangePassword">Cambiar contraseña</span>
             </a>
@@ -1068,22 +1452,180 @@
                     </div>
                 </div>
             </div>
-            <button type="button" class="user-panel__logout-btn" data-i18n="userPanelLogout">
+            <button type="button" class="user-panel__logout-btn" id="user-panel-logout-btn" data-i18n="userPanelLogout">
                 <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
-                Cerrar sesión
+                Cambio de turno
             </button>
         </nav>
         <footer class="user-panel__footer">
-            <a href="#" class="user-panel__footer-link" data-i18n="userPanelTerms">Términos y condiciones</a>
-            <a href="#" class="user-panel__footer-link" data-i18n="userPanelPrivacy">Aviso de privacidad</a>
+            <a href="#" class="user-panel__footer-link" id="user-panel-link-terms" data-i18n="userPanelTerms">Términos y condiciones</a>
+            <a href="#" class="user-panel__footer-link" id="user-panel-link-privacy" data-i18n="userPanelPrivacy">Aviso de privacidad</a>
         </footer>
     </aside>
+
+    <!-- Modal de confirmación: cambio de turno -->
+    <div id="logout-confirm-modal" class="modal-overlay logout-confirm-modal d-none" role="dialog" aria-modal="true"
+        aria-labelledby="logout-modal-title" aria-hidden="true">
+        <div class="logout-confirm-modal__box">
+            <button type="button" class="logout-confirm-modal__icon-close" id="logout-modal-dismiss"
+                data-i18n-aria="logoutModalCloseAria" aria-label="Cerrar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="logout-confirm-modal__icon-wrap" aria-hidden="true">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+            <h2 id="logout-modal-title" class="logout-confirm-modal__title" data-i18n="logoutModalTitle">¿Confirmar cambio de turno?</h2>
+            <p class="logout-confirm-modal__message text-desc" data-i18n="logoutModalMessage">
+                Se finalizará la sesión de operador para el relevo. Deberá volver a identificarse para acceder al sistema.
+            </p>
+            <div class="logout-confirm-modal__actions">
+                <button type="button" class="btn-logout-cancel" id="logout-modal-cancel" data-i18n="logoutModalCancel">
+                    Cancelar
+                </button>
+                <button type="button" class="btn-logout-confirm" id="logout-modal-confirm" data-i18n="logoutModalConfirm">
+                    Sí, cambiar de turno
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: términos y aviso de privacidad -->
+    <div id="user-legal-modal" class="modal-overlay user-legal-modal d-none" role="dialog" aria-modal="true"
+        aria-labelledby="user-legal-modal-title" aria-hidden="true" data-legal-type="">
+        <div class="user-legal-modal__box">
+            <button type="button" class="user-legal-modal__icon-close" id="user-legal-modal-dismiss"
+                data-i18n-aria="legalModalCloseAria" aria-label="Cerrar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h2 id="user-legal-modal-title" class="user-legal-modal__title"></h2>
+            <div id="user-legal-modal-body" class="user-legal-modal__body text-desc"></div>
+            <div class="user-legal-modal__footer">
+                <button type="button" class="btn-legal-modal-ok" id="user-legal-modal-ok" data-i18n="legalModalOk">
+                    Entendido
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: cambiar contraseña -->
+    <div id="change-password-modal" class="modal-overlay change-password-modal d-none" role="dialog" aria-modal="true"
+        aria-labelledby="change-password-modal-title" aria-describedby="change-password-modal-desc" aria-hidden="true">
+        <div class="change-password-modal__box">
+            <button type="button" class="change-password-modal__icon-close" id="change-password-modal-dismiss"
+                data-i18n-aria="changePasswordCloseAria" aria-label="Cerrar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <div class="change-password-modal__head">
+                <div class="change-password-modal__head-icon" aria-hidden="true">
+                    <i class="fas fa-key"></i>
+                </div>
+                <h2 id="change-password-modal-title" class="change-password-modal__title" data-i18n="changePasswordModalTitle">
+                    Cambiar contraseña
+                </h2>
+                <p id="change-password-modal-desc" class="change-password-modal__subtitle text-desc"
+                    data-i18n="changePasswordModalSubtitle">
+                    Ingrese su contraseña actual y defina una nueva contraseña.
+                </p>
+            </div>
+            <form id="change-password-form" class="change-password-form" novalidate>
+                <div class="change-password-field">
+                    <label class="change-password-label" for="change-password-current">
+                        <span data-i18n="changePasswordCurrentLabel">Contraseña actual</span>
+                    </label>
+                    <input id="change-password-current" name="current" type="password" class="change-password-input"
+                        autocomplete="current-password" required data-i18n-placeholder="changePasswordCurrentPh">
+                </div>
+                <div class="change-password-field">
+                    <label class="change-password-label" for="change-password-new">
+                        <span data-i18n="changePasswordNewLabel">Nueva contraseña</span>
+                    </label>
+                    <input id="change-password-new" name="new" type="password" class="change-password-input"
+                        autocomplete="new-password" required data-i18n-placeholder="changePasswordNewPh">
+                </div>
+                <div class="change-password-field">
+                    <label class="change-password-label" for="change-password-confirm">
+                        <span data-i18n="changePasswordConfirmLabel">Confirmar nueva contraseña</span>
+                    </label>
+                    <input id="change-password-confirm" name="confirm" type="password" class="change-password-input"
+                        autocomplete="new-password" required data-i18n-placeholder="changePasswordConfirmPh">
+                </div>
+                <p class="change-password-hint text-desc" data-i18n="changePasswordHint">
+                    Mínimo 8 caracteres. En producción se aplicarán reglas adicionales de complejidad.
+                </p>
+                <div id="change-password-error" class="change-password-error d-none" role="alert" aria-live="polite"></div>
+                <div class="change-password-modal__actions">
+                    <button type="button" class="btn-change-pw-cancel" id="change-password-cancel"
+                        data-i18n="changePasswordCancel">Cancelar</button>
+                    <button type="submit" class="btn-change-pw-submit" id="change-password-submit"
+                        data-i18n="changePasswordSubmit">Actualizar contraseña</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: cambiar perfil (rol) -->
+    <div id="change-profile-modal" class="modal-overlay change-profile-modal d-none" role="dialog" aria-modal="true"
+        aria-labelledby="change-profile-modal-title" aria-hidden="true" data-profile-step="select" data-pending-role="">
+        <div class="change-profile-modal__box">
+            <button type="button" class="change-profile-modal__icon-close" id="change-profile-modal-dismiss"
+                data-i18n-aria="changeProfileCloseAria" aria-label="Cerrar">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <h2 id="change-profile-modal-title" class="change-profile-modal__title"></h2>
+
+            <div id="change-profile-step-select" class="change-profile-step">
+                <p class="change-profile-modal__subtitle text-desc" data-i18n="changeProfileModalSubtitle">
+                    Seleccione el perfil con el que desea operar.
+                </p>
+                <div class="change-profile-field">
+                    <label class="change-profile-label" for="change-profile-role-select">
+                        <span data-i18n="changeProfileRolesLegend">Perfil deseado</span>
+                    </label>
+                    <select id="change-profile-role-select" class="change-profile-select" autocomplete="off">
+                        <option value="operator" data-i18n-opt="changeProfileRoleOperatorTitle">Operador</option>
+                        <option value="dispatcher" data-i18n-opt="changeProfileRoleDispatcherTitle">Despachador</option>
+                        <option value="supervisor" data-i18n-opt="changeProfileRoleSupervisorTitle">Supervisor</option>
+                    </select>
+                </div>
+                <div id="change-profile-select-error" class="change-profile-error change-profile-error--select d-none" role="alert" aria-live="polite"></div>
+                <div class="change-profile-modal__actions">
+                    <button type="button" class="btn-change-profile-cancel" id="change-profile-cancel-select"
+                        data-i18n="changeProfileCancel">Cancelar</button>
+                    <button type="button" class="btn-change-profile-next" id="change-profile-next"
+                        data-i18n="changeProfileContinue">Continuar</button>
+                </div>
+            </div>
+
+            <div id="change-profile-step-password" class="change-profile-step d-none">
+                <p class="change-profile-password-intro text-desc">
+                    <span data-i18n="changeProfileStepPasswordIntro">Ingrese su contraseña para validar el cambio e iniciar sesión con el perfil:</span>
+                    <strong id="change-profile-selected-label" class="change-profile-selected-label"></strong>
+                </p>
+                <form id="change-profile-password-form" class="change-profile-password-form" novalidate>
+                    <div class="change-profile-field">
+                        <label class="change-profile-label" for="change-profile-password">
+                            <span data-i18n="changeProfilePasswordLabel">Contraseña</span>
+                        </label>
+                        <input id="change-profile-password" type="password" class="change-profile-input"
+                            autocomplete="current-password" required data-i18n-placeholder="changeProfilePasswordPh">
+                    </div>
+                    <div id="change-profile-password-error" class="change-profile-error d-none" role="alert" aria-live="polite"></div>
+                    <div class="change-profile-modal__actions">
+                        <button type="button" class="btn-change-profile-cancel" id="change-profile-back"
+                            data-i18n="changeProfileBack">Volver</button>
+                        <button type="submit" class="btn-change-profile-submit" id="change-profile-submit"
+                            data-i18n="changeProfileConfirm">Confirmar e iniciar sesión</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- Templates for Dynamic Panel -->
     <template id="tpl-escritorio">
         <div class="units-view">
             <div class="search-bar">
-                <input type="text" placeholder="Búsqueda por núm. de unidad, sector">
+                <input type="text" placeholder="Busque por número de unidad o sector">
                 <i class="fas fa-search"></i>
             </div>
             <input type="radio" name="unit-tabs" id="tab_todas_unidades" class="tab-radio" checked>
@@ -1128,7 +1670,7 @@
                                     <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
                                     <div class="unit-details">
                                         <div class="unit-title"><strong>U.001 - sector Centro</strong></div>
-                                        <div class="unit-subtitle">Grupo operativo 1 / INC-2026-104521</div>
+                                        <div class="unit-subtitle">Vialidad / Grupo operativo / INC-2026-104521</div>
                                     </div>
                                     <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                                 </div>
@@ -1151,7 +1693,7 @@
                                     <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
                                     <div class="unit-details">
                                         <div class="unit-title"><strong>A.012 - sector Norte</strong></div>
-                                        <div class="unit-subtitle">Rescate / INC-2026-104522</div>
+                                        <div class="unit-subtitle">Paramédicos / Grupo operativo / INC-2026-104522</div>
                                     </div>
                                     <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                                 </div>
@@ -1176,7 +1718,7 @@
                                 <div class="unit-status-icon yellow"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>A.015 - sector Sur</strong></div>
-                                    <div class="unit-subtitle">Paramédicos / INC-2026-104523</div>
+                                    <div class="unit-subtitle">Paramédicos / Grupo operativo / INC-2026-104523</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                             </li>
@@ -1184,7 +1726,7 @@
                                 <div class="unit-status-icon red"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>B.005 - sector Este</strong></div>
-                                    <div class="unit-subtitle">Bomberos / En lugar</div>
+                                    <div class="unit-subtitle">Bomberos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
                             </li>
@@ -1192,7 +1734,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.021 - sector Oeste</strong></div>
-                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                    <div class="unit-subtitle">Patrullaje / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1200,7 +1742,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.022 - sector Oeste</strong></div>
-                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                    <div class="unit-subtitle">Patrullaje / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1208,7 +1750,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.023 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Tránsito / Disponible</div>
+                                    <div class="unit-subtitle">Tránsito / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1216,7 +1758,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.024 - sector Norte</strong></div>
-                                    <div class="unit-subtitle">Grupo operativo 2 / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1224,7 +1766,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.025 - sector Sur</strong></div>
-                                    <div class="unit-subtitle">Grupo operativo 3 / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1232,7 +1774,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.026 - sector Este</strong></div>
-                                    <div class="unit-subtitle">Fuerza especial / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1240,7 +1782,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.027 - sector Norte</strong></div>
-                                    <div class="unit-subtitle">Prevención / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1248,7 +1790,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>A.030 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Base 1 / Disponible</div>
+                                    <div class="unit-subtitle">Paramédicos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                             </li>
@@ -1256,7 +1798,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>A.031 - sector Sur</strong></div>
-                                    <div class="unit-subtitle">Base 2 / Disponible</div>
+                                    <div class="unit-subtitle">Paramédicos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                             </li>
@@ -1264,7 +1806,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>B.010 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Estación 1 / Disponible</div>
+                                    <div class="unit-subtitle">Bomberos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
                             </li>
@@ -1272,7 +1814,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>B.011 - sector Norte</strong></div>
-                                    <div class="unit-subtitle">Estación 2 / Disponible</div>
+                                    <div class="unit-subtitle">Bomberos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
                             </li>
@@ -1280,7 +1822,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.040 - sector Este</strong></div>
-                                    <div class="unit-subtitle">Vialidad / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1288,7 +1830,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.041 - sector Oeste</strong></div>
-                                    <div class="unit-subtitle">Vialidad / Disponible</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1296,7 +1838,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>H.001 - Centro</strong></div>
-                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                    <div class="unit-subtitle">Aero-rescate / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
                             </li>
@@ -1304,7 +1846,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>H.002 - Norte</strong></div>
-                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                    <div class="unit-subtitle">Aero-rescate / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
                             </li>
@@ -1312,7 +1854,7 @@
                                 <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.055 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Apoyo aéreo / INC-2026-104524</div>
+                                    <div class="unit-subtitle">Apoyo aéreo / Grupo operativo / INC-2026-104524</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1326,7 +1868,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.021 - sector Oeste</strong></div>
-                                    <div class="unit-subtitle">Patrullaje / Disponible</div>
+                                    <div class="unit-subtitle">Patrullaje / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1334,7 +1876,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>A.030 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Base 1 / Disponible</div>
+                                    <div class="unit-subtitle">Paramédicos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                             </li>
@@ -1342,7 +1884,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>B.010 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Estación 1 / Disponible</div>
+                                    <div class="unit-subtitle">Bomberos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
                             </li>
@@ -1356,7 +1898,7 @@
                                 <div class="unit-status-icon blue"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>U.001 - sector Centro</strong></div>
-                                    <div class="unit-subtitle">Grupo operativo 1 / INC-2026-104525</div>
+                                    <div class="unit-subtitle">Vialidad / Grupo operativo / INC-2026-104525</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-shield-alt"></i></div>
                             </li>
@@ -1364,7 +1906,7 @@
                                 <div class="unit-status-icon yellow"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>A.015 - sector Sur</strong></div>
-                                    <div class="unit-subtitle">Paramédicos / INC-2026-104526</div>
+                                    <div class="unit-subtitle">Paramédicos / Grupo operativo / INC-2026-104526</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-ambulance"></i></div>
                             </li>
@@ -1378,7 +1920,7 @@
                                 <div class="unit-status-icon red"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>B.005 - sector Este</strong></div>
-                                    <div class="unit-subtitle">Bomberos / En lugar</div>
+                                    <div class="unit-subtitle">Bomberos / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-fire-extinguisher"></i></div>
                             </li>
@@ -1386,7 +1928,7 @@
                                 <div class="unit-status-icon grey"><i class="fas fa-car"></i></div>
                                 <div class="unit-details">
                                     <div class="unit-title"><strong>H.001 - Centro</strong></div>
-                                    <div class="unit-subtitle">Aero-rescate / Disponible</div>
+                                    <div class="unit-subtitle">Aero-rescate / Grupo operativo / Disponible</div>
                                 </div>
                                 <div class="unit-corp-img"><i class="fas fa-helicopter"></i></div>
                             </li>
@@ -1394,15 +1936,27 @@
                     </div>
                 </div>
             </div>
-            <div class="pagination">
-                <i class="fas fa-chevron-left"></i>
-                <span class="page-num active">1</span>
-                <span class="page-num">2</span>
-                <span class="page-num">3</span>
-                <span class="page-num">4</span>
-                <span class="page-num">5</span>
-                <i class="fas fa-chevron-right"></i>
-            </div>
+            <nav class="pagination" aria-label="Paginación de unidades">
+                <label class="pagination__page-size">
+                    <span class="pagination__page-size-label">Por página</span>
+                    <select class="pagination__page-size-select" aria-label="Cantidad de unidades por página"
+                        title="Registros por página">
+                        <option value="5" selected>5</option>
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </label>
+                <div class="pagination__controls">
+                    <i class="fas fa-chevron-left" aria-hidden="true"></i>
+                    <span class="page-num active">1</span>
+                    <span class="page-num">2</span>
+                    <span class="page-num">3</span>
+                    <span class="page-num">4</span>
+                    <span class="page-num">5</span>
+                    <i class="fas fa-chevron-right" aria-hidden="true"></i>
+                </div>
+            </nav>
         </div>
     </template>
 
@@ -1413,7 +1967,7 @@
                 <p class="text-desc mb-0" data-i18n="registeredPeople">Personas involucradas en el incidente</p>
             </div>
             <div class="search-bar mb-1rem">
-                <input type="text" data-i18n-placeholder="searchPersonPlaceholder" placeholder="Buscar persona...">
+                <input type="text" data-i18n-placeholder="searchPersonPlaceholder" placeholder="Busque persona…">
                 <i class="fas fa-search"></i>
             </div>
             <ul class="units-list">
@@ -1444,71 +1998,150 @@
             </div>
             <div class="form-grid-2">
                 <div class="input-group">
-                    <label>Nombre <span class="text-red">*</span></label>
-                    <input type="text" placeholder="Nombre" maxlength="50">
+                    <label>Nombre(s) <span class="text-red">*</span></label>
+                    <input type="text" placeholder="Ingrese el nombre(s)" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
                 <div class="input-group">
                     <label>Alias</label>
-                    <input type="text" placeholder="Alias" maxlength="50">
+                    <input type="text" placeholder="Ingrese el alias" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
             </div>
             <div class="form-grid-2 mt-1rem">
                 <div class="input-group">
                     <label>Apellido Paterno</label>
-                    <input type="text" placeholder="Apellido Paterno" maxlength="50">
+                    <input type="text" placeholder="Ingrese el apellido paterno" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
                 <div class="input-group">
                     <label>Apellido Materno</label>
-                    <input type="text" placeholder="Apellido Materno" maxlength="50">
+                    <input type="text" placeholder="Ingrese el apellido materno" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
             </div>
             <div class="form-grid-3 mt-1rem">
                 <div class="input-group">
                     <label>Estatura (cm)</label>
-                    <input type="number" placeholder="ejem. 180">
+                    <input type="number" placeholder="Ej.: 180">
                 </div>
                 <div class="input-group">
                     <label>Peso (kg)</label>
-                    <input type="number" placeholder="ejem. 80">
+                    <input type="number" placeholder="Ej.: 80">
                 </div>
                 <div class="input-group">
                     <label>Edad</label>
-                    <input type="number" placeholder="ejem. 18">
+                    <input type="number" placeholder="Ej.: 18">
                 </div>
             </div>
             <div class="form-grid-2 mt-1rem">
                 <div class="input-group">
                     <label>Sexo</label>
                     <select>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="M">Masculino</option>
                         <option value="F">Femenino</option>
                         <option value="O">Otro</option>
                     </select>
                 </div>
                 <div class="input-group">
-                    <label>Tipo de implicado <span class="text-red">*</span></label>
-                    <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
-                        <option value="Victima">Víctima</option>
-                        <option value="Testigo">Testigo</option>
-                        <option value="Sospechoso">Sospechoso</option>
+                    <label>Escolaridad</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccione</option>
+                        <option value="sin-escolaridad">Sin escolaridad</option>
+                        <option value="primaria">Primaria</option>
+                        <option value="secundaria">Secundaria</option>
+                        <option value="preparatoria">Preparatoria</option>
+                        <option value="tecnico">Técnico</option>
+                        <option value="licenciatura">Licenciatura</option>
+                        <option value="posgrado">Posgrado</option>
                     </select>
                 </div>
             </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Ocupación</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccione</option>
+                        <option value="estudiante">Estudiante</option>
+                        <option value="empleado">Empleado</option>
+                        <option value="comerciante">Comerciante</option>
+                        <option value="servidor-publico">Servidor público</option>
+                        <option value="profesionista">Profesionista independiente</option>
+                        <option value="ama-casa">Ama de casa</option>
+                        <option value="jubilado">Jubilado</option>
+                        <option value="desempleado">Desempleado</option>
+                        <option value="otra-ocupacion">Otra</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Estado civil</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccione</option>
+                        <option value="soltero">Soltero(a)</option>
+                        <option value="casado">Casado(a)</option>
+                        <option value="union-libre">Unión libre</option>
+                        <option value="divorciado">Divorciado(a)</option>
+                        <option value="viudo">Viudo(a)</option>
+                        <option value="separado">Separado(a)</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-grid-2 mt-1rem">
+                <div class="input-group">
+                    <label>Nacionalidad</label>
+                    <select>
+                        <option value="" disabled selected hidden>Seleccione</option>
+                        <option value="MX">Mexicana</option>
+                        <option value="US">Estadounidense</option>
+                        <option value="CA">Centroamericana</option>
+                        <option value="SA">Sudamericana</option>
+                        <option value="ES">Española</option>
+                        <option value="OTRA">Otra</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Tipo de implicado <span class="text-red">*</span></label>
+                    <select required>
+                        <option value="" disabled selected hidden>Seleccione</option>
+                        <option value="Victima">Víctima</option>
+                        <option value="Testigo">Testigo</option>
+                        <option value="Sospechoso">Sospechoso</option>
+                        <option value="Presunto-agresor">Presunto agresor</option>
+                        <option value="Complice">Cómplice</option>
+                        <option value="PPL">Persona privada de la libertad</option>
+                        <option value="Otro-implicado">Otro</option>
+                    </select>
+                </div>
+            </div>
+            <div class="input-group full-width mt-1rem">
+                <label>Grupo delictivo</label>
+                <select>
+                    <option value="" disabled selected hidden>Seleccione</option>
+                    <option value="ninguno">Sin grupo identificado</option>
+                    <option value="independiente">Grupo independiente</option>
+                    <option value="cjng">CJNG</option>
+                    <option value="sinaloa">Cártel de Sinaloa</option>
+                    <option value="golfo">Cártel del Golfo</option>
+                    <option value="norestexas">Cártel del Noreste / Zetas</option>
+                    <option value="familia-michoacana">La Familia Michoacana</option>
+                    <option value="otro-grupo">Otro</option>
+                </select>
+            </div>
+            <div class="input-group full-width mt-1rem">
+                <label>Modus operandi</label>
+                <input type="text" placeholder="Describa el modus operandi (máx. 500 caracteres)" maxlength="500">
+                <span class="char-count">0/500</span>
+            </div>
             <div class="input-group full-width mt-1rem textarea-container">
                 <label>Observaciones</label>
-                <textarea placeholder="Observaciones" maxlength="200"></textarea>
+                <textarea placeholder="Ingrese observaciones" maxlength="200"></textarea>
                 <span class="char-count">0/200</span>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-1rem mb-1rem file-upload-group">
                 <label class="mb-0">Adjuntar evidencia (max 2MB)</label>
                 <label class="btn-upload mb-0">
-                    Seleccionar archivo <i class="fas fa-upload ml-sm"></i>
+                    Seleccione archivo <i class="fas fa-upload ml-sm"></i>
                     <input type="file" class="d-none">
                 </label>
             </div>
@@ -1523,7 +2156,7 @@
                 <p class="text-desc mb-0" data-i18n="registeredVehicles">Vehículos involucrados en el incidente</p>
             </div>
             <div class="search-bar mb-1rem">
-                <input type="text" data-i18n-placeholder="searchVehiclePlaceholder" placeholder="Buscar vehículo...">
+                <input type="text" data-i18n-placeholder="searchVehiclePlaceholder" placeholder="Busque vehículo…">
                 <i class="fas fa-search"></i>
             </div>
             <ul class="units-list">
@@ -1555,13 +2188,13 @@
             <div class="form-grid-2">
                 <div class="input-group">
                     <label>Placa del vehículo <span class="text-red">*</span></label>
-                    <input type="text" placeholder="Ingresar placa" maxlength="20">
+                    <input type="text" placeholder="Ingrese la placa" maxlength="20">
                     <span class="char-count">0/20</span>
                 </div>
                 <div class="input-group">
                     <label>Estado <span class="text-red">*</span></label>
                     <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="CDMX">CDMX</option>
                         <option value="EDOMEX">EDOMEX</option>
                     </select>
@@ -1570,13 +2203,13 @@
             <div class="form-grid-2 mt-1rem">
                 <div class="input-group">
                     <label>Número de serie</label>
-                    <input type="text" placeholder="Num. serie" maxlength="50">
+                    <input type="text" placeholder="Ingrese el número de serie" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
                 <div class="input-group">
                     <label>Marca del vehículo <span class="text-red">*</span></label>
                     <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="Honda">Honda</option>
                         <option value="Ford">Ford</option>
                     </select>
@@ -1586,7 +2219,7 @@
                 <div class="input-group">
                     <label>Modelo del vehículo <span class="text-red">*</span></label>
                     <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="Civic">Civic</option>
                         <option value="F-150">F-150</option>
                     </select>
@@ -1594,7 +2227,7 @@
                 <div class="input-group">
                     <label>Año del vehículo</label>
                     <select>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="2020">2020</option>
                         <option value="2018">2018</option>
                     </select>
@@ -1604,7 +2237,7 @@
                 <div class="input-group">
                     <label>Color del vehículo <span class="text-red">*</span></label>
                     <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="Rojo">Rojo</option>
                         <option value="Blanco">Blanco</option>
                     </select>
@@ -1612,7 +2245,7 @@
                 <div class="input-group">
                     <label>Tipo de transporte <span class="text-red">*</span></label>
                     <select required>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="Particular">Particular</option>
                         <option value="Publico">Público</option>
                     </select>
@@ -1622,7 +2255,7 @@
                 <div class="input-group">
                     <label>Tipo de involucrado</label>
                     <select>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                         <option value="Robado">Robado</option>
                         <option value="Sospechoso">Sospechoso</option>
                     </select>
@@ -1630,31 +2263,31 @@
                 <div class="input-group">
                     <label>NUC</label>
                     <select>
-                        <option value="" disabled selected hidden>Seleccionar</option>
+                        <option value="" disabled selected hidden>Seleccione</option>
                     </select>
                 </div>
             </div>
             <div class="form-grid-2 mt-1rem">
                 <div class="input-group">
                     <label>NIC <span class="text-red">*</span></label>
-                    <input type="text" placeholder="NIC" maxlength="20">
+                    <input type="text" placeholder="Ingrese el NIC" maxlength="20">
                     <span class="char-count">0/20</span>
                 </div>
                 <div class="input-group">
                     <label>Número de serie de motor <span class="text-red">*</span></label>
-                    <input type="text" placeholder="No. serie motor" maxlength="50">
+                    <input type="text" placeholder="Ingrese el número de serie del motor" maxlength="50">
                     <span class="char-count">0/50</span>
                 </div>
             </div>
             <div class="input-group full-width mt-1rem textarea-container">
                 <label>Observaciones</label>
-                <textarea placeholder="Observaciones" maxlength="200"></textarea>
+                <textarea placeholder="Ingrese observaciones" maxlength="200"></textarea>
                 <span class="char-count">0/200</span>
             </div>
             <div class="d-flex justify-content-between align-items-center mt-1rem mb-1rem file-upload-group">
                 <label class="mb-0">Adjuntar evidencia (max 2MB)</label>
                 <label class="btn-upload mb-0">
-                    Seleccionar archivo <i class="fas fa-upload ml-sm"></i>
+                    Seleccione archivo <i class="fas fa-upload ml-sm"></i>
                     <input type="file" class="d-none">
                 </label>
             </div>
@@ -1684,7 +2317,7 @@
                 </div>
                 
                 <div class="form-group-cierre">
-                    <label>Tipo de atención / Motivo de cierre <span class="text-red">*</span></label>
+                    <label>Motivo de cierre <span class="text-red">*</span></label>
                     <select id="modal-select-motivo" class="full-width" required onchange="checkCierreForm()">
                         <option value="" disabled selected>Seleccione un motivo...</option>
                         <option value="1">Atención finalizada con éxito</option>
@@ -1696,7 +2329,7 @@
                 <div class="form-group-cierre textarea-group-cierre">
                     <label>Observaciones <span class="text-red">*</span></label>
                     <div class="textarea-wrapper-cierre">
-                        <textarea id="modal-textarea-obs" placeholder="Observaciones Generales..." oninput="checkCierreForm()"></textarea>
+                        <textarea id="modal-textarea-obs" placeholder="Ingrese observaciones generales…" oninput="checkCierreForm()"></textarea>
                         <span class="char-counter">0 / 5000</span>
                     </div>
                 </div>
@@ -1707,6 +2340,20 @@
             </div>
         </div>
     </div>
+
+    <!-- Acciones rápidas en hover para cada tarjeta de incidente (clon por JS) -->
+    <template id="tpl-incident-item-actions">
+        <div class="incident-item__actions" role="group" data-i18n-aria="incidentItemActionsGroupAria" aria-label="">
+            <button type="button" class="incident-item__action incident-item__action--close"
+                onclick="event.preventDefault(); event.stopPropagation();">
+                <i class="fas fa-times" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="incident-item__action incident-item__action--cancel"
+                onclick="event.preventDefault(); event.stopPropagation();">
+                <i class="fas fa-ban" aria-hidden="true"></i>
+            </button>
+        </div>
+    </template>
 
     <!-- Drag to Resize Panels Script -->
     <script>
@@ -1834,7 +2481,10 @@
         const headers = document.querySelectorAll('.panel-header, .widget-header');
 
         headers.forEach(header => {
-            header.addEventListener('click', () => {
+            header.addEventListener('click', (event) => {
+                if (event.target.closest('.widget-header__drag-handle')) {
+                    return;
+                }
                 // Find the nearest parent that is a widget or section
                 const parent = header.closest('.panel-widget, .panel-section');
                 if (parent) {
@@ -1972,108 +2622,376 @@
         // =========================================
         const translations = {
             es: {
-                operatorBtn: 'Atendido por Operador',
+                operatorBtn: 'Atendido por Despachador',
                 userMenuTriggerAria: 'Abrir menú de usuario',
                 closeUserPanel: 'Cerrar panel de usuario',
-                userPanelProfile: 'Perfil',
+                userPanelProfile: 'Cambiar perfil',
+                userRoleOperator: 'Operador 911',
+                userRoleDispatcher: 'Despachador 911',
+                userRoleSupervisor: 'Supervisor 911',
+                changeProfileModalTitle: 'Cambiar perfil',
+                changeProfileModalSubtitle:
+                    'Seleccione el perfil operativo con el que desea continuar. Por seguridad, deberá ingresar nuevamente su contraseña para iniciar sesión con el nuevo rol.',
+                changeProfileRolesLegend: 'Perfil deseado',
+                changeProfileRoleOperatorTitle: 'Operador',
+                changeProfileRoleOperatorDesc: 'Atención de llamadas, canalización y registro inicial.',
+                changeProfileRoleDispatcherTitle: 'Despachador',
+                changeProfileRoleDispatcherDesc: 'Coordinación de unidades, incidentes y recursos en campo.',
+                changeProfileRoleSupervisorTitle: 'Supervisor',
+                changeProfileRoleSupervisorDesc: 'Supervisión de la operación, cuadrillas y cumplimiento de protocolos.',
+                changeProfileContinue: 'Continuar',
+                changeProfileCancel: 'Cancelar',
+                changeProfileCloseAria: 'Cerrar cambio de perfil',
+                changeProfileStepPasswordTitle: 'Confirmar contraseña',
+                changeProfileStepPasswordIntro:
+                    'Ingrese su contraseña para validar el cambio e iniciar sesión con el perfil:',
+                changeProfilePasswordLabel: 'Contraseña de acceso',
+                changeProfilePasswordPh: 'Ingrese su contraseña actual',
+                changeProfileBack: 'Volver',
+                changeProfileConfirm: 'Confirmar e iniciar sesión',
+                changeProfileErrorNoRole: 'Seleccione un perfil para continuar.',
+                changeProfileErrorSameRole: 'Seleccione un perfil distinto al que tiene actualmente activo.',
+                changeProfileErrorPassword: 'Ingrese su contraseña para continuar.',
+                changeProfileSuccessToast: 'Perfil actualizado. Sesión reiniciada con el nuevo rol (demostración de maqueta).',
                 userPanelChangePassword: 'Cambiar contraseña',
+                changePasswordModalTitle: 'Cambiar contraseña',
+                changePasswordModalSubtitle:
+                    'Ingrese su contraseña actual y escriba la nueva dos veces para confirmarla. Este flujo es una demostración de la maqueta.',
+                changePasswordCurrentLabel: 'Contraseña actual',
+                changePasswordCurrentPh: 'Ingrese su contraseña actual',
+                changePasswordNewLabel: 'Nueva contraseña',
+                changePasswordNewPh: 'Ingrese la nueva contraseña',
+                changePasswordConfirmLabel: 'Confirmar nueva contraseña',
+                changePasswordConfirmPh: 'Repita la nueva contraseña',
+                changePasswordHint:
+                    'La nueva contraseña debe tener al menos 8 caracteres. En el sistema definitivo se validará complejidad, historial y políticas institucionales.',
+                changePasswordCancel: 'Cancelar',
+                changePasswordSubmit: 'Actualizar contraseña',
+                changePasswordCloseAria: 'Cerrar cambio de contraseña',
+                changePasswordErrorRequired: 'Complete todos los campos.',
+                changePasswordErrorMismatch: 'La nueva contraseña y la confirmación no coinciden.',
+                changePasswordErrorMinLength: 'La nueva contraseña debe tener al menos 8 caracteres.',
+                changePasswordSuccessToast: 'Contraseña actualizada correctamente (demostración de maqueta).',
                 userPanelLanguage: 'Idioma',
                 userPanelTheme: 'Tema',
-                userPanelLogout: 'Cerrar sesión',
+                userPanelLogout: 'Cambio de turno',
+                logoutModalTitle: '¿Confirmar cambio de turno?',
+                logoutModalMessage:
+                    'Se finalizará la sesión de operador para el relevo. Deberá volver a identificarse para acceder al sistema.',
+                logoutModalCancel: 'Cancelar',
+                logoutModalConfirm: 'Sí, cambiar de turno',
+                logoutModalCloseAria: 'Cerrar ventana de confirmación',
                 userPanelTerms: 'Términos y condiciones',
                 userPanelPrivacy: 'Aviso de privacidad',
+                termsLegalTitle: 'Términos y condiciones de uso del sistema Saimon CAD',
+                termsLegalBody: `Última actualización: documento de referencia para maqueta. Las versiones contractuales vigentes serán las publicadas por su organización.
+
+1. Objeto y aceptación
+Los presentes Términos y Condiciones regulan el acceso y uso del software, aplicaciones, portales y servicios asociados al sistema de despacho y gestión de emergencias denominado en esta maqueta «Saimon CAD» (en adelante, el «Sistema»), puesto a disposición de personal autorizado de centros de atención de llamadas de emergencia, despacho de unidades y áreas operativas afines.
+
+Al iniciar sesión, navegar o registrar información en el Sistema, el usuario declara haber leído y comprendido este documento y manifiesta su conformidad con las obligaciones aquí descritas, sin perjuicio de los contratos laborales, de confidencialidad, de encargo del tratamiento de datos personales y demás instrumentos jurídicos que resulten aplicables entre el usuario y su empleador o responsable institucional.
+
+2. Definiciones
+Para efectos de este documento se entenderá por: (a) «Usuario» a la persona física que accede con credenciales válidas; (b) «Organización» a la entidad pública o privada titular de la operación del Sistema; (c) «Información operativa» a los datos de incidentes, ubicaciones, recursos, comunicaciones y metadatos generados en el ejercicio de las funciones de despacho; (d) «Sesión» al periodo comprendido entre el inicio y el cierre de acceso autenticado.
+
+3. Licencia de uso y restricción de acceso
+El Sistema se licencia de manera no exclusiva e intransferible para uso interno de la Organización. Queda prohibido ceder credenciales, compartir cuentas, eludir mecanismos de autenticación o acceder a módulos, reportes o bases de datos para fines distintos a los autorizados por la Organización.
+
+El Usuario se obliga a mantener la confidencialidad de sus contraseñas, tokens o dispositivos de segundo factor, notificando de inmediato cualquier uso no autorizado, pérdida o sustracción de medios de acceso.
+
+4. Obligaciones del Usuario
+El Usuario deberá: (i) registrar y actualizar la información con criterios de veracidad, oportunidad y trazabilidad conforme a los protocolos institucionales; (ii) respetar la clasificación de la información y las restricciones de difusión aplicables a datos personales sensibles, datos reservados o información clasificada; (iii) abstenerse de introducir código malicioso, realizar pruebas de penetración no autorizadas o manipular integraciones con sistemas externos; (iv) utilizar los canales oficiales para reportar incidentes de seguridad de la información.
+
+5. Propiedad intelectual y contenidos
+Los elementos de software, diseño de interfaz, documentación técnica, bases de datos estructuradas, manuales y marcas asociadas al Sistema son propiedad de sus respectivos titulares. Ninguna disposición de este documento se interpretará como cesión de derechos patrimoniales salvo pacto expreso por escrito.
+
+6. Disponibilidad, mantenimiento y cambios
+La Organización podrá programar ventanas de mantenimiento, actualizaciones de seguridad o migraciones que afecten temporalmente la disponibilidad del Sistema. Asimismo, podrá modificar funcionalidades, flujos de trabajo o integraciones siempre que no contravenga la normativa aplicable y, cuando corresponda, notifique los cambios relevantes a los Usuarios.
+
+7. Limitación de responsabilidad
+En la medida permitida por la ley aplicable, el Sistema se suministra «tal cual» y «según disponibilidad» en entornos de demostración o preproducción. La Organización no garantiza la ausencia total de errores ni la consecución de resultados específicos frente a situaciones de emergencia reales, las cuales dependen de múltiples factores ajenos al software.
+
+8. Suspensión y baja de acceso
+La Organización podrá suspender o revocar el acceso del Usuario cuando existan indicios fundados de incumplimiento de estos Términos, de obligaciones legales o de políticas internas, así como por reestructuración de personal o conclusión del encargo. El Usuario reconoce que ciertas obligaciones —en particular las de confidencialidad y protección de datos— subsistirán después de terminada la relación o el acceso.
+
+9. Protección de datos personales
+El tratamiento de datos personales que se realice a través del Sistema se regirá por el Aviso de Privacidad integral y, en su caso, por los convenios de adhesión, avisos simplificados y lineamientos de la Organización, en cumplimiento de la legislación mexicana en la materia y demás normativa aplicable.
+
+10. Legislación aplicable y jurisdicción
+Para la interpretación de este documento en el marco de la maqueta se considerará la legislación de los Estados Unidos Mexicanos. Las controversias que no puedan resolverse administrativamente serán sometidas a los tribunales competentes de la ciudad en que tenga su domicilio la Organización, salvo disposición legal imperativa en contrario.
+
+11. Contacto
+Para aclaraciones sobre el contenido de este documento o sobre el uso del Sistema, el Usuario deberá dirigirse a las áreas de soporte técnico, jurídico o de protección de datos que la Organización designe al efecto.`,
+                privacyLegalTitle: 'Aviso de privacidad integral para usuarios del sistema Saimon CAD',
+                privacyLegalBody: `Última actualización: documento de referencia para maqueta. El aviso oficial y vigente será el publicado por el responsable del tratamiento de datos de su organización.
+
+Identidad y domicilio del responsable
+De conformidad con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable, se informa que la Organización a la que pertenece el centro de despacho actúa como responsable del tratamiento de los datos personales que se recaban a través del sistema de despacho y gestión de emergencias «Saimon CAD» (en adelante, el «Sistema»). Los datos de contacto del responsable y de su delegado de protección de datos serán los que su organización publique en medios oficiales.
+
+Datos personales que se pueden tratar
+Dependiendo de los módulos habilitados, podrán tratarse, entre otros: identificadores de cuenta (usuario, rol, turno); datos de autenticación y bitácoras de acceso; datos de identificación y contacto de operadores y supervisores; datos de identificación, ubicación y contacto de personas involucradas en incidentes reportados al 911 o canales equivalentes; datos sensibles cuando la normativa y los protocolos así lo permitan y exista el consentimiento o fundamento legal correspondiente; datos de unidades, recursos y personal de respuesta; notas, transcripciones o grabaciones asociadas a la atención de emergencias; y metadatos técnicos (direcciones IP, tipo de dispositivo, marca temporal de operaciones).
+
+Finalidades del tratamiento
+Sus datos personales se tratarán para las siguientes finalidades necesarias: autenticación y control de accesos; administración de perfiles, permisos y segregación de funciones; registro de actividades para fines de auditoría, seguridad y continuidad operativa; gestión de incidentes y coordinación con corporaciones de emergencia; elaboración de estadísticas agregadas para mejora de procesos; cumplimiento de obligaciones legales, regulatorias y de transparencia que resulten aplicables; y atención de requerimientos de autoridades competentes conforme a ley.
+
+Finalidades secundarias, cuando existan, podrán incluir capacitación, evaluación de desempeño o encuestas internas, sin perjuicio de que usted pueda manifestar su negativa para tales fines cuando la ley lo permita, en los términos que indique el aviso específico de su organización.
+
+Fundamento legal
+El tratamiento de datos personales se sustenta en las bases previstas por la legislación aplicable, entre ellas: el consentimiento del titular cuando proceda; la relación jurídica entre el Usuario y la Organización; el cumplimiento de obligaciones legales; el interés legítimo de la Organización para la seguridad de las personas y bienes, debidamente balanceado; y demás hipótesis que resulten pertinentes según el caso concreto.
+
+Transferencias
+Sus datos personales podrán ser compartidos con autoridades federales, estatales o municipales, con organismos de emergencia y con proveedores de servicios que actúen como encargados, únicamente cuando sea necesario para las finalidades descritas y con las medidas contractuales y técnicas adecuadas. Las transferencias que requieran su consentimiento serán comunicadas conforme a la ley.
+
+Medidas de seguridad
+La Organización implementa medidas administrativas, técnicas y físicas razonables para proteger los datos personales contra daño, pérdida, alteración, destrucción o uso no autorizado. El Usuario reconoce que ningún sistema es completamente invulnerable y se compromete a colaborar en la adopción de buenas prácticas (bloqueo de sesión, no divulgación de credenciales, reporte oportuno de incidentes).
+
+Derechos de los titulares
+Los titulares de datos personales, cuando no estén representados por la Organización en el ejercicio de funciones públicas específicas, podrán ejercer los derechos de acceso, rectificación, cancelación y oposición, así como limitar el uso o divulgación de sus datos y revocar el consentimiento otorgado, en los plazos y procedimientos que establezca la Organización y la ley.
+
+Cambios al aviso de privacidad
+La Organización podrá modificar o actualizar el presente aviso para reflejar cambios legislativos, actualizaciones del Sistema o nuevas finalidades. Las modificaciones sustanciales serán comunicadas por los medios que su organización determine.
+
+Consentimiento
+Al utilizar el Sistema usted reconoce que ha leído el alcance de este aviso de privacidad de referencia. La versión contractual y operativa definitiva será la aprobada por su organización.`,
+                legalModalOk: 'Entendido',
+                legalModalCloseAria: 'Cerrar documento',
                 userTitle: 'Despachador 911',
                 callStatus: 'En llamada',
                 mobile: 'Movil',
-                blacklistLabel: 'En blacklist por :',
-                blacklistReason: 'Broma de niños',
                 tabHistorial: 'Historial de llamadas',
                 tabProcedentes: 'Procedentes (1)',
                 tabNoProcedentes: 'No procedentes (3)',
                 tabTranscripcion: 'Transcripción llamada',
                 incidents: 'Incidentes',
+                incidentsAll: 'Todos',
                 open: 'Abiertos',
                 dispatched: 'Despachados',
                 closed: 'Cerrados',
                 relatedWarning: '*Incidentes posiblemente relacionados (2)',
-                searchPlaceholder: 'Ingresa la búsqueda',
+                incidentItemActionsGroupAria: 'Acciones del incidente',
+                incidentActionClose: 'Cerrar incidente',
+                incidentActionCancel: 'Cancelar incidente',
+                searchPlaceholder: 'Ingrese la búsqueda',
                 incidentType: 'Tipificación de incidente',
                 incidentTypeLabel: 'Tipo de incidente',
+                incidentFactsDatetimeLabel: 'Fecha y hora de los hechos',
                 selectOption: 'Seleccione una opción',
                 incidentPickerPlaceholder: 'Seleccione del catálogo CNIE…',
                 incidentPickerTitle: 'Seleccionar incidente',
-                incidentPickerSearchPh: 'Búsqueda por tipo, subtipo y ID de incidente',
+                incidentPickerSearchPh: 'Busque por tipo, subtipo e ID de incidente',
                 incidentPickerFooterHint: 'Catálogo según hoja «Catalogo_Completo» del Excel inteligente.',
                 incidentPickerOpenAria: 'Abrir catálogo de incidentes',
                 incidentPickerBackAria: 'Volver al listado de subtipos',
                 closeIncidentPickerAria: 'Cerrar selector de incidente',
+                centerPanelDragHandleAria: 'Arrastrar para reordenar panel',
                 priority: 'Prioridad',
                 priorityAlta: 'Alta',
                 priorityMedia: 'Media',
                 priorityBaja: 'Baja',
                 assignedCorps: 'Corporaciones asignadas',
                 callerData: 'Datos del llamante',
-                firstName: 'Nombre',
-                firstNamePh: 'Ingresa el nombre',
+                callerAge: 'Edad',
+                callerAgePh: 'Ingrese la edad',
+                callerSex: 'Sexo',
+                callerSexMale: 'Masculino',
+                callerSexFemale: 'Femenino',
+                callerSexOther: 'Otro',
+                isVictimQuestion: '¿Es víctima?',
+                isVictimNo: 'No',
+                isVictimYes: 'Sí',
+                isVictimSwitchAria: 'Indica si el llamante es víctima',
+                firstName: 'Nombre(s)',
+                firstNamePh: 'Ingrese el nombre(s)',
                 lastName1: 'Apellido paterno',
-                lastName1Ph: 'Ingresa el apellido paterno',
+                lastName1Ph: 'Ingrese el apellido paterno',
                 lastName2: 'Apellido materno',
-                lastName2Ph: 'Ingresa el apellido materno',
+                lastName2Ph: 'Ingrese el apellido materno',
                 incidentAddress: 'Dirección del incidente',
                 state: 'Estado*',
                 municipality: 'Municipio*',
-                neighborhood: 'Colonia*',
+                neighborhood: 'Colonia / Localidad*',
                 street: 'Calle',
-                streetPh: 'Ingresa la calle',
+                streetPh: 'Ingrese la calle',
                 extNum: 'Número exterior',
-                extNumPh: 'Ingresa el número exterior',
+                extNumPh: 'Ingrese el número exterior',
                 intNum: 'Número interior',
-                intNumPh: 'Ingresa el número interior',
+                intNumPh: 'Ingrese el número interior',
                 betweenStreet1: 'Entre calle 1',
-                betweenStreet1Ph: 'Ingresa la entre calle 1',
+                betweenStreet1Ph: 'Ingrese la entre calle 1',
                 betweenStreet2: 'Entre calle 2',
-                betweenStreet2Ph: 'Ingresa la entre calle 2',
+                betweenStreet2Ph: 'Ingrese la entre calle 2',
                 reference: 'Referencia',
-                referencePh: 'Ingresa la referencia',
+                referencePh: 'Ingrese la referencia',
                 postalCode: 'Código Postal*',
-                postalCodePh: 'Ingresa el código postal',
+                postalCodePh: 'Ingrese el código postal',
                 incidentDesc: 'Descripción del incidente',
-                incidentDescPh: 'Ingresa la descripción del incidente',
+                incidentDescPh: 'Ingrese la descripción del incidente',
                 map: 'Mapa',
+                mapAddressSearchPh: 'Busque dirección…',
+                mapAddressSearchLabel: 'Busque dirección en el mapa',
+                mapAddressSuggestionsAria: 'Sugerencias de dirección (demostración)',
                 incidentNotes: 'Notas del incidente',
-                searchNote: 'Buscar nota...',
-                newIncidentNotePh: 'Escribe una nota…',
-                incidentNoteInputAria: 'Capturar nueva nota del incidente',
+                searchNote: 'Busque nota…',
+                newIncidentNotePh: 'Escriba una nota…',
+                searchPersonPlaceholder: 'Busque persona…',
+                searchVehiclePlaceholder: 'Busque vehículo…',
+                incidentNoteInputAria: 'Capture una nueva nota del incidente',
                 addNoteBtnAria: 'Agregar nota al listado',
             },
             en: {
-                operatorBtn: 'Answered by Operator',
+                operatorBtn: 'Answered by Dispatcher',
                 userMenuTriggerAria: 'Open user menu',
                 closeUserPanel: 'Close user panel',
-                userPanelProfile: 'Profile',
+                userPanelProfile: 'Change profile',
+                userRoleOperator: '911 Operator',
+                userRoleDispatcher: '911 Dispatcher',
+                userRoleSupervisor: '911 Supervisor',
+                changeProfileModalTitle: 'Change profile',
+                changeProfileModalSubtitle:
+                    'Choose the operational profile you want to use. For security, you must enter your password again to sign in with the new role.',
+                changeProfileRolesLegend: 'Target profile',
+                changeProfileRoleOperatorTitle: 'Operator',
+                changeProfileRoleOperatorDesc: 'Call handling, triage and initial logging.',
+                changeProfileRoleDispatcherTitle: 'Dispatcher',
+                changeProfileRoleDispatcherDesc: 'Coordination of units, incidents and field resources.',
+                changeProfileRoleSupervisorTitle: 'Supervisor',
+                changeProfileRoleSupervisorDesc: 'Operations oversight, crews and protocol compliance.',
+                changeProfileContinue: 'Continue',
+                changeProfileCancel: 'Cancel',
+                changeProfileCloseAria: 'Close profile change',
+                changeProfileStepPasswordTitle: 'Confirm password',
+                changeProfileStepPasswordIntro:
+                    'Enter your password to validate the change and sign in with profile:',
+                changeProfilePasswordLabel: 'Account password',
+                changeProfilePasswordPh: 'Current password',
+                changeProfileBack: 'Back',
+                changeProfileConfirm: 'Confirm and sign in',
+                changeProfileErrorNoRole: 'Select a profile to continue.',
+                changeProfileErrorSameRole: 'Choose a profile different from your currently active one.',
+                changeProfileErrorPassword: 'Enter your password to continue.',
+                changeProfileSuccessToast: 'Profile updated. Session restarted with the new role (mock-up).',
                 userPanelChangePassword: 'Change password',
+                changePasswordModalTitle: 'Change password',
+                changePasswordModalSubtitle:
+                    'Enter your current password and type the new one twice to confirm. This flow is a mock-up demonstration.',
+                changePasswordCurrentLabel: 'Current password',
+                changePasswordCurrentPh: 'Current password',
+                changePasswordNewLabel: 'New password',
+                changePasswordNewPh: 'New password',
+                changePasswordConfirmLabel: 'Confirm new password',
+                changePasswordConfirmPh: 'Re-enter new password',
+                changePasswordHint:
+                    'The new password must be at least 8 characters. The production system will enforce complexity, history and institutional policies.',
+                changePasswordCancel: 'Cancel',
+                changePasswordSubmit: 'Update password',
+                changePasswordCloseAria: 'Close change password',
+                changePasswordErrorRequired: 'Please fill in all fields.',
+                changePasswordErrorMismatch: 'The new password and confirmation do not match.',
+                changePasswordErrorMinLength: 'The new password must be at least 8 characters.',
+                changePasswordSuccessToast: 'Password updated successfully (mock-up demonstration).',
                 userPanelLanguage: 'Language',
                 userPanelTheme: 'Theme',
-                userPanelLogout: 'Sign out',
+                userPanelLogout: 'Shift change',
+                logoutModalTitle: 'Confirm shift change?',
+                logoutModalMessage:
+                    'The operator session will end for handover. You will need to sign in again to access the system.',
+                logoutModalCancel: 'Cancel',
+                logoutModalConfirm: 'Yes, change shift',
+                logoutModalCloseAria: 'Close confirmation dialog',
                 userPanelTerms: 'Terms and conditions',
                 userPanelPrivacy: 'Privacy notice',
+                termsLegalTitle: 'Terms and conditions of use — Saimon CAD system',
+                termsLegalBody: `Last updated: reference document for mock-up purposes. The binding contractual version will be the one published by your organization.
+
+1. Purpose and acceptance
+These Terms and Conditions govern access to and use of the software, applications, portals and related services of the emergency dispatch and management system referred to in this mock-up as “Saimon CAD” (the “System”), made available to authorized personnel of emergency call-taking centers, resource dispatch and allied operational units.
+
+By signing in, browsing or recording information in the System, the user represents that they have read and understood this document and agree to the obligations described herein, without prejudice to employment agreements, confidentiality undertakings, data-processing agreements and any other legal instruments between the user and their employer or institutional controller.
+
+2. Definitions
+For the purposes of this document: (a) “User” means the natural person accessing with valid credentials; (b) “Organization” means the public or private entity operating the System; (c) “Operational information” means incident, location, resource, communications and metadata generated in dispatch functions; (d) “Session” means the period between authenticated sign-in and sign-out.
+
+3. License and access restrictions
+The System is licensed on a non-exclusive, non-transferable basis for internal use by the Organization. Credential sharing, account pooling, authentication circumvention or access to modules, reports or databases for unauthorized purposes is prohibited.
+
+The user must keep passwords, tokens or second-factor devices confidential and promptly report any unauthorized use, loss or theft of access means.
+
+4. User obligations
+The user must: (i) record and update information with truthfulness, timeliness and traceability in line with institutional protocols; (ii) respect information classification and dissemination restrictions applicable to sensitive personal data, restricted data or classified information; (iii) refrain from introducing malicious code, conducting unauthorized penetration testing or tampering with external integrations; (iv) use official channels to report information security incidents.
+
+5. Intellectual property
+Software elements, interface design, technical documentation, structured databases, manuals and associated marks remain the property of their respective owners. Nothing in this document shall be construed as a transfer of proprietary rights except by express written agreement.
+
+6. Availability, maintenance and changes
+The Organization may schedule maintenance windows, security updates or migrations that temporarily affect availability. It may also change features, workflows or integrations provided this does not contravene applicable law and, where appropriate, users are notified of material changes.
+
+7. Limitation of liability
+To the fullest extent permitted by applicable law, the System is provided “as is” and “as available” in demonstration or pre-production environments. The Organization does not warrant completely error-free operation or specific outcomes in real emergencies, which depend on many factors beyond the software.
+
+8. Suspension and access termination
+The Organization may suspend or revoke access where there are reasonable grounds for breach of these Terms, legal duties or internal policies, or due to staffing changes or end of assignment. Certain obligations — in particular confidentiality and data protection — may survive termination of access or employment.
+
+9. Personal data
+Processing of personal data through the System is governed by the comprehensive Privacy Notice and, where applicable, adhesion agreements, simplified notices and organizational guidelines, in compliance with applicable privacy laws.
+
+10. Governing law and jurisdiction
+For interpretation of this mock-up document, the laws of the jurisdiction designated by the Organization apply. Disputes not resolved administratively shall be submitted to the competent courts of the Organization’s principal place of business, unless mandatory law provides otherwise.
+
+11. Contact
+For questions about this document or use of the System, users should contact the technical, legal or data-protection teams designated by the Organization.`,
+                privacyLegalTitle: 'Comprehensive privacy notice — Saimon CAD system users',
+                privacyLegalBody: `Last updated: reference document for mock-up purposes. The official, binding notice will be the one published by your organization’s data controller.
+
+Identity and address of the controller
+In accordance with applicable privacy legislation, the Organization to which the dispatch center belongs acts as controller of personal data collected through the “Saimon CAD” dispatch and emergency management system (the “System”). Official contact details for the controller and its data-protection delegate will be published by your organization.
+
+Categories of personal data
+Depending on enabled modules, processing may include, among others: account identifiers (username, role, shift); authentication data and access logs; identification and contact data for operators and supervisors; identification, location and contact data for persons involved in incidents reported to emergency numbers; sensitive categories where law and protocols allow and a legal basis exists; data on units, resources and response personnel; notes, transcripts or recordings linked to emergency handling; and technical metadata (IP addresses, device type, timestamps of operations).
+
+Purposes of processing
+Personal data are processed for necessary purposes including: authentication and access control; administration of profiles, permissions and segregation of duties; activity logging for audit, security and operational continuity; incident management and coordination with emergency services; aggregated statistics for process improvement; compliance with legal, regulatory and transparency obligations; and response to lawful requests from competent authorities.
+
+Where secondary purposes exist — such as training, performance reviews or internal surveys — you may be entitled to opt out where the law allows, as described in your organization’s specific notices.
+
+Legal basis
+Processing relies on bases provided by applicable law, including: consent where required; the legal relationship between the user and the Organization; compliance with legal obligations; the Organization’s legitimate interests in protecting people and property, duly balanced; and other grounds as relevant to each processing activity.
+
+Transfers
+Personal data may be shared with federal, state or local authorities, emergency agencies and service providers acting as processors only when necessary for the stated purposes and subject to appropriate contractual and technical safeguards. Transfers requiring consent will be communicated as required by law.
+
+Security measures
+The Organization implements reasonable administrative, technical and physical measures to protect personal data against damage, loss, alteration, destruction or unauthorized use. Users acknowledge that no system is completely invulnerable and agree to follow good practices (session lock, credential protection, timely incident reporting).
+
+Data subject rights
+Data subjects may exercise rights of access, rectification, erasure and objection, and rights to restrict processing or withdraw consent, under the procedures and time limits established by the Organization and applicable law.
+
+Changes to this notice
+The Organization may amend this notice to reflect legal changes, System updates or new purposes. Material changes will be communicated through channels determined by your organization.
+
+Acknowledgement
+By using the System you acknowledge that you have read the scope of this reference privacy notice. The definitive contractual and operational version will be the one approved by your organization.`,
+                legalModalOk: 'OK',
+                legalModalCloseAria: 'Close document',
                 userTitle: 'Dispatcher 911',
                 callStatus: 'On call',
                 mobile: 'Mobile',
-                blacklistLabel: 'On blacklist for:',
-                blacklistReason: "Children's prank",
                 tabHistorial: 'Call history',
                 tabProcedentes: 'Relevant (1)',
                 tabNoProcedentes: 'Irrelevant (3)',
                 tabTranscripcion: 'Call transcription',
                 incidents: 'Incidents',
+                incidentsAll: 'All',
                 open: 'Open',
                 dispatched: 'Dispatched',
                 closed: 'Closed',
                 relatedWarning: '*Possibly related incidents (2)',
+                incidentItemActionsGroupAria: 'Incident actions',
+                incidentActionClose: 'Close incident',
+                incidentActionCancel: 'Cancel incident',
                 searchPlaceholder: 'Enter your search',
                 incidentType: 'Incident classification',
                 incidentTypeLabel: 'Incident type',
+                incidentFactsDatetimeLabel: 'Date and time of the incident',
                 selectOption: 'Select an option',
                 incidentPickerPlaceholder: 'Select from CNIE catalog…',
                 incidentPickerTitle: 'Select incident',
@@ -2082,14 +3000,25 @@
                 incidentPickerOpenAria: 'Open incident catalog',
                 incidentPickerBackAria: 'Back to subtype list',
                 closeIncidentPickerAria: 'Close incident picker',
+                centerPanelDragHandleAria: 'Drag to reorder panel',
                 priority: 'Priority',
                 priorityAlta: 'High',
                 priorityMedia: 'Medium',
                 priorityBaja: 'Low',
                 assignedCorps: 'Assigned corporations',
                 callerData: 'Caller information',
-                firstName: 'First name',
-                firstNamePh: 'Enter first name',
+                callerAge: 'Age',
+                callerAgePh: 'Enter age',
+                callerSex: 'Sex',
+                callerSexMale: 'Male',
+                callerSexFemale: 'Female',
+                callerSexOther: 'Other',
+                isVictimQuestion: 'Are they a victim?',
+                isVictimNo: 'No',
+                isVictimYes: 'Yes',
+                isVictimSwitchAria: 'Indicates whether the caller is a victim',
+                firstName: 'Name(s)',
+                firstNamePh: 'Enter name(s)',
                 lastName1: 'Paternal surname',
                 lastName1Ph: 'Enter paternal surname',
                 lastName2: 'Maternal surname',
@@ -2097,7 +3026,7 @@
                 incidentAddress: 'Incident address',
                 state: 'State*',
                 municipality: 'Municipality*',
-                neighborhood: 'Neighborhood*',
+                neighborhood: 'Neighborhood / Locality*',
                 street: 'Street',
                 streetPh: 'Enter street name',
                 extNum: 'Exterior number',
@@ -2115,15 +3044,45 @@
                 incidentDesc: 'Incident description',
                 incidentDescPh: 'Enter incident description',
                 map: 'Map',
+                mapAddressSearchPh: 'Search address…',
+                mapAddressSearchLabel: 'Search address on map',
+                mapAddressSuggestionsAria: 'Address suggestions (demo)',
                 incidentNotes: 'Incident notes',
                 searchNote: 'Search note...',
                 newIncidentNotePh: 'Type a note…',
+                searchPersonPlaceholder: 'Search for a person…',
+                searchVehiclePlaceholder: 'Search for a vehicle…',
                 incidentNoteInputAria: 'Enter a new incident note',
                 addNoteBtnAria: 'Add note to the list',
             }
         };
 
         let currentLang = localStorage.getItem('lang') || 'es';
+
+        function getStoredMockUserRole() {
+            const r = localStorage.getItem('mockUserRole');
+            if (r === 'operator' || r === 'dispatcher' || r === 'supervisor') return r;
+            return 'dispatcher';
+        }
+
+        function roleLabelFor(lang, role) {
+            const t = translations[lang];
+            if (!t) return '';
+            if (role === 'operator') return t.userRoleOperator;
+            if (role === 'supervisor') return t.userRoleSupervisor;
+            return t.userRoleDispatcher;
+        }
+
+        function syncUserRoleDisplay(lang) {
+            const t = translations[lang];
+            if (!t) return;
+            const role = getStoredMockUserRole();
+            const label = roleLabelFor(lang, role);
+            const navEl = document.getElementById('navbar-user-role');
+            const panelEl = document.getElementById('user-panel-user-role');
+            if (navEl) navEl.textContent = label;
+            if (panelEl) panelEl.textContent = label;
+        }
 
         function applyLang(lang) {
             const t = translations[lang];
@@ -2155,6 +3114,46 @@
                 if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
             });
 
+            const legalModalEl = document.getElementById('user-legal-modal');
+            const legalTypeSync = legalModalEl?.dataset.legalType;
+            if (legalModalEl && legalTypeSync && !legalModalEl.classList.contains('d-none')) {
+                const titleSync = document.getElementById('user-legal-modal-title');
+                const bodySync = document.getElementById('user-legal-modal-body');
+                if (titleSync && bodySync) {
+                    titleSync.textContent = legalTypeSync === 'terms' ? t.termsLegalTitle : t.privacyLegalTitle;
+                    bodySync.textContent = legalTypeSync === 'terms' ? t.termsLegalBody : t.privacyLegalBody;
+                }
+            }
+
+            syncUserRoleDisplay(lang);
+
+            document.querySelectorAll('.incident-item__action--close').forEach((btn) => {
+                if (t.incidentActionClose !== undefined) {
+                    btn.setAttribute('aria-label', t.incidentActionClose);
+                    btn.setAttribute('title', t.incidentActionClose);
+                }
+            });
+            document.querySelectorAll('.incident-item__action--cancel').forEach((btn) => {
+                if (t.incidentActionCancel !== undefined) {
+                    btn.setAttribute('aria-label', t.incidentActionCancel);
+                    btn.setAttribute('title', t.incidentActionCancel);
+                }
+            });
+
+            const changeProfileModalEl = document.getElementById('change-profile-modal');
+            if (changeProfileModalEl && !changeProfileModalEl.classList.contains('d-none')) {
+                const step = changeProfileModalEl.dataset.profileStep || 'select';
+                const cpTitle = document.getElementById('change-profile-modal-title');
+                if (cpTitle) {
+                    cpTitle.textContent = step === 'password' ? t.changeProfileStepPasswordTitle : t.changeProfileModalTitle;
+                }
+                const pending = changeProfileModalEl.dataset.pendingRole;
+                if (step === 'password' && pending) {
+                    const selLabel = document.getElementById('change-profile-selected-label');
+                    if (selLabel) selLabel.textContent = roleLabelFor(lang, pending);
+                }
+            }
+
             // Actualizar botones activos
             document.querySelectorAll('.lang-btn').forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
@@ -2164,7 +3163,17 @@
             localStorage.setItem('lang', lang);
         }
 
+        function initIncidentItemActions() {
+            const tpl = document.getElementById('tpl-incident-item-actions');
+            if (!tpl || !tpl.content) return;
+            document.querySelectorAll('.incidents-items .incident-item').forEach((li) => {
+                if (li.querySelector('.incident-item__actions')) return;
+                li.appendChild(tpl.content.cloneNode(true));
+            });
+        }
+
         // Aplicar idioma guardado al cargar (por defecto ES)
+        initIncidentItemActions();
         applyLang(currentLang);
 
         // Escuchar clics en los botones de idioma
@@ -2182,6 +3191,45 @@
             const closeBtn = document.getElementById('user-panel-close');
             const panelName = document.getElementById('user-panel-heading');
             const navbarUserId = document.getElementById('navbar-user-id');
+            const logoutBtn = document.getElementById('user-panel-logout-btn');
+            const logoutModal = document.getElementById('logout-confirm-modal');
+            const logoutModalCancel = document.getElementById('logout-modal-cancel');
+            const logoutModalConfirm = document.getElementById('logout-modal-confirm');
+            const logoutModalDismiss = document.getElementById('logout-modal-dismiss');
+            const legalModal = document.getElementById('user-legal-modal');
+            const legalModalDismiss = document.getElementById('user-legal-modal-dismiss');
+            const legalModalOk = document.getElementById('user-legal-modal-ok');
+            const legalModalTitle = document.getElementById('user-legal-modal-title');
+            const legalModalBody = document.getElementById('user-legal-modal-body');
+            const termsLink = document.getElementById('user-panel-link-terms');
+            const privacyLink = document.getElementById('user-panel-link-privacy');
+            const profileLink = document.getElementById('user-panel-link-profile');
+            const changePasswordLink = document.getElementById('user-panel-link-change-password');
+            const changePasswordModal = document.getElementById('change-password-modal');
+            const changePasswordForm = document.getElementById('change-password-form');
+            const changePasswordDismiss = document.getElementById('change-password-modal-dismiss');
+            const changePasswordCancel = document.getElementById('change-password-cancel');
+            const changePasswordError = document.getElementById('change-password-error');
+            const changePasswordCurrent = document.getElementById('change-password-current');
+            const changePasswordNew = document.getElementById('change-password-new');
+            const changePasswordConfirm = document.getElementById('change-password-confirm');
+            const changeProfileModal = document.getElementById('change-profile-modal');
+            const changeProfileStepSelect = document.getElementById('change-profile-step-select');
+            const changeProfileStepPassword = document.getElementById('change-profile-step-password');
+            const changeProfileModalTitle = document.getElementById('change-profile-modal-title');
+            const changeProfileSelectError = document.getElementById('change-profile-select-error');
+            const changeProfilePasswordForm = document.getElementById('change-profile-password-form');
+            const changeProfilePasswordInput = document.getElementById('change-profile-password');
+            const changeProfilePasswordError = document.getElementById('change-profile-password-error');
+            const changeProfileDismiss = document.getElementById('change-profile-modal-dismiss');
+            const changeProfileCancelSelect = document.getElementById('change-profile-cancel-select');
+            const changeProfileNext = document.getElementById('change-profile-next');
+            const changeProfileBack = document.getElementById('change-profile-back');
+            const changeProfileSelectedLabel = document.getElementById('change-profile-selected-label');
+            const changeProfileRoleSelect = document.getElementById('change-profile-role-select');
+            let legalModalOpener = null;
+            let changePasswordModalOpener = null;
+            let changeProfileModalOpener = null;
 
             if (!trigger || !panel || !backdrop) return;
 
@@ -2199,9 +3247,196 @@
                 backdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
                 if (open) {
                     syncPanelUserName();
+                    syncUserRoleDisplay(currentLang);
                     closeBtn?.focus();
                 } else {
                     trigger.focus();
+                }
+            }
+
+            function isChangeProfileModalOpen() {
+                return changeProfileModal && !changeProfileModal.classList.contains('d-none');
+            }
+
+            function setChangeProfileSelectError(msg) {
+                if (!changeProfileSelectError) return;
+                if (msg) {
+                    changeProfileSelectError.textContent = msg;
+                    changeProfileSelectError.classList.remove('d-none');
+                } else {
+                    changeProfileSelectError.textContent = '';
+                    changeProfileSelectError.classList.add('d-none');
+                }
+            }
+
+            function setChangeProfilePasswordError(msg) {
+                if (!changeProfilePasswordError) return;
+                if (msg) {
+                    changeProfilePasswordError.textContent = msg;
+                    changeProfilePasswordError.classList.remove('d-none');
+                } else {
+                    changeProfilePasswordError.textContent = '';
+                    changeProfilePasswordError.classList.add('d-none');
+                }
+            }
+
+            function showChangeProfileStepSelect() {
+                if (!changeProfileModal) return;
+                changeProfileModal.dataset.profileStep = 'select';
+                changeProfileStepSelect?.classList.remove('d-none');
+                changeProfileStepPassword?.classList.add('d-none');
+                const t = translations[currentLang];
+                if (changeProfileModalTitle && t) {
+                    changeProfileModalTitle.textContent = t.changeProfileModalTitle;
+                }
+                changeProfileModal.dataset.pendingRole = '';
+                changeProfilePasswordForm?.reset();
+                setChangeProfilePasswordError('');
+            }
+
+            function showChangeProfileStepPassword(role) {
+                if (!changeProfileModal) return;
+                changeProfileModal.dataset.profileStep = 'password';
+                changeProfileModal.dataset.pendingRole = role;
+                changeProfileStepSelect?.classList.add('d-none');
+                changeProfileStepPassword?.classList.remove('d-none');
+                const t = translations[currentLang];
+                if (changeProfileModalTitle && t) {
+                    changeProfileModalTitle.textContent = t.changeProfileStepPasswordTitle;
+                }
+                if (changeProfileSelectedLabel) {
+                    changeProfileSelectedLabel.textContent = roleLabelFor(currentLang, role);
+                }
+                changeProfilePasswordForm?.reset();
+                setChangeProfilePasswordError('');
+                changeProfilePasswordInput?.focus();
+            }
+
+            function openChangeProfileModal() {
+                if (!changeProfileModal) return;
+                changeProfileModalOpener = profileLink;
+                changeProfileModal.classList.remove('d-none');
+                changeProfileModal.setAttribute('aria-hidden', 'false');
+                setChangeProfileSelectError('');
+                showChangeProfileStepSelect();
+                const current = getStoredMockUserRole();
+                if (changeProfileRoleSelect) changeProfileRoleSelect.value = current;
+                const t = translations[currentLang];
+                if (changeProfileModalTitle && t) {
+                    changeProfileModalTitle.textContent = t.changeProfileModalTitle;
+                }
+                changeProfileRoleSelect?.focus();
+            }
+
+            function closeChangeProfileModal() {
+                if (!changeProfileModal) return;
+                changeProfileModal.classList.add('d-none');
+                changeProfileModal.setAttribute('aria-hidden', 'true');
+                changeProfileModal.dataset.profileStep = 'select';
+                changeProfileModal.dataset.pendingRole = '';
+                changeProfileStepSelect?.classList.remove('d-none');
+                changeProfileStepPassword?.classList.add('d-none');
+                const t = translations[currentLang];
+                if (changeProfileModalTitle && t) {
+                    changeProfileModalTitle.textContent = t.changeProfileModalTitle;
+                }
+                setChangeProfileSelectError('');
+                setChangeProfilePasswordError('');
+                changeProfilePasswordForm?.reset();
+                changeProfileModalOpener?.focus();
+                changeProfileModalOpener = null;
+            }
+
+            function isLegalModalOpen() {
+                return legalModal && !legalModal.classList.contains('d-none');
+            }
+
+            function setLegalModalOpen(open, type) {
+                if (!legalModal || !legalModalTitle || !legalModalBody) return;
+                if (open && (type === 'terms' || type === 'privacy')) {
+                    const t = translations[currentLang];
+                    if (!t) return;
+                    legalModal.dataset.legalType = type;
+                    legalModalTitle.textContent = type === 'terms' ? t.termsLegalTitle : t.privacyLegalTitle;
+                    legalModalBody.textContent = type === 'terms' ? t.termsLegalBody : t.privacyLegalBody;
+                }
+                if (!open) {
+                    legalModal.dataset.legalType = '';
+                }
+                legalModal.classList.toggle('d-none', !open);
+                legalModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) {
+                    legalModalDismiss?.focus();
+                } else {
+                    legalModalOpener?.focus();
+                    legalModalOpener = null;
+                }
+            }
+
+            function openLegalModal(type) {
+                legalModalOpener = type === 'terms' ? termsLink : privacyLink;
+                setLegalModalOpen(true, type);
+            }
+
+            function closeLegalModal() {
+                setLegalModalOpen(false);
+            }
+
+            function isChangePasswordModalOpen() {
+                return changePasswordModal && !changePasswordModal.classList.contains('d-none');
+            }
+
+            function setChangePasswordError(msg) {
+                if (!changePasswordError) return;
+                if (msg) {
+                    changePasswordError.textContent = msg;
+                    changePasswordError.classList.remove('d-none');
+                } else {
+                    changePasswordError.textContent = '';
+                    changePasswordError.classList.add('d-none');
+                }
+            }
+
+            function resetChangePasswordForm() {
+                changePasswordForm?.reset();
+                setChangePasswordError('');
+            }
+
+            function setChangePasswordModalOpen(open) {
+                if (!changePasswordModal) return;
+                changePasswordModal.classList.toggle('d-none', !open);
+                changePasswordModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) {
+                    resetChangePasswordForm();
+                    changePasswordCurrent?.focus();
+                } else {
+                    resetChangePasswordForm();
+                    changePasswordModalOpener?.focus();
+                    changePasswordModalOpener = null;
+                }
+            }
+
+            function openChangePasswordModal() {
+                changePasswordModalOpener = changePasswordLink;
+                setChangePasswordModalOpen(true);
+            }
+
+            function closeChangePasswordModal() {
+                setChangePasswordModalOpen(false);
+            }
+
+            function isLogoutModalOpen() {
+                return logoutModal && !logoutModal.classList.contains('d-none');
+            }
+
+            function setLogoutModalOpen(open) {
+                if (!logoutModal) return;
+                logoutModal.classList.toggle('d-none', !open);
+                logoutModal.setAttribute('aria-hidden', open ? 'false' : 'true');
+                if (open) {
+                    logoutModalCancel?.focus();
+                } else if (logoutBtn && panel.classList.contains('user-panel--open')) {
+                    logoutBtn.focus();
                 }
             }
 
@@ -2215,13 +3450,157 @@
             backdrop.addEventListener('click', () => setOpen(false));
 
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && panel.classList.contains('user-panel--open')) {
+                if (e.key !== 'Escape') return;
+                if (isChangeProfileModalOpen()) {
+                    e.preventDefault();
+                    closeChangeProfileModal();
+                    return;
+                }
+                if (isChangePasswordModalOpen()) {
+                    e.preventDefault();
+                    closeChangePasswordModal();
+                    return;
+                }
+                if (isLegalModalOpen()) {
+                    e.preventDefault();
+                    closeLegalModal();
+                    return;
+                }
+                if (isLogoutModalOpen()) {
+                    e.preventDefault();
+                    setLogoutModalOpen(false);
+                    return;
+                }
+                if (panel.classList.contains('user-panel--open')) {
                     setOpen(false);
                 }
             });
 
-            panel.querySelectorAll('.user-panel__action, .user-panel__footer-link, .user-panel__logout-btn').forEach((link) => {
-                link.addEventListener('click', (e) => e.preventDefault());
+            profileLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openChangeProfileModal();
+            });
+
+            changeProfileRoleSelect?.addEventListener('change', () => setChangeProfileSelectError(''));
+
+            changeProfileDismiss?.addEventListener('click', closeChangeProfileModal);
+            changeProfileCancelSelect?.addEventListener('click', closeChangeProfileModal);
+            changeProfileModal?.addEventListener('click', (e) => {
+                if (e.target === changeProfileModal) closeChangeProfileModal();
+            });
+
+            changeProfileNext?.addEventListener('click', () => {
+                const t = translations[currentLang];
+                if (!t) return;
+                const selected = changeProfileRoleSelect?.value;
+                if (!selected) {
+                    setChangeProfileSelectError(t.changeProfileErrorNoRole);
+                    return;
+                }
+                const current = getStoredMockUserRole();
+                if (selected === current) {
+                    setChangeProfileSelectError(t.changeProfileErrorSameRole);
+                    return;
+                }
+                setChangeProfileSelectError('');
+                showChangeProfileStepPassword(selected);
+            });
+
+            changeProfileBack?.addEventListener('click', () => {
+                setChangeProfilePasswordError('');
+                changeProfilePasswordForm?.reset();
+                showChangeProfileStepSelect();
+                const current = getStoredMockUserRole();
+                if (changeProfileRoleSelect) changeProfileRoleSelect.value = current;
+                changeProfileRoleSelect?.focus();
+            });
+
+            changeProfilePasswordForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const t = translations[currentLang];
+                if (!t || !changeProfileModal) return;
+                const pwd = (changeProfilePasswordInput?.value ?? '').trim();
+                if (!pwd) {
+                    setChangeProfilePasswordError(t.changeProfileErrorPassword);
+                    return;
+                }
+                const pending = changeProfileModal.dataset.pendingRole;
+                if (pending !== 'operator' && pending !== 'dispatcher' && pending !== 'supervisor') return;
+                localStorage.setItem('mockUserRole', pending);
+                syncUserRoleDisplay(currentLang);
+                setChangeProfilePasswordError('');
+                closeChangeProfileModal();
+                showToast(t.changeProfileSuccessToast);
+            });
+
+            changePasswordLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openChangePasswordModal();
+            });
+
+            termsLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLegalModal('terms');
+            });
+            privacyLink?.addEventListener('click', (e) => {
+                e.preventDefault();
+                openLegalModal('privacy');
+            });
+
+            legalModalDismiss?.addEventListener('click', closeLegalModal);
+            legalModalOk?.addEventListener('click', closeLegalModal);
+            legalModal?.addEventListener('click', (e) => {
+                if (e.target === legalModal) closeLegalModal();
+            });
+
+            changePasswordDismiss?.addEventListener('click', closeChangePasswordModal);
+            changePasswordCancel?.addEventListener('click', closeChangePasswordModal);
+            changePasswordModal?.addEventListener('click', (e) => {
+                if (e.target === changePasswordModal) closeChangePasswordModal();
+            });
+
+            changePasswordForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const t = translations[currentLang];
+                if (!t) return;
+                const cur = (changePasswordCurrent?.value ?? '').trim();
+                const nw = changePasswordNew?.value ?? '';
+                const cf = changePasswordConfirm?.value ?? '';
+                if (!cur || !nw || !cf) {
+                    setChangePasswordError(t.changePasswordErrorRequired);
+                    return;
+                }
+                if (nw.length < 8) {
+                    setChangePasswordError(t.changePasswordErrorMinLength);
+                    return;
+                }
+                if (nw !== cf) {
+                    setChangePasswordError(t.changePasswordErrorMismatch);
+                    return;
+                }
+                setChangePasswordError('');
+                closeChangePasswordModal();
+                showToast(t.changePasswordSuccessToast);
+            });
+
+            logoutBtn?.addEventListener('click', (e) => {
+                e.preventDefault();
+                setLogoutModalOpen(true);
+            });
+
+            function closeLogoutModal() {
+                setLogoutModalOpen(false);
+            }
+
+            logoutModalCancel?.addEventListener('click', closeLogoutModal);
+            logoutModalDismiss?.addEventListener('click', closeLogoutModal);
+            logoutModal?.addEventListener('click', (e) => {
+                if (e.target === logoutModal) closeLogoutModal();
+            });
+            logoutModalConfirm?.addEventListener('click', () => {
+                closeLogoutModal();
+                setOpen(false);
+                window.location.href = 'login.html';
             });
         })();
 
@@ -2432,8 +3811,89 @@
                 modal.classList.add('d-none');
             }
         }
+
+        /* Buscador de direcciones simulado (panel mapa) — sin API real */
+        (function initMapAddressSearchMock() {
+            const MOCK_ADDRESSES = [
+                'Av. Insurgentes Sur 300, Del Valle, Benito Juárez, Ciudad de México',
+                'Av. Universidad 1200, Copilco, Coyoacán, Ciudad de México',
+                'Calzada Ignacio Zaragoza km 4.5, Iztapalapa, Ciudad de México',
+                'Eje Central Lázaro Cárdenas 13, Centro Histórico, Cuauhtémoc, CDMX',
+                'Periférico Sur esq. Av. Tláhuac, Isidro Fabela, Tlalpan, Ciudad de México',
+                'Boulevard Puerto Aéreo 502, Peñón de los Baños, Venustiano Carranza, CDMX',
+                'Av. Constituyentes 1002, Lomas Altas, Miguel Hidalgo, Ciudad de México',
+                'Calle Río Rhin 45, Cuauhtémoc, Ciudad de México',
+                'Av. Paseo de la Reforma 222, Juárez, Cuauhtémoc, Ciudad de México',
+                'Av. Tecnológico 100, Fraccionamiento Industrial, Naucalpan de Juárez, Estado de México'
+            ];
+
+            const input = document.getElementById('map-address-search-input');
+            const list = document.getElementById('map-address-suggestions');
+            const wrap = document.querySelector('.map-address-search__wrap');
+            if (!input || !list || !wrap) return;
+
+            function normalize(s) {
+                return (s || '').trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+            }
+
+            function renderSuggestions(q) {
+                const nq = normalize(q);
+                const hits = nq.length < 2
+                    ? []
+                    : MOCK_ADDRESSES.filter((addr) => normalize(addr).includes(nq)).slice(0, 8);
+
+                list.innerHTML = '';
+                if (hits.length === 0) {
+                    list.hidden = true;
+                    input.setAttribute('aria-expanded', 'false');
+                    return;
+                }
+
+                hits.forEach((addr, i) => {
+                    const li = document.createElement('li');
+                    li.setAttribute('role', 'option');
+                    li.id = 'map-addr-sug-' + i;
+                    li.className = 'map-address-search__item';
+                    li.textContent = addr;
+                    li.addEventListener('mousedown', (e) => {
+                        e.preventDefault();
+                        input.value = addr;
+                        list.hidden = true;
+                        input.setAttribute('aria-expanded', 'false');
+                    });
+                    list.appendChild(li);
+                });
+                list.hidden = false;
+                input.setAttribute('aria-expanded', 'true');
+            }
+
+            let t = null;
+            input.addEventListener('input', () => {
+                clearTimeout(t);
+                t = setTimeout(() => renderSuggestions(input.value), 120);
+            });
+
+            input.addEventListener('focus', () => {
+                if (input.value.trim().length >= 2) renderSuggestions(input.value);
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrap.contains(e.target)) {
+                    list.hidden = true;
+                    input.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    list.hidden = true;
+                    input.setAttribute('aria-expanded', 'false');
+                }
+            });
+        })();
     </script>
     <script src="js/incident-picker.js"></script>
+    <script src="js/panel-reorder.js"></script>
     <div id="toast-container" class="toast-container"></div>
 </body>
 
