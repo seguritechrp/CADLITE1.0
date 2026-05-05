@@ -40,11 +40,13 @@
                             <span>Usuario</span>
                             <span class="login-label__req" aria-hidden="true">*</span>
                         </label>
-                        <div class="login-control login-control--text">
+                        <div class="login-control login-control--text" id="control-usuario">
                             <input id="usuario" name="usuario" type="text" class="login-input" value="OperQACEROUNO"
-                                maxlength="32" autocomplete="username" required>
+                                maxlength="32" autocomplete="username" required
+                                aria-describedby="error-usuario" aria-invalid="false">
                             <span class="login-char-count" data-char-target="usuario" aria-live="polite">00/00</span>
                         </div>
+                        <p id="error-usuario" class="login-error-msg" role="alert" aria-live="polite"></p>
                     </div>
 
                     <div class="login-field">
@@ -52,14 +54,16 @@
                             <span>Perfil</span>
                             <span class="login-label__req" aria-hidden="true">*</span>
                         </label>
-                        <div class="login-control login-control--select">
-                            <select id="perfil" name="perfil" class="login-select" required>
+                        <div class="login-control login-control--select" id="control-perfil">
+                            <select id="perfil" name="perfil" class="login-select" required
+                                aria-describedby="error-perfil">
                                 <option value="operador911" selected>Operador911</option>
                                 <option value="supervisor">Supervisor</option>
                                 <option value="admin">Administrador</option>
                             </select>
                             <span class="login-select__icon" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
                         </div>
+                        <p id="error-perfil" class="login-error-msg" role="alert" aria-live="polite"></p>
                     </div>
                 </div>
 
@@ -90,11 +94,13 @@
                                 <span>Introduce tu contraseña</span>
                                 <span class="login-label__req" aria-hidden="true">*</span>
                             </label>
-                            <div class="login-control login-control--text">
+                            <div class="login-control login-control--text" id="control-password">
                                 <input id="password" name="password" type="password" class="login-input" value="********"
-                                    maxlength="64" autocomplete="current-password" required>
+                                    maxlength="64" autocomplete="current-password" required
+                                    aria-describedby="error-password" aria-invalid="false">
                                 <span class="login-char-count" data-char-target="password" aria-live="polite">00/00</span>
                             </div>
+                            <p id="error-password" class="login-error-msg" role="alert" aria-live="polite"></p>
                         </div>
                     </div>
 
@@ -105,12 +111,13 @@
                                 <span>Número de extensión</span>
                                 <span class="login-label__req" aria-hidden="true">*</span>
                             </label>
-                            <div class="login-control login-control--text">
+                            <div class="login-control login-control--text" id="control-extension">
                                 <input id="extension" name="extension" type="tel" class="login-input login-input--placeholder"
-                                    placeholder="Ej.: 101" maxlength="8" inputmode="numeric" disabled>
+                                    placeholder="Ej.: 101" maxlength="8" inputmode="numeric" disabled
+                                    aria-describedby="error-extension" aria-invalid="false">
                                 <span class="login-char-count" data-char-target="extension" aria-live="polite">00/00</span>
                             </div>
-                            <p class="login-hint">Activa la pestaña «Extensión» para ingresar el número.</p>
+                            <p id="error-extension" class="login-error-msg" role="alert" aria-live="polite"></p>
                         </div>
                     </div>
                 </div>
@@ -128,15 +135,22 @@
 
     <script>
         (function () {
+            /* ── Credenciales de demo (maqueta) ── */
+            var MOCK_USERS = ['OperQACEROUNO', 'supervisor', 'admin', 'despachador1'];
+            var MIN_PASS_LEN = 8;
+            var MIN_EXT_LEN  = 2;
+            var activeTab    = 'password';
+
+            /* ── Contadores de caracteres ── */
             function pad2(n) { return String(n).padStart(2, '0'); }
+
             function bindCounter(inputId) {
                 var input = document.getElementById(inputId);
-                var label = document.querySelector('[data-char-target="' + inputId + '"]');
-                if (!input || !label) return;
+                var counter = document.querySelector('[data-char-target="' + inputId + '"]');
+                if (!input || !counter) return;
                 function update() {
                     var max = input.maxLength > 0 ? input.maxLength : 32;
-                    var len = (input.value || '').length;
-                    label.textContent = pad2(len) + '/' + pad2(max);
+                    counter.textContent = pad2((input.value || '').length) + '/' + pad2(max);
                 }
                 input.addEventListener('input', update);
                 update();
@@ -145,11 +159,47 @@
             bindCounter('password');
             bindCounter('extension');
 
-            var tabs = document.querySelectorAll('[data-login-tab]');
+            /* ── Manejo de errores inline ── */
+            function showError(fieldId, msg) {
+                var errorEl  = document.getElementById('error-' + fieldId);
+                var controlEl = document.getElementById('control-' + fieldId);
+                var inputEl  = document.getElementById(fieldId);
+                if (errorEl) {
+                    errorEl.innerHTML =
+                        '<i class="fas fa-exclamation-circle login-error-msg__icon" aria-hidden="true"></i>' + msg;
+                }
+                if (controlEl) controlEl.classList.add('login-control--error');
+                if (inputEl)   inputEl.setAttribute('aria-invalid', 'true');
+            }
+
+            function clearError(fieldId) {
+                var errorEl  = document.getElementById('error-' + fieldId);
+                var controlEl = document.getElementById('control-' + fieldId);
+                var inputEl  = document.getElementById(fieldId);
+                if (errorEl)   errorEl.textContent = '';
+                if (controlEl) controlEl.classList.remove('login-control--error');
+                if (inputEl)   inputEl.setAttribute('aria-invalid', 'false');
+            }
+
+            function clearAll() {
+                ['usuario', 'password', 'extension'].forEach(clearError);
+            }
+
+            /* Borrar error al empezar a escribir */
+            ['usuario', 'password', 'extension'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.addEventListener('input', function () { clearError(id); });
+            });
+
+            /* ── Cambio de pestañas ── */
+            var tabs   = document.querySelectorAll('[data-login-tab]');
             var panels = document.querySelectorAll('[data-login-panel]');
+
             tabs.forEach(function (tab) {
                 tab.addEventListener('click', function () {
                     var name = tab.getAttribute('data-login-tab');
+                    activeTab = name;
+
                     tabs.forEach(function (t) {
                         var on = t.getAttribute('data-login-tab') === name;
                         t.classList.toggle('login-tab--active', on);
@@ -160,10 +210,75 @@
                         p.classList.toggle('login-validation__panel--hidden', !show);
                         if (show) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
                     });
+
                     var extInput = document.getElementById('extension');
                     if (extInput) extInput.disabled = name !== 'extension';
+
+                    /* Limpiar errores del método alternativo al cambiar pestaña */
+                    clearError(name === 'password' ? 'extension' : 'password');
                 });
             });
+
+            /* ── Validación del formulario ── */
+            function validate() {
+                clearAll();
+                var hasError = false;
+
+                /* Usuario */
+                var usuario = (document.getElementById('usuario').value || '').trim();
+                if (!usuario) {
+                    showError('usuario', 'El usuario es obligatorio.');
+                    hasError = true;
+                } else if (!MOCK_USERS.includes(usuario)) {
+                    showError('usuario', 'Usuario no encontrado en el sistema.');
+                    hasError = true;
+                }
+
+                /* Contraseña o Extensión según pestaña activa */
+                if (activeTab === 'password') {
+                    var pass = document.getElementById('password').value || '';
+                    if (!pass) {
+                        showError('password', 'La contraseña es obligatoria.');
+                        hasError = true;
+                    } else if (pass.length < MIN_PASS_LEN) {
+                        showError('password', 'Contraseña incorrecta. Verifica e intenta de nuevo.');
+                        hasError = true;
+                    }
+                } else {
+                    var ext = (document.getElementById('extension').value || '').trim();
+                    if (!ext) {
+                        showError('extension', 'El número de extensión es obligatorio.');
+                        hasError = true;
+                    } else if (!/^\d+$/.test(ext)) {
+                        showError('extension', 'La extensión debe contener solo dígitos.');
+                        hasError = true;
+                    } else if (ext.length < MIN_EXT_LEN) {
+                        showError('extension', 'La extensión debe tener al menos ' + MIN_EXT_LEN + ' dígitos.');
+                        hasError = true;
+                    }
+                }
+
+                return !hasError;
+            }
+
+            /* ── Envío del formulario ── */
+            var form = document.querySelector('.login-form');
+            if (form) {
+                form.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    if (!validate()) return;
+
+                    /* Mock: simulación de carga y redirección */
+                    var btn = form.querySelector('.login-btn-primary');
+                    if (btn) {
+                        btn.classList.add('login-btn-primary--loading');
+                        btn.querySelector('span').textContent = 'Ingresando…';
+                    }
+                    setTimeout(function () {
+                        window.location.href = 'index.html';
+                    }, 900);
+                });
+            }
         })();
     </script>
 </body>

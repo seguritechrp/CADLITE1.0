@@ -59,15 +59,18 @@
                             <i class="fas fa-chevron-down"></i>
                             <div id="incident-col-dropdown" class="config-dropdown d-none"
                                 onclick="event.stopPropagation()">
-                                <div class="dropdown-title">Configurar información</div>
+                                <div class="dropdown-title" data-i18n="incidentConfigTitle">Configurar información</div>
                                 <label><input type="checkbox" class="col-toggle" value="field-folio" checked disabled>
-                                    Folio</label>
-                                <label><input type="checkbox" class="col-toggle" value="field-type" checked> Tipo de
-                                    incidente</label>
-                                <label><input type="checkbox" class="col-toggle" value="field-address" checked>
-                                    Dirección</label>
-                                <label><input type="checkbox" class="col-toggle" value="field-phone" checked> Número
-                                    telefónico</label>
+                                    <span data-i18n="incidentColFolio">Folio</span></label>
+                                <label><input type="checkbox" class="col-toggle" value="field-type" checked>
+                                    <span data-i18n="incidentColType">Tipo de incidente</span></label>
+                                <label><input type="checkbox" class="col-toggle" value="field-address">
+                                    <span data-i18n="incidentColAddress">Dirección</span></label>
+                                <label><input type="checkbox" class="col-toggle" value="field-phone">
+                                    <span data-i18n="incidentColPhone">Número telefónico</span></label>
+                                <label class="config-dropdown__divider"><input type="checkbox" id="toggle-incident-timer"
+                                        checked>
+                                    <span data-i18n="incidentColTimer">Mostrar cronómetro</span></label>
                             </div>
                         </div>
                     </div>
@@ -1104,6 +1107,10 @@
                         <i class="fas fa-car"></i>
                         <span class="nav-badge">1</span>
                     </a>
+                    <a href="#" class="nav-icon nav-icon--opens-modal" data-modal-target="modal-crear-incidente-manual"
+                        title="Crear incidente manual" data-i18n-title="navCrearIncidenteManualTitle">
+                        <i class="fas fa-file-circle-plus" aria-hidden="true"></i>
+                    </a>
                 </div>
                 <div class="nav-icons-bottom">
                     <a href="#" class="nav-icon alert" data-panel-title="Alertas" title="Alertas">
@@ -1182,22 +1189,26 @@
     <div id="logout-confirm-modal" class="modal-overlay logout-confirm-modal d-none" role="dialog" aria-modal="true"
         aria-labelledby="logout-modal-title" aria-hidden="true">
         <div class="logout-confirm-modal__box">
-            <button type="button" class="logout-confirm-modal__icon-close" id="logout-modal-dismiss"
-                data-i18n-aria="logoutModalCloseAria" aria-label="Cerrar">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
-            <div class="logout-confirm-modal__icon-wrap" aria-hidden="true">
-                <i class="fas fa-sign-out-alt"></i>
+            <header class="modal-shared-header">
+                <h2 id="logout-modal-title" class="modal-shared-title" data-i18n="logoutModalTitle">¿Confirmar cambio de turno?</h2>
+                <button type="button" class="modal-close-btn" id="logout-modal-dismiss"
+                    data-i18n-aria="logoutModalCloseAria" aria-label="Cerrar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="logout-confirm-modal__body">
+                <div class="logout-confirm-modal__icon-wrap" aria-hidden="true">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+                <p class="logout-confirm-modal__message text-desc" data-i18n="logoutModalMessage">
+                    Se finalizará la sesión de operador para el relevo. Deberá volver a identificarse para acceder al sistema.
+                </p>
             </div>
-            <h2 id="logout-modal-title" class="logout-confirm-modal__title" data-i18n="logoutModalTitle">¿Confirmar cambio de turno?</h2>
-            <p class="logout-confirm-modal__message text-desc" data-i18n="logoutModalMessage">
-                Se finalizará la sesión de operador para el relevo. Deberá volver a identificarse para acceder al sistema.
-            </p>
             <div class="logout-confirm-modal__actions">
-                <button type="button" class="btn-logout-cancel" id="logout-modal-cancel" data-i18n="logoutModalCancel">
+                <button type="button" class="modal-btn-cancel" id="logout-modal-cancel" data-i18n="logoutModalCancel">
                     Cancelar
                 </button>
-                <button type="button" class="btn-logout-confirm" id="logout-modal-confirm" data-i18n="logoutModalConfirm">
+                <button type="button" class="modal-btn-primary" id="logout-modal-confirm" data-i18n="logoutModalConfirm">
                     Sí, cambiar de turno
                 </button>
             </div>
@@ -1208,14 +1219,19 @@
     <div id="user-legal-modal" class="modal-overlay user-legal-modal d-none" role="dialog" aria-modal="true"
         aria-labelledby="user-legal-modal-title" aria-hidden="true" data-legal-type="">
         <div class="user-legal-modal__box">
-            <button type="button" class="user-legal-modal__icon-close" id="user-legal-modal-dismiss"
-                data-i18n-aria="legalModalCloseAria" aria-label="Cerrar">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
-            <h2 id="user-legal-modal-title" class="user-legal-modal__title"></h2>
+            <header class="modal-shared-header">
+                <h2 id="user-legal-modal-title" class="modal-shared-title"></h2>
+                <button type="button" class="modal-close-btn" id="user-legal-modal-dismiss"
+                    data-i18n-aria="legalModalCloseAria" aria-label="Cerrar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
             <div id="user-legal-modal-body" class="user-legal-modal__body text-desc"></div>
             <div class="user-legal-modal__footer">
-                <button type="button" class="btn-legal-modal-ok" id="user-legal-modal-ok" data-i18n="legalModalOk">
+                <button type="button" class="modal-btn-cancel" id="user-legal-modal-cancel" data-i18n="legalModalCancel">
+                    Cancelar
+                </button>
+                <button type="button" class="modal-btn-primary" id="user-legal-modal-ok" data-i18n="legalModalOk">
                     Entendido
                 </button>
             </div>
@@ -1226,55 +1242,59 @@
     <div id="change-password-modal" class="modal-overlay change-password-modal d-none" role="dialog" aria-modal="true"
         aria-labelledby="change-password-modal-title" aria-describedby="change-password-modal-desc" aria-hidden="true">
         <div class="change-password-modal__box">
-            <button type="button" class="change-password-modal__icon-close" id="change-password-modal-dismiss"
-                data-i18n-aria="changePasswordCloseAria" aria-label="Cerrar">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
-            <div class="change-password-modal__head">
-                <div class="change-password-modal__head-icon" aria-hidden="true">
-                    <i class="fas fa-key"></i>
+            <header class="modal-shared-header">
+                <div class="change-password-modal__head">
+                    <div class="change-password-modal__head-icon" aria-hidden="true">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h2 id="change-password-modal-title" class="modal-shared-title" data-i18n="changePasswordModalTitle">
+                        Cambiar contraseña
+                    </h2>
                 </div>
-                <h2 id="change-password-modal-title" class="change-password-modal__title" data-i18n="changePasswordModalTitle">
-                    Cambiar contraseña
-                </h2>
+                <button type="button" class="modal-close-btn" id="change-password-modal-dismiss"
+                    data-i18n-aria="changePasswordCloseAria" aria-label="Cerrar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="change-password-modal__body">
                 <p id="change-password-modal-desc" class="change-password-modal__subtitle text-desc"
                     data-i18n="changePasswordModalSubtitle">
                     Ingrese su contraseña actual y defina una nueva contraseña.
                 </p>
+                <form id="change-password-form" class="change-password-form" novalidate>
+                    <div class="change-password-field">
+                        <label class="change-password-label" for="change-password-current">
+                            <span data-i18n="changePasswordCurrentLabel">Contraseña actual</span>
+                        </label>
+                        <input id="change-password-current" name="current" type="password" class="change-password-input"
+                            autocomplete="current-password" required data-i18n-placeholder="changePasswordCurrentPh">
+                    </div>
+                    <div class="change-password-field">
+                        <label class="change-password-label" for="change-password-new">
+                            <span data-i18n="changePasswordNewLabel">Nueva contraseña</span>
+                        </label>
+                        <input id="change-password-new" name="new" type="password" class="change-password-input"
+                            autocomplete="new-password" required data-i18n-placeholder="changePasswordNewPh">
+                    </div>
+                    <div class="change-password-field">
+                        <label class="change-password-label" for="change-password-confirm">
+                            <span data-i18n="changePasswordConfirmLabel">Confirmar nueva contraseña</span>
+                        </label>
+                        <input id="change-password-confirm" name="confirm" type="password" class="change-password-input"
+                            autocomplete="new-password" required data-i18n-placeholder="changePasswordConfirmPh">
+                    </div>
+                    <p class="change-password-hint text-desc" data-i18n="changePasswordHint">
+                        Mínimo 8 caracteres. En producción se aplicarán reglas adicionales de complejidad.
+                    </p>
+                    <div id="change-password-error" class="change-password-error d-none" role="alert" aria-live="polite"></div>
+                    <div class="change-password-modal__actions">
+                        <button type="button" class="modal-btn-cancel" id="change-password-cancel"
+                            data-i18n="changePasswordCancel">Cancelar</button>
+                        <button type="submit" class="modal-btn-primary" id="change-password-submit"
+                            data-i18n="changePasswordSubmit">Actualizar contraseña</button>
+                    </div>
+                </form>
             </div>
-            <form id="change-password-form" class="change-password-form" novalidate>
-                <div class="change-password-field">
-                    <label class="change-password-label" for="change-password-current">
-                        <span data-i18n="changePasswordCurrentLabel">Contraseña actual</span>
-                    </label>
-                    <input id="change-password-current" name="current" type="password" class="change-password-input"
-                        autocomplete="current-password" required data-i18n-placeholder="changePasswordCurrentPh">
-                </div>
-                <div class="change-password-field">
-                    <label class="change-password-label" for="change-password-new">
-                        <span data-i18n="changePasswordNewLabel">Nueva contraseña</span>
-                    </label>
-                    <input id="change-password-new" name="new" type="password" class="change-password-input"
-                        autocomplete="new-password" required data-i18n-placeholder="changePasswordNewPh">
-                </div>
-                <div class="change-password-field">
-                    <label class="change-password-label" for="change-password-confirm">
-                        <span data-i18n="changePasswordConfirmLabel">Confirmar nueva contraseña</span>
-                    </label>
-                    <input id="change-password-confirm" name="confirm" type="password" class="change-password-input"
-                        autocomplete="new-password" required data-i18n-placeholder="changePasswordConfirmPh">
-                </div>
-                <p class="change-password-hint text-desc" data-i18n="changePasswordHint">
-                    Mínimo 8 caracteres. En producción se aplicarán reglas adicionales de complejidad.
-                </p>
-                <div id="change-password-error" class="change-password-error d-none" role="alert" aria-live="polite"></div>
-                <div class="change-password-modal__actions">
-                    <button type="button" class="btn-change-pw-cancel" id="change-password-cancel"
-                        data-i18n="changePasswordCancel">Cancelar</button>
-                    <button type="submit" class="btn-change-pw-submit" id="change-password-submit"
-                        data-i18n="changePasswordSubmit">Actualizar contraseña</button>
-                </div>
-            </form>
         </div>
     </div>
 
@@ -1282,56 +1302,59 @@
     <div id="change-profile-modal" class="modal-overlay change-profile-modal d-none" role="dialog" aria-modal="true"
         aria-labelledby="change-profile-modal-title" aria-hidden="true" data-profile-step="select" data-pending-role="">
         <div class="change-profile-modal__box">
-            <button type="button" class="change-profile-modal__icon-close" id="change-profile-modal-dismiss"
-                data-i18n-aria="changeProfileCloseAria" aria-label="Cerrar">
-                <i class="fas fa-times" aria-hidden="true"></i>
-            </button>
-            <h2 id="change-profile-modal-title" class="change-profile-modal__title"></h2>
-
-            <div id="change-profile-step-select" class="change-profile-step">
-                <p class="change-profile-modal__subtitle text-desc" data-i18n="changeProfileModalSubtitle">
-                    Seleccione el perfil con el que desea operar.
-                </p>
-                <div class="change-profile-field">
-                    <label class="change-profile-label" for="change-profile-role-select">
-                        <span data-i18n="changeProfileRolesLegend">Perfil deseado</span>
-                    </label>
-                    <select id="change-profile-role-select" class="change-profile-select" autocomplete="off">
-                        <option value="operator" data-i18n-opt="changeProfileRoleOperatorTitle">Operador</option>
-                        <option value="dispatcher" data-i18n-opt="changeProfileRoleDispatcherTitle">Despachador</option>
-                        <option value="supervisor" data-i18n-opt="changeProfileRoleSupervisorTitle">Supervisor</option>
-                    </select>
-                </div>
-                <div id="change-profile-select-error" class="change-profile-error change-profile-error--select d-none" role="alert" aria-live="polite"></div>
-                <div class="change-profile-modal__actions">
-                    <button type="button" class="btn-change-profile-cancel" id="change-profile-cancel-select"
-                        data-i18n="changeProfileCancel">Cancelar</button>
-                    <button type="button" class="btn-change-profile-next" id="change-profile-next"
-                        data-i18n="changeProfileContinue">Continuar</button>
-                </div>
-            </div>
-
-            <div id="change-profile-step-password" class="change-profile-step d-none">
-                <p class="change-profile-password-intro text-desc">
-                    <span data-i18n="changeProfileStepPasswordIntro">Ingrese su contraseña para validar el cambio e iniciar sesión con el perfil:</span>
-                    <strong id="change-profile-selected-label" class="change-profile-selected-label"></strong>
-                </p>
-                <form id="change-profile-password-form" class="change-profile-password-form" novalidate>
+            <header class="modal-shared-header">
+                <h2 id="change-profile-modal-title" class="modal-shared-title"></h2>
+                <button type="button" class="modal-close-btn" id="change-profile-modal-dismiss"
+                    data-i18n-aria="changeProfileCloseAria" aria-label="Cerrar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="change-profile-modal__body">
+                <div id="change-profile-step-select" class="change-profile-step">
+                    <p class="change-profile-modal__subtitle text-desc" data-i18n="changeProfileModalSubtitle">
+                        Seleccione el perfil con el que desea operar.
+                    </p>
                     <div class="change-profile-field">
-                        <label class="change-profile-label" for="change-profile-password">
-                            <span data-i18n="changeProfilePasswordLabel">Contraseña</span>
+                        <label class="change-profile-label" for="change-profile-role-select">
+                            <span data-i18n="changeProfileRolesLegend">Perfil deseado</span>
                         </label>
-                        <input id="change-profile-password" type="password" class="change-profile-input"
-                            autocomplete="current-password" required data-i18n-placeholder="changeProfilePasswordPh">
+                        <select id="change-profile-role-select" class="change-profile-select" autocomplete="off">
+                            <option value="operator" data-i18n-opt="changeProfileRoleOperatorTitle">Operador</option>
+                            <option value="dispatcher" data-i18n-opt="changeProfileRoleDispatcherTitle">Despachador</option>
+                            <option value="supervisor" data-i18n-opt="changeProfileRoleSupervisorTitle">Supervisor</option>
+                        </select>
                     </div>
-                    <div id="change-profile-password-error" class="change-profile-error d-none" role="alert" aria-live="polite"></div>
+                    <div id="change-profile-select-error" class="change-profile-error change-profile-error--select d-none" role="alert" aria-live="polite"></div>
                     <div class="change-profile-modal__actions">
-                        <button type="button" class="btn-change-profile-cancel" id="change-profile-back"
-                            data-i18n="changeProfileBack">Volver</button>
-                        <button type="submit" class="btn-change-profile-submit" id="change-profile-submit"
-                            data-i18n="changeProfileConfirm">Confirmar e iniciar sesión</button>
+                        <button type="button" class="modal-btn-cancel" id="change-profile-cancel-select"
+                            data-i18n="changeProfileCancel">Cancelar</button>
+                        <button type="button" class="modal-btn-primary" id="change-profile-next"
+                            data-i18n="changeProfileContinue">Continuar</button>
                     </div>
-                </form>
+                </div>
+
+                <div id="change-profile-step-password" class="change-profile-step d-none">
+                    <p class="change-profile-password-intro text-desc">
+                        <span data-i18n="changeProfileStepPasswordIntro">Ingrese su contraseña para validar el cambio e iniciar sesión con el perfil:</span>
+                        <strong id="change-profile-selected-label" class="change-profile-selected-label"></strong>
+                    </p>
+                    <form id="change-profile-password-form" class="change-profile-password-form" novalidate>
+                        <div class="change-profile-field">
+                            <label class="change-profile-label" for="change-profile-password">
+                                <span data-i18n="changeProfilePasswordLabel">Contraseña</span>
+                            </label>
+                            <input id="change-profile-password" type="password" class="change-profile-input"
+                                autocomplete="current-password" required data-i18n-placeholder="changeProfilePasswordPh">
+                        </div>
+                        <div id="change-profile-password-error" class="change-profile-error d-none" role="alert" aria-live="polite"></div>
+                        <div class="change-profile-modal__actions">
+                            <button type="button" class="modal-btn-cancel" id="change-profile-back"
+                                data-i18n="changeProfileBack">Volver</button>
+                            <button type="submit" class="modal-btn-primary" id="change-profile-submit"
+                                data-i18n="changeProfileConfirm">Confirmar e iniciar sesión</button>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     </div>
@@ -2016,7 +2039,9 @@
                 <h3 class="modal-title-cierre">Cerrar Sector</h3>
                 <div class="modal-header-right-cierre">
                     <span class="modal-folio-cierre">FOLIO: CUN250026320</span>
-                    <i class="fas fa-times cursor-pointer btn-close-modal" onclick="closeCierreModal()"></i>
+                    <button type="button" class="modal-close-btn btn-close-modal" onclick="closeCierreModal()" aria-label="Cerrar">
+                        <i class="fas fa-times" aria-hidden="true"></i>
+                    </button>
                 </div>
             </div>
             <div class="modal-subtitle-cierre">PERSONA TIRADA EN VÍA PÚBLICA</div>
@@ -2051,7 +2076,55 @@
             </div>
 
             <div class="modal-footer-cierre">
-                <button id="btn-cierre-submit" class="btn-primary btn-cierre-action" disabled onclick="closeCierreModal()">CERRAR SECTOR</button>
+                <button type="button" class="modal-btn-cancel" onclick="closeCierreModal()">Cancelar</button>
+                <button id="btn-cierre-submit" class="modal-btn-primary btn-cierre-action" disabled onclick="closeCierreModal()">Cerrar sector</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Crear incidente manual (barra lateral) -->
+    <div id="modal-crear-incidente-manual" class="modal-overlay d-none" role="dialog" aria-modal="true"
+        aria-labelledby="modal-crear-incidente-title" data-crear-incidente-overlay>
+        <div class="crear-incidente-modal" role="document">
+            <header class="modal-shared-header">
+                <h2 id="modal-crear-incidente-title" class="modal-shared-title" data-i18n="modalCrearIncidenteTitle">Crear incidente manual</h2>
+                <button type="button" class="modal-close-btn" id="modal-crear-incidente-close"
+                    data-i18n-aria="modalCrearIncidenteCloseAria" aria-label="Cerrar">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </header>
+            <div class="crear-incidente-modal__surface">
+                <div class="crear-incidente-modal__field">
+                    <label class="crear-incidente-modal__label" for="crear-incidente-origen">
+                        <span class="crear-incidente-modal__required" aria-hidden="true">*</span>
+                        <span data-i18n="modalCrearIncidenteOrigen">Origen de emergencia</span>
+                    </label>
+                    <select id="crear-incidente-origen" class="crear-incidente-modal__select" required>
+                        <option value="" disabled selected data-i18n-opt="modalCrearIncidenteOrigenPh">Seleccione una opción…</option>
+                        <option value="911" data-i18n-opt="modalCrearIncidenteOrigen911">911 telefónico</option>
+                        <option value="app" data-i18n-opt="modalCrearIncidenteOrigenApp">Aplicación móvil</option>
+                        <option value="presencial" data-i18n-opt="modalCrearIncidenteOrigenPresencial">Módulo / presencial</option>
+                        <option value="radio" data-i18n-opt="modalCrearIncidenteOrigenRadio">Radio / corporativo</option>
+                    </select>
+                </div>
+                <div class="crear-incidente-modal__field">
+                    <label class="crear-incidente-modal__label crear-incidente-modal__label--optional"
+                        for="crear-incidente-telefono">
+                        <span data-i18n="modalCrearIncidenteTelefono">Número telefónico</span>
+                    </label>
+                    <div class="crear-incidente-modal__input-wrap">
+                        <input type="text" id="crear-incidente-telefono" class="crear-incidente-modal__input"
+                            maxlength="13" inputmode="numeric" autocomplete="tel"
+                            data-i18n-placeholder="modalCrearIncidenteTelefonoPh" placeholder="Número telefónico">
+                        <span class="crear-incidente-modal__counter" id="crear-incidente-telefono-count" aria-hidden="true">0 / 13</span>
+                    </div>
+                </div>
+                <div class="crear-incidente-modal__actions">
+                    <button type="button" class="modal-btn-cancel" id="modal-crear-incidente-cancel"
+                        data-i18n="modalCrearIncidenteCancel">Cancelar</button>
+                    <button type="button" class="modal-btn-primary" id="modal-crear-incidente-generar"
+                        disabled data-i18n="modalCrearIncidenteGenerar">Generar</button>
+                </div>
             </div>
         </div>
     </div>
@@ -2059,12 +2132,10 @@
     <!-- Acciones rápidas en hover para cada tarjeta de incidente (clon por JS) -->
     <template id="tpl-incident-item-actions">
         <div class="incident-item__actions" role="group" data-i18n-aria="incidentItemActionsGroupAria" aria-label="">
-            <button type="button" class="incident-item__action incident-item__action--close"
-                onclick="event.preventDefault(); event.stopPropagation();">
+            <button type="button" class="incident-item__action incident-item__action--close">
                 <i class="fas fa-times" aria-hidden="true"></i>
             </button>
-            <button type="button" class="incident-item__action incident-item__action--cancel"
-                onclick="event.preventDefault(); event.stopPropagation();">
+            <button type="button" class="incident-item__action incident-item__action--cancel">
                 <i class="fas fa-ban" aria-hidden="true"></i>
             </button>
         </div>
@@ -2224,6 +2295,47 @@
             }
         });
 
+        function syncCrearIncidenteTelefonoCount() {
+            const inp = document.getElementById('crear-incidente-telefono');
+            const c = document.getElementById('crear-incidente-telefono-count');
+            if (!inp || !c) return;
+            const max = 13;
+            c.textContent = `${inp.value.length} / ${max}`;
+        }
+
+        function updateCrearIncidenteGenerarState() {
+            const sel = document.getElementById('crear-incidente-origen');
+            const btn = document.getElementById('modal-crear-incidente-generar');
+            if (!btn || !sel) return;
+            btn.disabled = !sel.value;
+        }
+
+        function openCrearIncidenteManualModal() {
+            const modal = document.getElementById('modal-crear-incidente-manual');
+            const sel = document.getElementById('crear-incidente-origen');
+            const inp = document.getElementById('crear-incidente-telefono');
+            if (!modal) return;
+            if (sel) {
+                sel.selectedIndex = 0;
+            }
+            if (inp) {
+                inp.value = '';
+            }
+            syncCrearIncidenteTelefonoCount();
+            updateCrearIncidenteGenerarState();
+            modal.classList.remove('d-none');
+        }
+
+        function closeCrearIncidenteManualModal() {
+            const modal = document.getElementById('modal-crear-incidente-manual');
+            if (modal) {
+                modal.classList.add('d-none');
+            }
+            document.querySelectorAll('.nav-icon[data-modal-target]').forEach((el) => {
+                el.classList.remove('active');
+            });
+        }
+
         // Dynamic Panel Side Nav Logic
         const navIcons = document.querySelectorAll('.side-nav .nav-icon');
         const closeDynamicPanelBtn = document.getElementById('close-dynamic-panel');
@@ -2233,6 +2345,26 @@
         navIcons.forEach(icon => {
             icon.addEventListener('click', (e) => {
                 e.preventDefault();
+
+                const modalTarget = icon.getAttribute('data-modal-target');
+                if (modalTarget) {
+                    const modal = document.getElementById(modalTarget);
+                    if (modal) {
+                        const isOpen = !modal.classList.contains('d-none');
+                        if (isOpen && icon.classList.contains('active')) {
+                            closeCrearIncidenteManualModal();
+                            return;
+                        }
+                        isDynamicPanelOpen = false;
+                        updateMainGrid();
+                        navIcons.forEach((nav) => nav.classList.remove('active'));
+                        icon.classList.add('active');
+                        openCrearIncidenteManualModal();
+                    }
+                    return;
+                }
+
+                closeCrearIncidenteManualModal();
 
                 // If it's already active and panel is open, close it
                 if (icon.classList.contains('active') && isDynamicPanelOpen) {
@@ -2469,6 +2601,7 @@ La Organización podrá modificar o actualizar el presente aviso para reflejar c
 Consentimiento
 Al utilizar el Sistema usted reconoce que ha leído el alcance de este aviso de privacidad de referencia. La versión contractual y operativa definitiva será la aprobada por su organización.`,
                 legalModalOk: 'Entendido',
+                legalModalCancel: 'Cancelar',
                 legalModalCloseAria: 'Cerrar documento',
                 userTitle: 'Despachador 911',
                 callStatus: 'En llamada',
@@ -2486,6 +2619,26 @@ Al utilizar el Sistema usted reconoce que ha leído el alcance de este aviso de 
                 incidentActionClose: 'Cerrar incidente',
                 incidentActionCancel: 'Cancelar incidente',
                 searchPlaceholder: 'Ingrese la búsqueda',
+                incidentConfigTitle: 'Configurar información',
+                incidentColFolio: 'Folio',
+                incidentColType: 'Tipo de incidente',
+                incidentColAddress: 'Dirección',
+                incidentColPhone: 'Número telefónico',
+                incidentColTimer: 'Mostrar cronómetro',
+                navCrearIncidenteManualTitle: 'Crear incidente manual',
+                modalCrearIncidenteTitle: 'Crear incidente manual',
+                modalCrearIncidenteCloseAria: 'Cerrar',
+                modalCrearIncidenteOrigen: 'Origen de emergencia',
+                modalCrearIncidenteOrigenPh: 'Seleccione una opción…',
+                modalCrearIncidenteOrigen911: '911 telefónico',
+                modalCrearIncidenteOrigenApp: 'Aplicación móvil',
+                modalCrearIncidenteOrigenPresencial: 'Módulo / presencial',
+                modalCrearIncidenteOrigenRadio: 'Radio / corporativo',
+                modalCrearIncidenteTelefono: 'Número telefónico',
+                modalCrearIncidenteTelefonoPh: 'Número telefónico',
+                modalCrearIncidenteGenerar: 'Generar',
+                modalCrearIncidenteCancel: 'Cancelar',
+                modalCrearIncidenteSuccessToast: 'Incidente manual registrado (maqueta).',
                 incidentType: 'Tipificación de incidente',
                 incidentTypeLabel: 'Tipo de incidente',
                 incidentFactsDatetimeLabel: 'Fecha y hora de los hechos',
@@ -2685,6 +2838,7 @@ The Organization may amend this notice to reflect legal changes, System updates 
 Acknowledgement
 By using the System you acknowledge that you have read the scope of this reference privacy notice. The definitive contractual and operational version will be the one approved by your organization.`,
                 legalModalOk: 'OK',
+                legalModalCancel: 'Cancel',
                 legalModalCloseAria: 'Close document',
                 userTitle: 'Dispatcher 911',
                 callStatus: 'On call',
@@ -2702,6 +2856,26 @@ By using the System you acknowledge that you have read the scope of this referen
                 incidentActionClose: 'Close incident',
                 incidentActionCancel: 'Cancel incident',
                 searchPlaceholder: 'Enter your search',
+                incidentConfigTitle: 'Configure information',
+                incidentColFolio: 'Case ID',
+                incidentColType: 'Incident type',
+                incidentColAddress: 'Address',
+                incidentColPhone: 'Phone number',
+                incidentColTimer: 'Show stopwatch',
+                navCrearIncidenteManualTitle: 'Create manual incident',
+                modalCrearIncidenteTitle: 'Create manual incident',
+                modalCrearIncidenteCloseAria: 'Close',
+                modalCrearIncidenteOrigen: 'Emergency origin',
+                modalCrearIncidenteOrigenPh: 'Select an option…',
+                modalCrearIncidenteOrigen911: '911 voice',
+                modalCrearIncidenteOrigenApp: 'Mobile app',
+                modalCrearIncidenteOrigenPresencial: 'Front desk / in person',
+                modalCrearIncidenteOrigenRadio: 'Radio / corporate',
+                modalCrearIncidenteTelefono: 'Phone number',
+                modalCrearIncidenteTelefonoPh: 'Phone number',
+                modalCrearIncidenteGenerar: 'Generate',
+                modalCrearIncidenteCancel: 'Cancel',
+                modalCrearIncidenteSuccessToast: 'Manual incident created (mock).',
                 incidentType: 'Incident classification',
                 incidentTypeLabel: 'Incident type',
                 incidentFactsDatetimeLabel: 'Date and time of the incident',
@@ -2825,6 +2999,11 @@ By using the System you acknowledge that you have read the scope of this referen
             document.querySelectorAll('[data-i18n-aria]').forEach(el => {
                 const key = el.getAttribute('data-i18n-aria');
                 if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+            });
+
+            document.querySelectorAll('[data-i18n-title]').forEach(el => {
+                const key = el.getAttribute('data-i18n-title');
+                if (t[key] !== undefined) el.setAttribute('title', t[key]);
             });
 
             const legalModalEl = document.getElementById('user-legal-modal');
@@ -2961,10 +3140,122 @@ By using the System you acknowledge that you have read the scope of this referen
             setInterval(tickIncidentTimers, 1000);
         }
 
+        function applyIncidentFieldToggles() {
+            const dd = document.getElementById('incident-col-dropdown');
+            if (!dd) return;
+            dd.querySelectorAll('.col-toggle').forEach((toggle) => {
+                const fieldClass = toggle.value;
+                const visible = toggle.checked || toggle.disabled;
+                document.querySelectorAll('.incidents-items .' + fieldClass).forEach((el) => {
+                    el.classList.toggle('d-none', !visible);
+                });
+            });
+        }
+
+        function applyIncidentTimerToggle() {
+            const section = document.querySelector('.panel-section.incidents-list');
+            const cb = document.getElementById('toggle-incident-timer');
+            if (!section || !cb) return;
+            section.classList.toggle('incidents-list--timers-hidden', !cb.checked);
+        }
+
+        function saveIncidentColPrefs() {
+            const dd = document.getElementById('incident-col-dropdown');
+            if (!dd) return;
+            const typeEl = dd.querySelector('.col-toggle[value="field-type"]');
+            const addrEl = dd.querySelector('.col-toggle[value="field-address"]');
+            const phoneEl = dd.querySelector('.col-toggle[value="field-phone"]');
+            localStorage.setItem(
+                'despachoIncidentColVisibility',
+                JSON.stringify({
+                    type: !!(typeEl && typeEl.checked),
+                    address: !!(addrEl && addrEl.checked),
+                    phone: !!(phoneEl && phoneEl.checked),
+                })
+            );
+        }
+
+        function saveIncidentTimerPref() {
+            const cb = document.getElementById('toggle-incident-timer');
+            if (!cb) return;
+            localStorage.setItem('despachoIncidentTimerVisible', cb.checked ? '1' : '0');
+        }
+
+        function loadIncidentListPrefs() {
+            const dd = document.getElementById('incident-col-dropdown');
+            if (!dd) return;
+            const raw = localStorage.getItem('despachoIncidentColVisibility');
+            if (raw) {
+                try {
+                    const cols = JSON.parse(raw);
+                    const typeEl = dd.querySelector('.col-toggle[value="field-type"]');
+                    const addrEl = dd.querySelector('.col-toggle[value="field-address"]');
+                    const phoneEl = dd.querySelector('.col-toggle[value="field-phone"]');
+                    if (typeEl && typeof cols.type === 'boolean') typeEl.checked = cols.type;
+                    if (addrEl && typeof cols.address === 'boolean') addrEl.checked = cols.address;
+                    if (phoneEl && typeof cols.phone === 'boolean') phoneEl.checked = cols.phone;
+                } catch (e) {
+                    /* ignore */
+                }
+            }
+            const timerRaw = localStorage.getItem('despachoIncidentTimerVisible');
+            const timerCb = document.getElementById('toggle-incident-timer');
+            if (timerCb && timerRaw !== null) {
+                timerCb.checked = timerRaw === '1' || timerRaw === 'true';
+            }
+            applyIncidentFieldToggles();
+            applyIncidentTimerToggle();
+        }
+
         // Aplicar idioma guardado al cargar (por defecto ES)
+        loadIncidentListPrefs();
         initIncidentItemActions();
         initIncidentAttentionTimers();
         applyLang(currentLang);
+
+        (function initCrearIncidenteManualModal() {
+            const modal = document.getElementById('modal-crear-incidente-manual');
+            if (!modal) return;
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeCrearIncidenteManualModal();
+                }
+            });
+            const inner = modal.querySelector('.crear-incidente-modal');
+            if (inner) {
+                inner.addEventListener('click', (e) => e.stopPropagation());
+            }
+            const closeBtn = document.getElementById('modal-crear-incidente-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', () => closeCrearIncidenteManualModal());
+            }
+            const cancelBtn = document.getElementById('modal-crear-incidente-cancel');
+            if (cancelBtn) {
+                cancelBtn.addEventListener('click', () => closeCrearIncidenteManualModal());
+            }
+            const sel = document.getElementById('crear-incidente-origen');
+            if (sel) {
+                sel.addEventListener('change', updateCrearIncidenteGenerarState);
+            }
+            const inp = document.getElementById('crear-incidente-telefono');
+            if (inp) {
+                inp.addEventListener('input', syncCrearIncidenteTelefonoCount);
+            }
+            const gen = document.getElementById('modal-crear-incidente-generar');
+            if (gen) {
+                gen.addEventListener('click', () => {
+                    const lang = localStorage.getItem('lang') || 'es';
+                    const pack = translations[lang] || translations.es;
+                    showToast(pack.modalCrearIncidenteSuccessToast);
+                    closeCrearIncidenteManualModal();
+                });
+            }
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                if (modal.classList.contains('d-none')) return;
+                closeCrearIncidenteManualModal();
+            });
+        })();
 
         // Escuchar clics en los botones de idioma
         document.querySelectorAll('.lang-btn').forEach(btn => {
@@ -2989,6 +3280,7 @@ By using the System you acknowledge that you have read the scope of this referen
             const legalModal = document.getElementById('user-legal-modal');
             const legalModalDismiss = document.getElementById('user-legal-modal-dismiss');
             const legalModalOk = document.getElementById('user-legal-modal-ok');
+            const legalModalCancel = document.getElementById('user-legal-modal-cancel');
             const legalModalTitle = document.getElementById('user-legal-modal-title');
             const legalModalBody = document.getElementById('user-legal-modal-body');
             const termsLink = document.getElementById('user-panel-link-terms');
@@ -3339,6 +3631,7 @@ By using the System you acknowledge that you have read the scope of this referen
 
             legalModalDismiss?.addEventListener('click', closeLegalModal);
             legalModalOk?.addEventListener('click', closeLegalModal);
+            legalModalCancel?.addEventListener('click', closeLegalModal);
             legalModal?.addEventListener('click', (e) => {
                 if (e.target === legalModal) closeLegalModal();
             });
@@ -3507,22 +3800,21 @@ By using the System you acknowledge that you have read the scope of this referen
                 }
             });
 
-            // Handle toggles
+            // Campos visibles + cronómetro (persistencia localStorage)
             const colToggles = configDropdown.querySelectorAll('.col-toggle');
-            colToggles.forEach(toggle => {
-                toggle.addEventListener('change', (e) => {
-                    const fieldClass = e.target.value;
-                    // Find all elements with this field class inside incident items
-                    const elements = document.querySelectorAll(`.incidents-items .${fieldClass}`);
-                    elements.forEach(el => {
-                        if (e.target.checked) {
-                            el.classList.remove('d-none');
-                        } else {
-                            el.classList.add('d-none');
-                        }
-                    });
+            colToggles.forEach((toggle) => {
+                toggle.addEventListener('change', () => {
+                    applyIncidentFieldToggles();
+                    saveIncidentColPrefs();
                 });
             });
+            const timerToggle = document.getElementById('toggle-incident-timer');
+            if (timerToggle) {
+                timerToggle.addEventListener('change', () => {
+                    applyIncidentTimerToggle();
+                    saveIncidentTimerPref();
+                });
+            }
         }
 
         function formatIncidentNoteTimestamp(date) {
@@ -3586,11 +3878,110 @@ By using the System you acknowledge that you have read the scope of this referen
             });
         })();
 
+        function checkCierreForm() {
+            const modal = document.getElementById('modal-cierre-unidad');
+            const btn = document.getElementById('btn-cierre-submit');
+            const g = document.getElementById('modal-select-grupo');
+            const m = document.getElementById('modal-select-motivo');
+            const t = document.getElementById('modal-textarea-obs');
+            if (!modal || !btn || !g || !m || !t) return;
+            const counter = modal.querySelector('.char-counter');
+            if (counter) {
+                counter.textContent = `${t.value.length} / 5000`;
+            }
+            const ok = Boolean(g.value && m.value && t.value.trim().length > 0);
+            btn.disabled = !ok;
+        }
+
+        /**
+         * Abre el modal de cierre (mismo formulario que etapa Finalizado en unidades).
+         * @param {HTMLElement} incidentLi - .incident-item
+         * @param {'close'|'cancel'} mode
+         */
+        function openCierreModalFromIncident(incidentLi, mode) {
+            const modal = document.getElementById('modal-cierre-unidad');
+            if (!modal || !incidentLi) return;
+
+            modal.dataset.cierreContext = mode === 'cancel' ? 'incident-cancel' : 'incident-close';
+
+            const titleEl = modal.querySelector('.modal-title-cierre');
+            if (titleEl) {
+                titleEl.textContent = mode === 'cancel' ? 'Cancelar incidente' : 'Cerrar incidente';
+            }
+
+            const submitBtn = document.getElementById('btn-cierre-submit');
+            if (submitBtn) {
+                submitBtn.textContent = mode === 'cancel' ? 'Cancelar incidente' : 'Cerrar incidente';
+            }
+
+            const folioEl = incidentLi.querySelector('.field-folio');
+            const typeEl = incidentLi.querySelector('.field-type');
+            const folio = folioEl ? folioEl.textContent.trim() : '';
+            const typeText = typeEl
+                ? typeEl.textContent.replace(/^\s*\|\s*/, '').trim()
+                : '';
+
+            const folioSpan = modal.querySelector('.modal-folio-cierre');
+            const subtitle = modal.querySelector('.modal-subtitle-cierre');
+            if (folioSpan) {
+                folioSpan.textContent = folio ? `FOLIO: ${folio}` : 'FOLIO: —';
+            }
+            if (subtitle) {
+                subtitle.textContent = typeText || '—';
+            }
+
+            const selGrupo = document.getElementById('modal-select-grupo');
+            const selMotivo = document.getElementById('modal-select-motivo');
+            const ta = document.getElementById('modal-textarea-obs');
+            if (selGrupo) {
+                selGrupo.selectedIndex = 0;
+            }
+            if (selMotivo) {
+                selMotivo.value = mode === 'cancel' ? '3' : '1';
+            }
+            if (ta) {
+                ta.value = '';
+            }
+
+            modal.classList.remove('d-none');
+            checkCierreForm();
+        }
+
         function handleUnitStatusChange(event) {
-            if (event.target.value === "Finalizado") {
+            if (event.target.value === 'Finalizado') {
                 const modal = document.getElementById('modal-cierre-unidad');
                 if (modal) {
+                    modal.dataset.cierreContext = 'unit';
+                    const titleEl = modal.querySelector('.modal-title-cierre');
+                    if (titleEl) {
+                        titleEl.textContent = 'Cerrar Sector';
+                    }
+                    const submitBtn = document.getElementById('btn-cierre-submit');
+                    if (submitBtn) {
+                        submitBtn.textContent = 'Cerrar sector';
+                    }
+                    const folioSpan = modal.querySelector('.modal-folio-cierre');
+                    const subtitle = modal.querySelector('.modal-subtitle-cierre');
+                    if (folioSpan) {
+                        folioSpan.textContent = 'FOLIO: CUN250026320';
+                    }
+                    if (subtitle) {
+                        subtitle.textContent = 'PERSONA TIRADA EN VÍA PÚBLICA';
+                    }
+                    const selGrupo = document.getElementById('modal-select-grupo');
+                    const selMotivo = document.getElementById('modal-select-motivo');
+                    const ta = document.getElementById('modal-textarea-obs');
+                    if (selGrupo) {
+                        selGrupo.selectedIndex = 0;
+                    }
+                    if (selMotivo) {
+                        selMotivo.selectedIndex = 0;
+                    }
+                    if (ta) {
+                        ta.value = '';
+                    }
                     modal.classList.remove('d-none');
+                    checkCierreForm();
                 }
             }
         }
@@ -3601,6 +3992,30 @@ By using the System you acknowledge that you have read the scope of this referen
                 modal.classList.add('d-none');
             }
         }
+
+        (function initIncidentCardCierreModal() {
+            document.body.addEventListener('click', (e) => {
+                const closeBtn = e.target.closest('.incident-item__action--close');
+                const cancelBtn = e.target.closest('.incident-item__action--cancel');
+                if (closeBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const li = closeBtn.closest('.incident-item');
+                    if (li) {
+                        openCierreModalFromIncident(li, 'close');
+                    }
+                    return;
+                }
+                if (cancelBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const li = cancelBtn.closest('.incident-item');
+                    if (li) {
+                        openCierreModalFromIncident(li, 'cancel');
+                    }
+                }
+            });
+        })();
 
         /* Buscador de direcciones simulado (panel mapa) — sin API real */
         (function initMapAddressSearchMock() {
